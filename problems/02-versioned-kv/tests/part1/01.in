@@ -1,0 +1,8 @@
+PUT a apple
+PUT b banana
+PUT a avocado
+GET a
+GET a 1
+GET a 2
+GET b 1
+GET c

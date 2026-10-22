@@ -1,0 +1,3 @@
+.reference/
+.hidden-tests/
+__pycache__/
