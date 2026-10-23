@@ -1,0 +1,9 @@
+# Uploaded by `vercel deploy`: everything except these. Hidden tests ARE uploaded (the
+# function reads them server-side); reference solutions are not.
+.git
+.claude
+sets/*/.reference
+**/__pycache__
+tools
+timer.py
+.env*

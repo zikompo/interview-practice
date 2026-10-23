@@ -1,106 +1,171 @@
-"""Local CoderPad-style web UI for the practice problems.
+"""CoderPad-style web UI for the practice problem sets.
 
     python3 server.py              # then open http://127.0.0.1:8000
     python3 server.py --port 9000
 
-Serves web/index.html, loads and saves problems/NN-slug/solution.py, and runs tests
-through run.py's run_tests(), so results always match the command line. Hidden
-tests return only name, status and runtime. Binds to 127.0.0.1 only.
+Locally it serves web/index.html, loads and saves sets/<set>/problems/NN-slug/solution.py,
+and runs tests through run.py's run_tests(), so results always match the command line.
+
+On Vercel this file is the entrypoint: Vercel loads the WSGI `app` below. Hosted mode
+sends code with each run instead of saving it to disk, and /api/run requires the
+PRACTICE_PASSWORD env var in an X-Practice-Password header.
+Hidden tests always return only name, status and runtime.
 """
 import argparse
+import hmac
 import json
+import os
+import tempfile
 from dataclasses import asdict
+from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from run import PROBLEMS_DIR, list_problems, resolve_problem, run_tests
+from run import (
+    DEFAULT_SET, SETS_DIR, list_problems, list_sets, problems_dir, resolve_problem,
+    resolve_set, run_tests,
+)
 
 WEB_DIR = Path(__file__).resolve().parent / "web"
 STATIC_TYPES = {".html": "text/html", ".css": "text/css", ".js": "text/javascript"}
+HOSTED_TIMEOUT_SECONDS = 6   # per test
+HOSTED_BUDGET_SECONDS = 45   # per run; stays under the function's maxDuration
+MAX_BODY_BYTES = 210_000
+MAX_CODE_BYTES = 200_000
 
 
-def problem_title(name):
-    first = (PROBLEMS_DIR / name / "README.md").read_text().splitlines()[0]
-    return first.lstrip("# ").strip()
+def first_heading(path, fallback):
+    for line in path.read_text().splitlines():
+        if line.startswith("#"):
+            return line.lstrip("# ").strip()
+    return fallback
 
 
-class Handler(BaseHTTPRequestHandler):
-    def log_message(self, fmt, *args):
-        pass  # keep the terminal quiet
+def problem_title(set_name, name):
+    return first_heading(problems_dir(set_name) / name / "README.md", name)
 
-    def _send(self, status, body, content_type="application/json"):
-        data = body if isinstance(body, bytes) else body.encode()
-        self.send_response(status)
-        self.send_header("Content-Type", f"{content_type}; charset=utf-8")
-        self.send_header("Content-Length", str(len(data)))
-        self.send_header("Cache-Control", "no-store")
-        self.end_headers()
-        self.wfile.write(data)
 
-    def _json(self, status, obj):
-        self._send(status, json.dumps(obj))
+def set_title(set_name):
+    spec = SETS_DIR / set_name / "SPEC.md"
+    return first_heading(spec, set_name) if spec.exists() else set_name
 
-    def _body(self):
-        length = int(self.headers.get("Content-Length", 0))
-        return self.rfile.read(length).decode()
 
-    def _problem(self, ident):
-        """Resolve a URL problem id against the real directory list (no path traversal)."""
-        try:
-            return resolve_problem(ident)
-        except ValueError:
-            return None
+def lookup(set_ident, problem_ident=None):
+    """Resolve URL ids against the real directory lists (no path traversal)."""
+    try:
+        set_name = resolve_set(set_ident)
+        return set_name, resolve_problem(set_name, problem_ident) if problem_ident else None
+    except ValueError:
+        return None, None
 
-    def do_GET(self):
-        path = self.path.split("?")[0]
-        if path == "/api/problems":
-            return self._json(200, [{"id": n, "title": problem_title(n)} for n in list_problems()])
-        if path.startswith("/api/problem/"):
-            name = self._problem(path.removeprefix("/api/problem/"))
+
+def json_response(status, obj):
+    return status, "application/json", json.dumps(obj).encode()
+
+
+class App:
+    """Framework-free request logic shared by the local server and the Vercel WSGI app."""
+
+    def __init__(self, hosted):
+        self.hosted = hosted
+
+    def handle(self, method, path, headers, body):
+        """Return (status, content_type, body_bytes). headers is a dict with lowercase keys."""
+        parts = [p for p in path.split("?")[0].split("/") if p]
+        if method == "GET":
+            return self.get(parts)
+        if method == "PUT":
+            return self.put(parts, body)
+        if method == "POST":
+            return self.post(parts, headers, body)
+        return json_response(405, {"error": "method not allowed"})
+
+    def get(self, parts):
+        if parts == ["api", "config"]:
+            return json_response(200, {"hosted": self.hosted, "defaultSet": DEFAULT_SET})
+        if parts == ["api", "sets"]:
+            return json_response(200, [{"id": s, "title": set_title(s)} for s in list_sets()])
+        if len(parts) == 4 and parts[:2] == ["api", "sets"] and parts[3] == "problems":
+            set_name, _ = lookup(parts[2])
+            if not set_name:
+                return json_response(404, {"error": "unknown set"})
+            return json_response(200, [
+                {"id": n, "title": problem_title(set_name, n)} for n in list_problems(set_name)
+            ])
+        if len(parts) == 5 and parts[:2] == ["api", "sets"] and parts[3] == "problems":
+            set_name, name = lookup(parts[2], parts[4])
             if not name:
-                return self._json(404, {"error": "unknown problem"})
-            pdir = PROBLEMS_DIR / name
-            return self._json(200, {
+                return json_response(404, {"error": "unknown problem"})
+            pdir = problems_dir(set_name) / name
+            return json_response(200, {
+                "set": set_name,
                 "id": name,
-                "title": problem_title(name),
+                "title": problem_title(set_name, name),
                 "readme": (pdir / "README.md").read_text(),
                 "solution": (pdir / "solution.py").read_text(),
             })
-        filename = "index.html" if path == "/" else path.lstrip("/")
+        filename = "index.html" if not parts else "/".join(parts)
         target = (WEB_DIR / filename).resolve()
         if target.parent == WEB_DIR and target.is_file() and target.suffix in STATIC_TYPES:
-            return self._send(200, target.read_bytes(), STATIC_TYPES[target.suffix])
-        self._json(404, {"error": "not found"})
+            return 200, STATIC_TYPES[target.suffix], target.read_bytes()
+        return json_response(404, {"error": "not found"})
 
-    def do_PUT(self):
-        path = self.path.split("?")[0]
-        if path.startswith("/api/problem/") and path.endswith("/solution"):
-            name = self._problem(path.removeprefix("/api/problem/").removesuffix("/solution"))
-            if not name:
-                return self._json(404, {"error": "unknown problem"})
-            (PROBLEMS_DIR / name / "solution.py").write_text(self._body())
-            return self._json(200, {"saved": True})
-        self._json(404, {"error": "not found"})
+    def put(self, parts, body):
+        if not (len(parts) == 6 and parts[:2] == ["api", "sets"] and parts[3] == "problems"
+                and parts[5] == "solution"):
+            return json_response(404, {"error": "not found"})
+        if self.hosted:
+            return json_response(403, {"error": "saving to disk is local-only"})
+        set_name, name = lookup(parts[2], parts[4])
+        if not name:
+            return json_response(404, {"error": "unknown problem"})
+        (problems_dir(set_name) / name / "solution.py").write_bytes(body)
+        return json_response(200, {"saved": True})
 
-    def do_POST(self):
-        if self.path.split("?")[0] != "/api/run":
-            return self._json(404, {"error": "not found"})
+    def authorized(self, headers):
+        if not self.hosted:
+            return True
+        expected = os.environ.get("PRACTICE_PASSWORD", "")
+        given = headers.get("x-practice-password", "")
+        return bool(expected) and hmac.compare_digest(given.encode(), expected.encode())
+
+    def post(self, parts, headers, body):
+        if parts != ["api", "run"]:
+            return json_response(404, {"error": "not found"})
+        if not self.authorized(headers):
+            return json_response(401, {"error": "password required"})
         try:
-            req = json.loads(self._body() or "{}")
-        except json.JSONDecodeError:
-            return self._json(400, {"error": "bad json"})
-        name = self._problem(req.get("problem", ""))
+            req = json.loads(body or b"{}")
+        except ValueError:
+            return json_response(400, {"error": "bad json"})
+        set_name, name = lookup(req.get("set"), req.get("problem", ""))
         part = req.get("part")
+        code = req.get("code")
         if not name or part not in (None, 1, 2):
-            return self._json(400, {"error": "bad problem or part"})
-        results = run_tests(name, part, bool(req.get("hidden")))
+            return json_response(400, {"error": "bad set, problem or part"})
+        if self.hosted and not isinstance(code, str):
+            return json_response(400, {"error": "code required"})
+        if isinstance(code, str) and len(code.encode()) > MAX_CODE_BYTES:
+            return json_response(413, {"error": "code too large"})
+
+        hidden = bool(req.get("hidden"))
+        limits = {"budget": HOSTED_BUDGET_SECONDS, "timeout": HOSTED_TIMEOUT_SECONDS} if self.hosted else {}
+        if isinstance(code, str):
+            with tempfile.TemporaryDirectory() as tmp:
+                solution = Path(tmp) / "solution.py"
+                solution.write_text(code)
+                results = run_tests(set_name, name, part, hidden, solution, **limits)
+        else:
+            results = run_tests(set_name, name, part, hidden, **limits)
+
         payload = []
         for r in results:
             item = asdict(r) | {"slow": r.slow}
             if r.hidden:
                 item.pop("detail")
             payload.append(item)
-        self._json(200, {
+        return json_response(200, {
+            "set": set_name,
             "problem": name,
             "results": payload,
             "passed": sum(r.passed for r in results),
@@ -108,12 +173,65 @@ class Handler(BaseHTTPRequestHandler):
         })
 
 
+# ---------------------------------------------------------------- Vercel (WSGI)
+
+_hosted_app = App(hosted=True)
+
+
+def app(environ, start_response):
+    """WSGI entrypoint Vercel loads from this file."""
+    try:
+        length = int(environ.get("CONTENT_LENGTH") or 0)
+    except ValueError:
+        length = 0
+    if length > MAX_BODY_BYTES:
+        status, ctype, body = json_response(413, {"error": "request too large"})
+    else:
+        headers = {k[5:].replace("_", "-").lower(): v for k, v in environ.items() if k.startswith("HTTP_")}
+        body_in = environ["wsgi.input"].read(length) if length else b""
+        status, ctype, body = _hosted_app.handle(
+            environ["REQUEST_METHOD"], environ.get("PATH_INFO", "/"), headers, body_in)
+    start_response(f"{status} {HTTPStatus(status).phrase}", [
+        ("Content-Type", f"{ctype}; charset=utf-8"),
+        ("Content-Length", str(len(body))),
+        ("Cache-Control", "no-store"),
+    ])
+    return [body]
+
+
+# ---------------------------------------------------------------- local server
+
+_local_app = App(hosted=False)
+
+
+class Handler(BaseHTTPRequestHandler):
+    def log_message(self, fmt, *args):
+        pass  # keep the terminal quiet
+
+    def _dispatch(self):
+        length = int(self.headers.get("Content-Length", 0))
+        if length > MAX_BODY_BYTES:
+            status, ctype, body = json_response(413, {"error": "request too large"})
+        else:
+            headers = {k.lower(): v for k, v in self.headers.items()}
+            status, ctype, body = _local_app.handle(
+                self.command, self.path, headers, self.rfile.read(length))
+        self.send_response(status)
+        self.send_header("Content-Type", f"{ctype}; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(body)
+
+    do_GET = do_PUT = do_POST = _dispatch
+
+
 def main():
-    parser = argparse.ArgumentParser(description="Local web UI for the practice problems.")
+    parser = argparse.ArgumentParser(description="Local web UI for the practice problem sets.")
     parser.add_argument("--port", type=int, default=8000)
     args = parser.parse_args()
     server = ThreadingHTTPServer(("127.0.0.1", args.port), Handler)
-    print(f"Serving on http://127.0.0.1:{args.port}  (Ctrl+C to stop)")
+    print(f"Serving on http://127.0.0.1:{args.port}  (Ctrl+C to stop)", flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Laptop Round Practice</title>
+<title>Interview Practice</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
@@ -223,6 +223,8 @@
   .badge { font: 700 11px var(--mono); padding: 1px 6px; border-radius: 4px; text-align: center; }
   .badge.PASS { color: var(--pass); background: var(--pass-bg); }
   .badge.FAIL, .badge.CRASH, .badge.TIMEOUT { color: var(--fail); background: var(--fail-bg); }
+  .badge.SKIPPED { color: var(--muted); background: var(--panel-2); }
+  .pane-head .btn { text-transform: none; letter-spacing: 0; font-size: 12px; padding: 1px 8px; }
   .time { color: var(--muted); font-variant-numeric: tabular-nums; }
   .slow { color: var(--warn); background: var(--warn-bg); font: 700 10px var(--mono); padding: 1px 5px; border-radius: 4px; margin-left: 6px; }
   .detail {
@@ -252,7 +254,8 @@
 </head>
 <body>
 <header>
-  <div class="brand">Laptop round <span>practice</span></div>
+  <div class="brand">Interview <span>practice</span></div>
+  <select id="set" aria-label="Company"></select>
   <select id="problem" aria-label="Problem"></select>
   <div class="spacer"></div>
   <div class="seg" role="group" aria-label="Which part to run">
@@ -277,7 +280,7 @@
   </section>
   <section id="work">
     <div class="pane" id="editor-pane">
-      <div class="pane-head">solution.py <span class="right save-state" id="save-state"></span></div>
+      <div class="pane-head">solution.py <span class="right save-state" id="save-state"></span><button class="btn" id="download" title="Download solution.py">Download</button></div>
       <div id="editor-wrap"></div>
     </div>
     <div class="pane" id="results-pane">
@@ -316,6 +319,8 @@
     },
   });
 
+  let config = { hosted: false, defaultSet: "lyft" };
+  let currentSet = null;  // set id, e.g. "lyft"
   let current = null;     // problem id
   let savedText = "";     // last text known to be on disk
   let saveTimer = null;
@@ -326,13 +331,22 @@
     el.classList.toggle("dirty", !!dirty);
   }
 
+  const problemUrl = () => `/api/sets/${currentSet}/problems/${current}`;
+  const codeKey = () => `code:${currentSet}/${current}`;
+
   async function save() {
     clearTimeout(saveTimer);
     if (!current) return;
     const text = editor.getValue();
-    if (text === savedText) { setSaveState("Saved"); return; }
+    if (text === savedText) { setSaveState(config.hosted ? "Saved in browser" : "Saved"); return; }
+    if (config.hosted) {
+      store.set(codeKey(), text);
+      savedText = text;
+      setSaveState("Saved in browser");
+      return;
+    }
     setSaveState("Saving…", true);
-    const res = await fetch(`/api/problem/${current}/solution`, { method: "PUT", body: text });
+    const res = await fetch(`${problemUrl()}/solution`, { method: "PUT", body: text });
     if (!res.ok) { setSaveState("Save failed", true); return; }
     savedText = text;
     setSaveState(editor.getValue() === savedText ? "Saved" : "Unsaved", editor.getValue() !== savedText);
@@ -351,8 +365,8 @@
 
   // Pick up edits made in another editor while this tab was in the background.
   window.addEventListener("focus", async () => {
-    if (!current || editor.getValue() !== savedText) return;
-    const data = await (await fetch(`/api/problem/${current}`)).json();
+    if (config.hosted || !current || editor.getValue() !== savedText) return;
+    const data = await (await fetch(problemUrl())).json();
     if (data.solution !== savedText) {
       const cursor = editor.getCursor();
       savedText = data.solution;
@@ -365,29 +379,53 @@
   // ------------------------------------------------------------ problems
   async function loadProblem(id) {
     if (current) await save();
-    const data = await (await fetch(`/api/problem/${id}`)).json();
+    const data = await (await fetch(`/api/sets/${currentSet}/problems/${id}`)).json();
     current = data.id;
-    store.set("problem", current);
+    store.set(`problem:${currentSet}`, current);
     $("problem").value = current;
     $("readme").innerHTML = marked.parse(data.readme);
     $("readme").scrollTop = 0;
-    savedText = data.solution;
-    editor.setValue(data.solution);
+    const code = config.hosted ? store.get(codeKey(), data.solution) : data.solution;
+    savedText = code;
+    editor.setValue(code);
     editor.clearHistory();
-    setSaveState("Saved");
+    setSaveState(config.hosted ? "Saved in browser" : "Saved");
     $("results").innerHTML = '<div class="empty">Run your solution to see test results. ⌘S saves, ⌘↵ runs.</div>';
     $("summary").textContent = "";
-    document.title = `${data.title.replace(/\s*\[.*\]$/, "")} · Laptop Round Practice`;
+    document.title = `${data.title.replace(/\s*\[.*\]$/, "")} · Interview Practice`;
+  }
+
+  async function loadSet(id) {
+    if (current) await save();
+    currentSet = id;
+    current = null;
+    store.set("set", id);
+    $("set").value = id;
+    const problems = await (await fetch(`/api/sets/${id}/problems`)).json();
+    $("problem").innerHTML = problems.map((p) => `<option value="${p.id}">${esc(p.title)}</option>`).join("");
+    const saved = store.get(`problem:${id}`, null);
+    await loadProblem(problems.some((p) => p.id === saved) ? saved : problems[0].id);
   }
 
   async function init() {
-    const problems = await (await fetch("/api/problems")).json();
-    $("problem").innerHTML = problems.map((p) => `<option value="${p.id}">${esc(p.title)}</option>`).join("");
-    const saved = store.get("problem", null);
-    await loadProblem(problems.some((p) => p.id === saved) ? saved : problems[0].id);
+    config = await (await fetch("/api/config")).json();
+    const sets = await (await fetch("/api/sets")).json();
+    $("set").innerHTML = sets.map((s) => `<option value="${s.id}">${esc(s.id[0].toUpperCase() + s.id.slice(1))}</option>`).join("");
+    const saved = store.get("set", config.defaultSet);
+    await loadSet(sets.some((s) => s.id === saved) ? saved : sets[0].id);
+    $("set").addEventListener("change", (e) => loadSet(e.target.value));
     $("problem").addEventListener("change", (e) => loadProblem(e.target.value));
     editor.focus();
   }
+
+  $("download").addEventListener("click", () => {
+    const blob = new Blob([editor.getValue()], { type: "text/x-python" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "solution.py";
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
 
   // ------------------------------------------------------------ running tests
   let part = store.get("part", "");
@@ -433,14 +471,25 @@
     $("run").firstChild.textContent = "Running… ";
     try {
       await save();
-      const res = await fetch("/api/run", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ problem: current, part: part ? Number(part) : null, hidden: $("hidden").checked }),
-      });
-      renderResults(await res.json());
+      const body = { set: currentSet, problem: current, part: part ? Number(part) : null, hidden: $("hidden").checked };
+      if (config.hosted) body.code = editor.getValue();
+      let res;
+      for (let attempt = 0; attempt < 2; attempt++) {
+        res = await fetch("/api/run", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-Practice-Password": store.get("password", "") },
+          body: JSON.stringify(body),
+        });
+        if (res.status !== 401) break;
+        const pw = prompt(attempt ? "Wrong password. Try again:" : "Password to run tests:");
+        if (pw === null) break;
+        store.set("password", pw);
+      }
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+      renderResults(data);
     } catch (err) {
-      $("results").innerHTML = `<div class="empty">Run failed: ${esc(String(err))}. Is server.py still running?</div>`;
+      $("results").innerHTML = `<div class="empty">Run failed: ${esc(String(err))}. ${config.hosted ? "" : "Is server.py still running?"}</div>`;
     } finally {
       running = false;
       $("run").disabled = false;

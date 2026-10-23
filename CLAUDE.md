@@ -1,47 +1,84 @@
-# Lyft laptop interview practice
+# Interview practice
 
-Practice environment for Lyft's 90-minute laptop round (stdin to stdout, Python).
-The full problem set and format notes are in `LYFT_LAPTOP_PRACTICE.md`.
+Practice environment for company coding rounds (stdin to stdout, Python). Each company is a
+problem set under `sets/<name>/`; Lyft (`sets/lyft/`, the default) is the original. Its
+full problem set and format notes are in `sets/lyft/SPEC.md`.
 
 ## Standing rules
 - Never write or edit my `solution.py` files unless I explicitly ask.
 - No hints unless I say "hint", and then give the smallest useful nudge.
-- When I say "review N", grade my problem N solution with Lyft's rubric:
-  - Correctness 45%: run visible and hidden tests (`python3 run.py N --hidden`).
-  - Clean Code 35%: structure, naming, functions/classes, comments.
-  - Performance 20%: complexity vs. the problem's stated constraints.
+- When I say "review N" (Lyft) or "review <set> N", grade my solution with the rubric
+  from that set's SPEC.md (Lyft: Correctness 45%, Clean Code 35%, Performance 20%):
+  - Correctness: run visible and hidden tests (`python3 run.py N --set <set> --hidden`).
+  - Clean Code: structure, naming, functions/classes, comments.
+  - Performance: complexity vs. the problem's stated constraints.
   Give a score out of 100 and the top 3 fixes, without rewriting my code.
-- When I say "reset N", restore problem N's `solution.py` to the stub below.
-- Never show me the contents of `.reference/` (reference solutions) or `.hidden-tests/`
+  If I practiced on the hosted site, my code is in the browser; ask me to download it
+  (Download button) or paste it, then review that.
+- When I say "reset N" or "reset <set> N", restore that `solution.py` to the stub below.
+- Never show me the contents of any `.reference/` (reference solutions) or `.hidden-tests/`
   unless I ask. When reporting hidden test results, give names and PASS/FAIL only.
+
+## Adding a company: "add set <name> from <spec path>"
+The spec comes from `PROBLEM_SET_PROMPT.md`. Steps:
+1. Read the spec. Check each example by hand. If an example looks wrong or a rule is
+   ambiguous, ask me before changing anything.
+2. `python3 tools/new_set.py <name> <spec path>` creates the READMEs, stubs and visible tests.
+3. Write a reference solution per problem in `sets/<name>/.reference/` and a
+   `build_hidden.py` modeled on `sets/lyft/.reference/build_hidden.py`. It should:
+   - check each reference against the visible tests;
+   - fuzz each reference against a brute-force model;
+   - check that Part 1 tests give the same output under Part 2 semantics;
+   - write about 8 hidden tests per part, including edge cases and one perf test at the
+     constraint size.
+   Make sure each perf test rejects the naive approach (it should go over 2s).
+4. Verify with `python3 run.py N --set <name> --hidden --solution <reference>` for every
+   problem, then run against the stubs. Report counts only, never test contents.
 
 ## Layout
 ```
-run.py                 test runner (run_tests() is shared with server.py)
-timer.py               90-minute countdown
-server.py, web/        local CoderPad-style UI (editor, README, results, timer)
-problems/NN-slug/      README.md, solution.py (mine), tests/part{1,2}/*.in|*.out
-.reference/            reference solutions + build_hidden.py (gitignored)
-.hidden-tests/         hidden tests per problem/part (gitignored)
+run.py                   test runner (run_tests() is shared with server.py)
+timer.py                 90-minute countdown
+server.py, web/          CoderPad-style UI: local server, and the WSGI `app` Vercel runs
+vercel.json              Vercel config (python preset, server.py function)
+tools/new_set.py         spec -> sets/<name>/ scaffold
+PROBLEM_SET_PROMPT.md    prompt for generating a new company's spec
+sets/<name>/SPEC.md      the problem set
+sets/<name>/problems/NN-slug/   README.md, solution.py (mine), tests/part{1,2}/*.in|*.out
+sets/<name>/.reference/  reference solutions + build_hidden.py (gitignored)
+sets/<name>/.hidden-tests/      hidden tests (gitignored)
 ```
-Problems: 01-transactional-kv, 02-versioned-kv, 03-autocomplete, 04-rate-limiter,
-05-driver-earnings, 06-nearest-driver.
 
 ## Commands
 `python` is not on PATH here; use `python3`.
 ```
-python3 timer.py                   # 90-minute countdown
-python3 run.py 1                   # visible tests, both parts
-python3 run.py 1 --part 2          # one part
-python3 run.py 1 --hidden          # plus hidden tests
-python3 server.py                  # web UI at http://127.0.0.1:8000 (edits save to solution.py)
-python3 .reference/build_hidden.py # regenerate hidden tests (verifies references first)
+python3 timer.py                       # 90-minute countdown
+python3 run.py 1                       # Lyft problem 1, visible tests, both parts
+python3 run.py 1 --part 2              # one part
+python3 run.py 1 --hidden              # plus hidden tests
+python3 run.py 2 --set stripe          # another set
+python3 server.py                      # web UI at http://127.0.0.1:8000 (saves to solution.py)
+python3 sets/lyft/.reference/build_hidden.py   # regenerate Lyft hidden tests
+vercel deploy --prod                   # deploy (from this machine, so hidden tests ship)
 ```
-The runner sets `LYFT_PART=1` or `2` in the solution's environment. Solutions can
-ignore it; problem 6's Part 2 changes the output format for the same input, so a
+The runner sets `PRACTICE_PART=1` or `2` in the solution's environment. Solutions can
+ignore it. Lyft problem 6's Part 2 changes the output format for the same input, so a
 problem 6 solution can branch on it to keep both parts passing.
 
-## Stub template (for "reset N")
+## Deployment
+- Vercel project `zikompos-projects/interview-practice`. The hosted site is
+  interview.zikorachinedu.com, also at interview-practice-hazel.vercel.app.
+- Vercel loads the WSGI `app` from the root `server.py` (`"framework": "python"`). Don't
+  add an `api/` folder: new Vercel projects don't detect file-based Python functions.
+- Deploy with the Vercel CLI from this machine, not GitHub auto-deploys: hidden tests are
+  gitignored, so a git-based build wouldn't have them.
+- `.vercelignore` keeps `.reference/` out of the upload.
+- `/api/run` needs the `PRACTICE_PASSWORD` env var (Production) and refuses to run code
+  without it. The password is in `.vercel/practice-password.txt` (gitignored, never uploaded).
+  To change it: `vercel env rm PRACTICE_PASSWORD production`, then `vercel env add ...`, redeploy.
+- After deploying, check with `curl` (this Mac's python.org Python has no CA certificates).
+
+## Stub template (for "reset")
 ```python
 import sys
 
