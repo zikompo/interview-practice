@@ -87,9 +87,25 @@ def normalize(text):
     return lines
 
 
+def solution_env(part):
+    """Minimal environment for a solution run: no server settings or secrets leak in."""
+    env = {"PRACTICE_PART": str(part), "PATH": os.environ.get("PATH", "/usr/bin:/bin")}
+    for key in ("LANG", "LC_ALL", "SYSTEMROOT", "HOME"):
+        if key in os.environ:
+            env[key] = os.environ[key]
+    return env
+
+
+def diff_detail(expected, actual):
+    """Short unified diff between expected and actual normalized lines."""
+    diff = list(difflib.unified_diff(expected, actual, "expected", "actual", lineterm="", n=1))
+    if len(diff) > MAX_DIFF_LINES:
+        diff = diff[:MAX_DIFF_LINES] + [f"... ({len(diff) - MAX_DIFF_LINES} more diff lines)"]
+    return "\n".join(diff)
+
+
 def run_one(solution, in_path, part, hidden, timeout=TIMEOUT_SECONDS):
     expected = normalize(in_path.with_suffix(".out").read_text())
-    env = {**os.environ, "PRACTICE_PART": str(part)}
     start = time.perf_counter()
     try:
         with in_path.open("rb") as stdin:
@@ -98,7 +114,7 @@ def run_one(solution, in_path, part, hidden, timeout=TIMEOUT_SECONDS):
                 stdin=stdin,
                 capture_output=True,
                 timeout=timeout,
-                env=env,
+                env=solution_env(part),
                 cwd=solution.parent,
             )
     except subprocess.TimeoutExpired:
@@ -113,40 +129,38 @@ def run_one(solution, in_path, part, hidden, timeout=TIMEOUT_SECONDS):
     actual = normalize(proc.stdout.decode(errors="replace"))
     if actual == expected:
         return Result(in_path.stem, part, hidden, "PASS", seconds)
-
-    detail = ""
-    if not hidden:
-        diff = list(difflib.unified_diff(expected, actual, "expected", "actual", lineterm="", n=1))
-        if len(diff) > MAX_DIFF_LINES:
-            diff = diff[:MAX_DIFF_LINES] + [f"... ({len(diff) - MAX_DIFF_LINES} more diff lines)"]
-        detail = "\n".join(diff)
+    detail = "" if hidden else diff_detail(expected, actual)
     return Result(in_path.stem, part, hidden, "FAIL", seconds, detail)
+
+
+def collect_tests(set_name, problem, part=None, hidden=False):
+    """Return [(in_path, part, is_hidden)] in run order. part=None means both parts."""
+    name = resolve_problem(set_name, problem)
+    tests = []
+    for p in [part] if part else [1, 2]:
+        suites = [(problems_dir(set_name) / name / "tests" / f"part{p}", False)]
+        if hidden:
+            suites.append((hidden_dir(set_name) / name / f"part{p}", True))
+        for directory, is_hidden in suites:
+            tests += [(in_path, p, is_hidden) for in_path in sorted(directory.glob("*.in"))]
+    return tests
 
 
 def run_tests(set_name, problem, part=None, hidden=False, solution=None, budget=None,
               timeout=TIMEOUT_SECONDS):
-    """Run a problem's tests and return a list of Result. part=None means both parts.
+    """Run a problem's tests locally and return a list of Result.
 
     budget: optional total seconds; tests that would start after it are SKIPPED.
     """
     name = resolve_problem(set_name, problem)
     solution = Path(solution).resolve() if solution else problems_dir(set_name) / name / "solution.py"
-    parts = [part] if part else [1, 2]
-
-    suites = []
-    for p in parts:
-        suites.append((problems_dir(set_name) / name / "tests" / f"part{p}", p, False))
-        if hidden:
-            suites.append((hidden_dir(set_name) / name / f"part{p}", p, True))
-
     results = []
     start = time.perf_counter()
-    for directory, p, is_hidden in suites:
-        for in_path in sorted(directory.glob("*.in")):
-            if budget and time.perf_counter() - start > budget:
-                results.append(Result(in_path.stem, p, is_hidden, "SKIPPED", 0.0))
-                continue
-            results.append(run_one(solution, in_path, p, is_hidden, timeout))
+    for in_path, p, is_hidden in collect_tests(set_name, name, part, hidden):
+        if budget and time.perf_counter() - start > budget:
+            results.append(Result(in_path.stem, p, is_hidden, "SKIPPED", 0.0))
+            continue
+        results.append(run_one(solution, in_path, p, is_hidden, timeout))
     return results
 
 

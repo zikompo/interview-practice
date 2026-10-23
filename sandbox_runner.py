@@ -1,0 +1,80 @@
+"""Run a submission against a problem's tests inside a throwaway Vercel Sandbox VM.
+
+Used by the hosted site (server.py) so submitted code never runs inside the Vercel
+function. Each run boots a 1-vCPU microVM with no network access, uploads the code, the
+test inputs and sandbox_harness.py, runs the harness, and destroys the VM. Expected
+outputs stay here: the VM reports a hash of each output, and this module compares it.
+
+Auth comes from the deployment's OIDC token on Vercel, or VERCEL_OIDC_TOKEN locally
+(`vercel env pull` writes it to .env.local).
+"""
+import hashlib
+import json
+from pathlib import Path
+
+from run import Result, collect_tests, diff_detail, normalize, resolve_problem
+
+HARNESS = Path(__file__).resolve().parent / "sandbox_harness.py"
+WORKDIR = "/vercel/sandbox"
+IMAGE = "vercel/sandbox/python:3.14"
+VM_TIME_LIMIT_SECONDS = 90
+
+
+def _digest(lines):
+    """Must match sandbox_harness.digest()."""
+    return hashlib.sha256("\n".join(lines).encode()).hexdigest()
+
+
+def run_tests_in_sandbox(set_name, problem, code, part=None, hidden=False, timeout=6.0, budget=40.0):
+    """Same contract as run.run_tests(), but executes `code` in a Vercel Sandbox."""
+    from vercel.sandbox import NetworkPolicy, SandboxResources
+    from vercel.sandbox.sync import create_sandbox
+
+    name = resolve_problem(set_name, problem)
+    tests = collect_tests(set_name, name, part, hidden)
+    manifest = {
+        "solution": f"{WORKDIR}/solution.py",
+        "workdir": WORKDIR,
+        "timeout": timeout,
+        "budget": budget,
+        "tests": [
+            {"input": f"{WORKDIR}/tests/{i:03d}.in", "part": p, "hidden": is_hidden}
+            for i, (_, p, is_hidden) in enumerate(tests)
+        ],
+    }
+
+    with create_sandbox(
+        image=IMAGE,
+        resources=SandboxResources(vcpus=1),
+        network_policy=NetworkPolicy.deny_all(),
+        persistent=False,
+        execution_time_limit=VM_TIME_LIMIT_SECONDS,
+    ) as sandbox:
+        with sandbox.fs.batch() as batch:
+            batch.write_bytes(f"{WORKDIR}/solution.py", code.encode())
+            batch.write_bytes(f"{WORKDIR}/harness.py", HARNESS.read_bytes())
+            batch.write_bytes(f"{WORKDIR}/manifest.json", json.dumps(manifest).encode())
+            for i, (in_path, _, _) in enumerate(tests):
+                batch.write_bytes(f"{WORKDIR}/tests/{i:03d}.in", in_path.read_bytes())
+        proc = sandbox.run_process(
+            "python3", [f"{WORKDIR}/harness.py", f"{WORKDIR}/manifest.json"],
+            cwd=WORKDIR, capture_output=True,
+        )
+    if proc.returncode != 0:
+        raise RuntimeError(f"sandbox harness failed: {(proc.stderr or '')[-500:]}")
+    reports = json.loads(proc.stdout)
+
+    results = []
+    for (in_path, p, is_hidden), report in zip(tests, reports):
+        status, seconds = report["status"], report["seconds"]
+        if status == "DONE":
+            expected = normalize(in_path.with_suffix(".out").read_text())
+            if report["sha256"] == _digest(expected):
+                status, detail = "PASS", ""
+            else:
+                status = "FAIL"
+                detail = "" if is_hidden else diff_detail(expected, report["stdout"].split("\n") if report["stdout"] else [])
+        else:
+            detail = report.get("stderr", "") if not is_hidden else ""
+        results.append(Result(in_path.stem, p, is_hidden, status, seconds, detail))
+    return results

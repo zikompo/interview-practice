@@ -7,9 +7,10 @@ Locally it serves web/index.html, loads and saves sets/<set>/problems/NN-slug/so
 and runs tests through run.py's run_tests(), so results always match the command line.
 
 On Vercel this file is the entrypoint: Vercel loads the WSGI `app` below. Hosted mode
-sends code with each run instead of saving it to disk, and /api/run requires the
-PRACTICE_PASSWORD env var in an X-Practice-Password header.
-Hidden tests always return only name, status and runtime.
+sends code with each run instead of saving it to disk, and runs it in a throwaway
+Vercel Sandbox VM (sandbox_runner.py), never inside the function itself. If the
+PRACTICE_PASSWORD env var is set, /api/run also requires it in an X-Practice-Password
+header; unset means open. Hidden tests always return only name, status and runtime.
 """
 import argparse
 import hmac
@@ -29,7 +30,7 @@ from run import (
 WEB_DIR = Path(__file__).resolve().parent / "web"
 STATIC_TYPES = {".html": "text/html", ".css": "text/css", ".js": "text/javascript"}
 HOSTED_TIMEOUT_SECONDS = 6   # per test
-HOSTED_BUDGET_SECONDS = 45   # per run; stays under the function's maxDuration
+HOSTED_BUDGET_SECONDS = 40   # per run; leaves room for VM boot under the function's maxDuration
 MAX_BODY_BYTES = 210_000
 MAX_CODE_BYTES = 200_000
 
@@ -123,11 +124,11 @@ class App:
         return json_response(200, {"saved": True})
 
     def authorized(self, headers):
-        if not self.hosted:
-            return True
         expected = os.environ.get("PRACTICE_PASSWORD", "")
+        if not self.hosted or not expected:
+            return True
         given = headers.get("x-practice-password", "")
-        return bool(expected) and hmac.compare_digest(given.encode(), expected.encode())
+        return hmac.compare_digest(given.encode(), expected.encode())
 
     def post(self, parts, headers, body):
         if parts != ["api", "run"]:
@@ -149,14 +150,21 @@ class App:
             return json_response(413, {"error": "code too large"})
 
         hidden = bool(req.get("hidden"))
-        limits = {"budget": HOSTED_BUDGET_SECONDS, "timeout": HOSTED_TIMEOUT_SECONDS} if self.hosted else {}
-        if isinstance(code, str):
+        if self.hosted:
+            from sandbox_runner import run_tests_in_sandbox
+
+            try:
+                results = run_tests_in_sandbox(set_name, name, code, part, hidden,
+                                               HOSTED_TIMEOUT_SECONDS, HOSTED_BUDGET_SECONDS)
+            except Exception as err:  # sandbox quota, auth or API errors
+                return json_response(503, {"error": f"sandbox unavailable: {type(err).__name__}"})
+        elif isinstance(code, str):
             with tempfile.TemporaryDirectory() as tmp:
                 solution = Path(tmp) / "solution.py"
                 solution.write_text(code)
-                results = run_tests(set_name, name, part, hidden, solution, **limits)
+                results = run_tests(set_name, name, part, hidden, solution)
         else:
-            results = run_tests(set_name, name, part, hidden, **limits)
+            results = run_tests(set_name, name, part, hidden)
 
         payload = []
         for r in results:

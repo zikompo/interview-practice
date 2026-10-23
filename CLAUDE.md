@@ -40,7 +40,9 @@ The spec comes from `PROBLEM_SET_PROMPT.md`. Steps:
 run.py                   test runner (run_tests() is shared with server.py)
 timer.py                 90-minute countdown
 server.py, web/          CoderPad-style UI: local server, and the WSGI `app` Vercel runs
-vercel.json              Vercel config (python preset, server.py function)
+sandbox_runner.py        hosted runs: executes code in a Vercel Sandbox VM
+sandbox_harness.py       runs inside the VM; returns hashes for hidden tests
+vercel.json, requirements.txt   Vercel config (python preset) and vercel-sandbox pin
 tools/new_set.py         spec -> sets/<name>/ scaffold
 PROBLEM_SET_PROMPT.md    prompt for generating a new company's spec
 sets/<name>/SPEC.md      the problem set
@@ -75,9 +77,17 @@ problem 6 solution can branch on it to keep both parts passing.
   include them. `vercel deploy --prod` from this machine also works.
 - Reference solutions stay local (`.reference/` is gitignored and in `.vercelignore`). After
   regenerating hidden tests with `build_hidden.py`, commit the changed `.hidden-tests/`.
-- `/api/run` needs the `PRACTICE_PASSWORD` env var (Production) and refuses to run code
-  without it. The password is in `.vercel/practice-password.txt` (gitignored, never uploaded).
-  To change it: `vercel env rm PRACTICE_PASSWORD production`, then `vercel env add ...`, redeploy.
+- Hosted runs never execute inside the function. `sandbox_runner.py` boots a throwaway
+  Vercel Sandbox microVM per run: 1 vCPU, network blocked, not persistent, 90s limit.
+  Only the code and test *inputs* go in. Expected outputs stay in the function, and the
+  VM returns sha256 hashes for hidden tests, so hidden answers can't leak.
+- The site is open (no password). Abuse protection comes from a Vercel firewall rule,
+  "Rate limit test runs": 60 POST /api/run per IP per 10 min. Optionally set
+  `PRACTICE_PASSWORD` (Production) to require a password again; unset means open.
+- Hobby Sandbox quota: 5 CPU-hrs, 5,000 creations a month (one per Run). Exceeding it
+  pauses sandbox creation (runs return 503) for up to 30 days; nothing is ever charged.
+- To test the sandbox path locally: `vercel env pull` (refreshes `VERCEL_OIDC_TOKEN` in
+  `.env.local`, valid ~12h), then use a venv with `pip install -r requirements.txt`.
 - After deploying, check with `curl` (this Mac's python.org Python has no CA certificates).
 
 ## Stub template (for "reset")
