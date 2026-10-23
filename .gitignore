@@ -1,5 +1,4 @@
 .reference/
-.hidden-tests/
 __pycache__/
 .vercel
 .env*

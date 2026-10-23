@@ -1,0 +1,8 @@
+SET a 1
+DELETE a
+DELETE a
+COUNT 1
+GET a
+SET a 1
+GET a
+COUNT 1

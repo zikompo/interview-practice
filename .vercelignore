@@ -1,5 +1,6 @@
-# Uploaded by `vercel deploy`: everything except these. Hidden tests ARE uploaded (the
-# function reads them server-side); reference solutions are not.
+# Kept out of `vercel deploy` uploads. GitHub deploys skip these anyway because they're
+# gitignored or not needed at runtime. Hidden tests ARE deployed: the function reads them
+# server-side and never sends their contents to the browser.
 .git
 .claude
 sets/*/.reference

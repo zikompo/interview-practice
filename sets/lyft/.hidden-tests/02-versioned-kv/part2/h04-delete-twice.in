@@ -1,0 +1,7 @@
+PUT a x
+DELETE a
+DELETE a
+GET a
+GET a 1
+GET a 2
+GET a 3

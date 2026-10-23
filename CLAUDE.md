@@ -46,7 +46,7 @@ PROBLEM_SET_PROMPT.md    prompt for generating a new company's spec
 sets/<name>/SPEC.md      the problem set
 sets/<name>/problems/NN-slug/   README.md, solution.py (mine), tests/part{1,2}/*.in|*.out
 sets/<name>/.reference/  reference solutions + build_hidden.py (gitignored)
-sets/<name>/.hidden-tests/      hidden tests (gitignored)
+sets/<name>/.hidden-tests/      hidden tests (committed; honor system, I don't open them)
 ```
 
 ## Commands
@@ -59,7 +59,7 @@ python3 run.py 1 --hidden              # plus hidden tests
 python3 run.py 2 --set stripe          # another set
 python3 server.py                      # web UI at http://127.0.0.1:8000 (saves to solution.py)
 python3 sets/lyft/.reference/build_hidden.py   # regenerate Lyft hidden tests
-vercel deploy --prod                   # deploy (from this machine, so hidden tests ship)
+git push                               # deploy: pushes to main auto-deploy to production
 ```
 The runner sets `PRACTICE_PART=1` or `2` in the solution's environment. Solutions can
 ignore it. Lyft problem 6's Part 2 changes the output format for the same input, so a
@@ -70,9 +70,11 @@ problem 6 solution can branch on it to keep both parts passing.
   interview.zikorachinedu.com, also at interview-practice-hazel.vercel.app.
 - Vercel loads the WSGI `app` from the root `server.py` (`"framework": "python"`). Don't
   add an `api/` folder: new Vercel projects don't detect file-based Python functions.
-- Deploy with the Vercel CLI from this machine, not GitHub auto-deploys: hidden tests are
-  gitignored, so a git-based build wouldn't have them.
-- `.vercelignore` keeps `.reference/` out of the upload.
+- Deploys come from GitHub: the project is connected to `zikompo/lyft_practice` (private),
+  and every push to `main` deploys to production. Hidden tests are committed, so git builds
+  include them. `vercel deploy --prod` from this machine also works.
+- Reference solutions stay local (`.reference/` is gitignored and in `.vercelignore`). After
+  regenerating hidden tests with `build_hidden.py`, commit the changed `.hidden-tests/`.
 - `/api/run` needs the `PRACTICE_PASSWORD` env var (Production) and refuses to run code
   without it. The password is in `.vercel/practice-password.txt` (gitignored, never uploaded).
   To change it: `vercel env rm PRACTICE_PASSWORD production`, then `vercel env add ...`, redeploy.
