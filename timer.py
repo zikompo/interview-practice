@@ -1,16 +1,22 @@
-"""90-minute interview countdown with warnings at 45, 15 and 5 minutes left.
+"""Interview countdown (90 minutes by default) with warnings at halfway, 15 and 5 minutes left.
 
     python3 timer.py
+    python3 timer.py --minutes 60
 """
 import argparse
 import sys
 import time
 
-WARNINGS = {
-    45 * 60: "45 minutes left. Part 1 should be passing and cleaned up by now.",
-    15 * 60: "15 minutes left. Wrap up the current part; leave time to tidy.",
-    5 * 60: "5 minutes left. Stop adding features. Make sure it runs.",
-}
+
+def warnings_for(total):
+    """{seconds_left: message} for halfway, 15 and 5 minutes left, keeping only those that fit."""
+    half = total / 2
+    marks = {
+        half: f"Halfway: {round(half / 60)} minutes left. Part 1 should be passing and cleaned up by now.",
+        15 * 60: "15 minutes left. Wrap up the current part; leave time to tidy.",
+        5 * 60: "5 minutes left. Stop adding features. Make sure it runs.",
+    }
+    return {mark: msg for mark, msg in marks.items() if 60 <= mark < total}
 
 
 def fmt(seconds):
@@ -20,12 +26,13 @@ def fmt(seconds):
 
 def countdown(total):
     start = time.monotonic()
+    warnings = warnings_for(total)
     warned = set()
     try:
         while True:
             left = total - (time.monotonic() - start)
-            for mark, message in WARNINGS.items():
-                if left <= mark and mark not in warned and mark < total:
+            for mark, message in warnings.items():
+                if left <= mark and mark not in warned:
                     warned.add(mark)
                     sys.stdout.write(f"\r\a>>> {message}\n")
             if left <= 0:

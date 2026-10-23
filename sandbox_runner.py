@@ -12,7 +12,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from run import Result, collect_tests, diff_detail, normalize, resolve_problem
+from run import Result, collect_tests, diff_detail, normalize, resolve_problem, shown
 
 HARNESS = Path(__file__).resolve().parent / "sandbox_harness.py"
 WORKDIR = "/vercel/sandbox"
@@ -67,14 +67,15 @@ def run_tests_in_sandbox(set_name, problem, code, part=None, hidden=False, timeo
     results = []
     for (in_path, p, is_hidden), report in zip(tests, reports):
         status, seconds = report["status"], report["seconds"]
+        expected = normalize(in_path.with_suffix(".out").read_text())
+        actual = report["stdout"].split("\n") if report.get("stdout") else []
+        detail = ""
         if status == "DONE":
-            expected = normalize(in_path.with_suffix(".out").read_text())
-            if report["sha256"] == _digest(expected):
-                status, detail = "PASS", ""
-            else:
-                status = "FAIL"
-                detail = "" if is_hidden else diff_detail(expected, report["stdout"].split("\n") if report["stdout"] else [])
-        else:
-            detail = report.get("stderr", "") if not is_hidden else ""
-        results.append(Result(in_path.stem, p, is_hidden, status, seconds, detail))
+            status = "PASS" if report["sha256"] == _digest(expected) else "FAIL"
+            if status == "FAIL" and not is_hidden:
+                detail = diff_detail(expected, actual)
+        elif not is_hidden:
+            detail = report.get("stderr", "")
+        extra = {} if is_hidden or status == "SKIPPED" else shown(in_path, expected, actual)
+        results.append(Result(in_path.stem, p, is_hidden, status, seconds, detail, **extra))
     return results

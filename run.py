@@ -26,6 +26,7 @@ SLOW_SECONDS = 2.0
 TIMEOUT_SECONDS = float(os.environ.get("PRACTICE_TIMEOUT", "10"))
 MAX_DIFF_LINES = 15
 MAX_STDERR_LINES = 8
+MAX_SHOWN_CHARS = 20_000  # input/output/expected returned per visible test
 
 
 @dataclass
@@ -36,6 +37,11 @@ class Result:
     status: str  # PASS, FAIL, CRASH, TIMEOUT, SKIPPED
     seconds: float
     detail: str = ""  # diff or stderr tail; always empty for hidden tests
+    # Visible tests only (always empty for hidden): the test input, the expected output,
+    # and what the solution printed, each normalized and truncated to MAX_SHOWN_CHARS.
+    input: str = ""
+    expected: str = ""
+    actual: str = ""
 
     @property
     def slow(self):
@@ -96,6 +102,15 @@ def solution_env(part):
     return env
 
 
+def shown(in_path, expected_lines, actual_lines):
+    """Input/expected/actual fields for a visible test result."""
+    return {
+        "input": in_path.read_text()[:MAX_SHOWN_CHARS],
+        "expected": "\n".join(expected_lines)[:MAX_SHOWN_CHARS],
+        "actual": "\n".join(actual_lines)[:MAX_SHOWN_CHARS],
+    }
+
+
 def diff_detail(expected, actual):
     """Short unified diff between expected and actual normalized lines."""
     diff = list(difflib.unified_diff(expected, actual, "expected", "actual", lineterm="", n=1))
@@ -118,19 +133,20 @@ def run_one(solution, in_path, part, hidden, timeout=TIMEOUT_SECONDS):
                 cwd=solution.parent,
             )
     except subprocess.TimeoutExpired:
-        return Result(in_path.stem, part, hidden, "TIMEOUT", time.perf_counter() - start)
+        extra = {} if hidden else shown(in_path, expected, [])
+        return Result(in_path.stem, part, hidden, "TIMEOUT", time.perf_counter() - start, **extra)
     seconds = time.perf_counter() - start
+    actual = normalize(proc.stdout.decode(errors="replace"))
+    extra = {} if hidden else shown(in_path, expected, actual)
 
     if proc.returncode != 0:
         stderr = proc.stderr.decode(errors="replace").strip().splitlines()
         detail = "" if hidden else "\n".join(stderr[-MAX_STDERR_LINES:])
-        return Result(in_path.stem, part, hidden, "CRASH", seconds, detail)
-
-    actual = normalize(proc.stdout.decode(errors="replace"))
+        return Result(in_path.stem, part, hidden, "CRASH", seconds, detail, **extra)
     if actual == expected:
-        return Result(in_path.stem, part, hidden, "PASS", seconds)
+        return Result(in_path.stem, part, hidden, "PASS", seconds, **extra)
     detail = "" if hidden else diff_detail(expected, actual)
-    return Result(in_path.stem, part, hidden, "FAIL", seconds, detail)
+    return Result(in_path.stem, part, hidden, "FAIL", seconds, detail, **extra)
 
 
 def collect_tests(set_name, problem, part=None, hidden=False):

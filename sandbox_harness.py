@@ -45,7 +45,10 @@ def run_test(manifest, test):
     except subprocess.TimeoutExpired:
         return {"status": "TIMEOUT", "seconds": time.perf_counter() - start}
     seconds = time.perf_counter() - start
+    lines = normalize(proc.stdout.decode(errors="replace"))
     result = {"seconds": seconds}
+    if not test["hidden"]:
+        result["stdout"] = "\n".join(lines)[:MAX_VISIBLE_CHARS]
 
     if proc.returncode != 0:
         result["status"] = "CRASH"
@@ -54,11 +57,8 @@ def run_test(manifest, test):
             result["stderr"] = "\n".join(stderr[-MAX_STDERR_LINES:])
         return result
 
-    lines = normalize(proc.stdout.decode(errors="replace"))
     result["status"] = "DONE"
     result["sha256"] = digest(lines)
-    if not test["hidden"]:
-        result["stdout"] = "\n".join(lines)[:MAX_VISIBLE_CHARS]
     return result
 
 

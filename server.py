@@ -170,7 +170,8 @@ class App:
         for r in results:
             item = asdict(r) | {"slow": r.slow}
             if r.hidden:
-                item.pop("detail")
+                for key in ("detail", "input", "expected", "actual"):
+                    item.pop(key)
             payload.append(item)
         return json_response(200, {
             "set": set_name,

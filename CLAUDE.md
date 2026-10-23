@@ -54,7 +54,8 @@ sets/<name>/.hidden-tests/      hidden tests (committed; honor system, I don't o
 ## Commands
 `python` is not on PATH here; use `python3`.
 ```
-python3 timer.py                       # 90-minute countdown
+python3 timer.py                       # 90-minute countdown (--minutes 60 for another length;
+                                       # in the web UI, click the clock before starting)
 python3 run.py 1                       # Lyft problem 1, visible tests, both parts
 python3 run.py 1 --part 2              # one part
 python3 run.py 1 --hidden              # plus hidden tests
