@@ -40,6 +40,7 @@ The spec comes from `PROBLEM_SET_PROMPT.md`. Steps:
 ## Layout
 ```
 run.py                   test runner (run_tests() is shared with server.py)
+prelude.py               launches every solution with common imports already in scope
 timer.py                 90-minute countdown
 server.py, web/          CoderPad-style UI: local server, and the WSGI `app` Vercel runs
 sandbox_runner.py        hosted runs: executes code in a Vercel Sandbox VM
@@ -75,6 +76,9 @@ python3 server.py                      # web UI at http://127.0.0.1:8000 (saves 
 python3 sets/lyft/.reference/build_hidden.py   # regenerate Lyft hidden tests
 git push                               # deploy: pushes to main auto-deploy to production
 ```
+Solutions run through `prelude.py` (locally and in the sandbox), so common imports
+(collections, heapq, bisect, itertools, math, re, Decimal, dataclass, functools, ...) are
+already in scope, like LeetCode. The stub only imports sys.
 The runner sets `PRACTICE_PART=1` or `2` in the solution's environment. Solutions can
 ignore it. Lyft problem 6's Part 2 changes the output format for the same input, so a
 problem 6 solution can branch on it to keep both parts passing.
@@ -106,17 +110,7 @@ problem 6 solution can branch on it to keep both parts passing.
 
 ## Stub template (for "reset")
 ```python
-# Common imports, ready to use. Delete the ones you don't need before you call it done.
-import bisect
-import heapq
-import itertools
-import math
-import re
 import sys
-from collections import Counter, OrderedDict, defaultdict, deque
-from dataclasses import dataclass, field
-from decimal import ROUND_HALF_UP, Decimal
-from functools import cache, lru_cache, reduce
 
 
 def main():

@@ -20,6 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 SETS_DIR = ROOT / "sets"
+PRELUDE = ROOT / "prelude.py"  # runs solutions with common imports in scope
 DEFAULT_SET = os.environ.get("PRACTICE_SET", "lyft")
 
 SLOW_SECONDS = 2.0
@@ -165,7 +166,7 @@ def run_one(solution, test, timeout=TIMEOUT_SECONDS):
     try:
         with test.in_path.open("rb") as stdin:
             proc = subprocess.run(
-                [sys.executable, str(solution)],
+                [sys.executable, str(PRELUDE), str(solution)],
                 stdin=stdin,
                 capture_output=True,
                 timeout=timeout,

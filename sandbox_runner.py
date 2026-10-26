@@ -2,7 +2,7 @@
 
 Used by the hosted site (server.py) so submitted code never runs inside the Vercel
 function. Each run boots a 1-vCPU microVM with no network access, uploads the code, the
-test inputs and sandbox_harness.py, runs the harness, and destroys the VM. Expected
+test inputs, sandbox_harness.py and prelude.py, runs the harness, and destroys the VM. Expected
 outputs stay here: the VM reports a hash of each output, and this module compares it.
 
 Auth comes from the deployment's OIDC token on Vercel, or VERCEL_OIDC_TOKEN locally
@@ -14,7 +14,9 @@ from pathlib import Path
 
 from run import Result, collect_tests, diff_detail, resolve_problem, shown
 
-HARNESS = Path(__file__).resolve().parent / "sandbox_harness.py"
+HERE = Path(__file__).resolve().parent
+HARNESS = HERE / "sandbox_harness.py"
+PRELUDE = HERE / "prelude.py"
 WORKDIR = "/vercel/sandbox"
 IMAGE = "vercel/sandbox/python:3.14"
 VM_TIME_LIMIT_SECONDS = 90
@@ -35,6 +37,7 @@ def run_tests_in_sandbox(set_name, problem, code, part=None, hidden=False, timeo
     tests = collect_tests(set_name, name, part, hidden) + list(extra_tests)
     manifest = {
         "solution": f"{WORKDIR}/solution.py",
+        "prelude": f"{WORKDIR}/prelude.py",
         "workdir": WORKDIR,
         "timeout": timeout,
         "budget": budget,
@@ -55,6 +58,7 @@ def run_tests_in_sandbox(set_name, problem, code, part=None, hidden=False, timeo
         with sandbox.fs.batch() as batch:
             batch.write_bytes(f"{WORKDIR}/solution.py", code.encode())
             batch.write_bytes(f"{WORKDIR}/harness.py", HARNESS.read_bytes())
+            batch.write_bytes(f"{WORKDIR}/prelude.py", PRELUDE.read_bytes())
             batch.write_bytes(f"{WORKDIR}/manifest.json", json.dumps(manifest).encode())
             for i, test in enumerate(tests):
                 batch.write_bytes(f"{WORKDIR}/tests/{i:03d}.in", test.in_path.read_bytes())

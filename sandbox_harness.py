@@ -2,7 +2,7 @@
 
     python3 sandbox_harness.py manifest.json
 
-The manifest lists the solution path, per-test input files, timeout and budget. Expected
+The manifest lists the solution and prelude.py paths, per-test input files, timeout and budget. Expected
 outputs never enter the VM: for each test this prints back its status, runtime and a
 sha256 of the normalized stdout. Visible tests also return stdout/stderr so the server can
 show them; hidden tests return stdout only when marked keep_stdout (small ones, so the
@@ -36,7 +36,7 @@ def run_test(manifest, test):
     try:
         with open(test["input"], "rb") as stdin:
             proc = subprocess.run(
-                [sys.executable, manifest["solution"]],
+                [sys.executable, manifest["prelude"], manifest["solution"]],
                 stdin=stdin,
                 capture_output=True,
                 timeout=manifest["timeout"],
