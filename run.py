@@ -26,7 +26,7 @@ SLOW_SECONDS = 2.0
 TIMEOUT_SECONDS = float(os.environ.get("PRACTICE_TIMEOUT", "10"))
 MAX_DIFF_LINES = 15
 MAX_STDERR_LINES = 8
-MAX_SHOWN_CHARS = 20_000  # input/output/expected returned per visible test
+MAX_SHOWN_CHARS = 20_000  # input/output/expected returned per test (hidden: only if small)
 
 
 @dataclass
@@ -34,14 +34,18 @@ class Result:
     name: str
     part: int
     hidden: bool
-    status: str  # PASS, FAIL, CRASH, TIMEOUT, SKIPPED
+    status: str  # PASS, FAIL, CRASH, TIMEOUT, SKIPPED, or RAN (custom case, no expected)
     seconds: float
     detail: str = ""  # diff or stderr tail; always empty for hidden tests
-    # Visible tests only (always empty for hidden): the test input, the expected output,
-    # and what the solution printed, each normalized and truncated to MAX_SHOWN_CHARS.
+    # The test input, the expected output and what the solution printed, normalized and
+    # truncated to MAX_SHOWN_CHARS. Filled for visible and custom tests, and for hidden
+    # tests whose input fits in MAX_SHOWN_CHARS (the server strips those before replying,
+    # except the first failure it lets the UI reveal). The CLI never prints them.
     input: str = ""
     expected: str = ""
     actual: str = ""
+    captured: bool = False  # whether input/expected/actual above were filled in
+    custom: bool = False
 
     @property
     def slow(self):
@@ -50,6 +54,21 @@ class Result:
     @property
     def passed(self):
         return self.status == "PASS"
+
+
+@dataclass
+class TestCase:
+    in_path: Path  # the expected output, if known, is in_path with an .out suffix
+    part: int
+    hidden: bool = False
+    custom: bool = False
+
+    def expected_lines(self):
+        out_path = self.in_path.with_suffix(".out")
+        return normalize(out_path.read_text()) if out_path.exists() else None
+
+    def showable(self):
+        return not self.hidden or self.in_path.stat().st_size <= MAX_SHOWN_CHARS
 
 
 def list_sets():
@@ -102,12 +121,16 @@ def solution_env(part):
     return env
 
 
-def shown(in_path, expected_lines, actual_lines):
-    """Input/expected/actual fields for a visible test result."""
+def shown(test, expected_lines, actual_lines):
+    """Input/expected/actual fields for a result, or {} when the test isn't showable."""
+    if not test.showable():
+        return {}
     return {
-        "input": in_path.read_text()[:MAX_SHOWN_CHARS],
-        "expected": "\n".join(expected_lines)[:MAX_SHOWN_CHARS],
+        "input": test.in_path.read_text()[:MAX_SHOWN_CHARS],
+        "expected": "\n".join(expected_lines or [])[:MAX_SHOWN_CHARS],
         "actual": "\n".join(actual_lines)[:MAX_SHOWN_CHARS],
+        "captured": True,
+        "custom": test.custom,
     }
 
 
@@ -119,38 +142,45 @@ def diff_detail(expected, actual):
     return "\n".join(diff)
 
 
-def run_one(solution, in_path, part, hidden, timeout=TIMEOUT_SECONDS):
-    expected = normalize(in_path.with_suffix(".out").read_text())
+def judge(test, returncode, actual, stderr, seconds):
+    """Turn one finished run into a Result. returncode None means it timed out."""
+    expected = test.expected_lines()
+    extra = shown(test, expected, actual)
+    name, part, hidden = test.in_path.stem, test.part, test.hidden
+    if returncode is None:
+        return Result(name, part, hidden, "TIMEOUT", seconds, **extra)
+    if returncode != 0:
+        detail = "" if hidden else "\n".join(stderr.strip().splitlines()[-MAX_STDERR_LINES:])
+        return Result(name, part, hidden, "CRASH", seconds, detail, **extra)
+    if expected is None:
+        return Result(name, part, hidden, "RAN", seconds, **extra)
+    if actual == expected:
+        return Result(name, part, hidden, "PASS", seconds, **extra)
+    detail = "" if hidden else diff_detail(expected, actual)
+    return Result(name, part, hidden, "FAIL", seconds, detail, **extra)
+
+
+def run_one(solution, test, timeout=TIMEOUT_SECONDS):
     start = time.perf_counter()
     try:
-        with in_path.open("rb") as stdin:
+        with test.in_path.open("rb") as stdin:
             proc = subprocess.run(
                 [sys.executable, str(solution)],
                 stdin=stdin,
                 capture_output=True,
                 timeout=timeout,
-                env=solution_env(part),
+                env=solution_env(test.part),
                 cwd=solution.parent,
             )
     except subprocess.TimeoutExpired:
-        extra = {} if hidden else shown(in_path, expected, [])
-        return Result(in_path.stem, part, hidden, "TIMEOUT", time.perf_counter() - start, **extra)
-    seconds = time.perf_counter() - start
+        return judge(test, None, [], "", time.perf_counter() - start)
     actual = normalize(proc.stdout.decode(errors="replace"))
-    extra = {} if hidden else shown(in_path, expected, actual)
-
-    if proc.returncode != 0:
-        stderr = proc.stderr.decode(errors="replace").strip().splitlines()
-        detail = "" if hidden else "\n".join(stderr[-MAX_STDERR_LINES:])
-        return Result(in_path.stem, part, hidden, "CRASH", seconds, detail, **extra)
-    if actual == expected:
-        return Result(in_path.stem, part, hidden, "PASS", seconds, **extra)
-    detail = "" if hidden else diff_detail(expected, actual)
-    return Result(in_path.stem, part, hidden, "FAIL", seconds, detail, **extra)
+    stderr = proc.stderr.decode(errors="replace")
+    return judge(test, proc.returncode, actual, stderr, time.perf_counter() - start)
 
 
 def collect_tests(set_name, problem, part=None, hidden=False):
-    """Return [(in_path, part, is_hidden)] in run order. part=None means both parts."""
+    """Return the problem's TestCases in run order. part=None means both parts."""
     name = resolve_problem(set_name, problem)
     tests = []
     for p in [part] if part else [1, 2]:
@@ -158,13 +188,32 @@ def collect_tests(set_name, problem, part=None, hidden=False):
         if hidden:
             suites.append((hidden_dir(set_name) / name / f"part{p}", True))
         for directory, is_hidden in suites:
-            tests += [(in_path, p, is_hidden) for in_path in sorted(directory.glob("*.in"))]
+            tests += [TestCase(in_path, p, is_hidden) for in_path in sorted(directory.glob("*.in"))]
     return tests
 
 
+def reference_path(set_name, problem):
+    """The local reference solution for a problem, or None (references aren't deployed)."""
+    path = SETS_DIR / set_name / ".reference" / f"{resolve_problem(set_name, problem)}.py"
+    return path if path.exists() else None
+
+
+def reference_output(set_name, problem, input_text, part, timeout=TIMEOUT_SECONDS):
+    """Run the reference solution on input_text; return its normalized output or None."""
+    path = reference_path(set_name, problem)
+    if not path:
+        return None
+    try:
+        proc = subprocess.run([sys.executable, str(path)], input=input_text.encode(),
+                              capture_output=True, timeout=timeout, env=solution_env(part))
+    except subprocess.TimeoutExpired:
+        return None
+    return normalize(proc.stdout.decode(errors="replace")) if proc.returncode == 0 else None
+
+
 def run_tests(set_name, problem, part=None, hidden=False, solution=None, budget=None,
-              timeout=TIMEOUT_SECONDS):
-    """Run a problem's tests locally and return a list of Result.
+              timeout=TIMEOUT_SECONDS, extra_tests=()):
+    """Run a problem's tests (plus any extra custom TestCases) locally; return Results.
 
     budget: optional total seconds; tests that would start after it are SKIPPED.
     """
@@ -172,11 +221,12 @@ def run_tests(set_name, problem, part=None, hidden=False, solution=None, budget=
     solution = Path(solution).resolve() if solution else problems_dir(set_name) / name / "solution.py"
     results = []
     start = time.perf_counter()
-    for in_path, p, is_hidden in collect_tests(set_name, name, part, hidden):
+    for test in collect_tests(set_name, name, part, hidden) + list(extra_tests):
         if budget and time.perf_counter() - start > budget:
-            results.append(Result(in_path.stem, p, is_hidden, "SKIPPED", 0.0))
+            results.append(Result(test.in_path.stem, test.part, test.hidden, "SKIPPED", 0.0,
+                                  custom=test.custom))
             continue
-        results.append(run_one(solution, in_path, p, is_hidden, timeout))
+        results.append(run_one(solution, test, timeout))
     return results
 
 

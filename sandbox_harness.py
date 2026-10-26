@@ -5,7 +5,8 @@
 The manifest lists the solution path, per-test input files, timeout and budget. Expected
 outputs never enter the VM: for each test this prints back its status, runtime and a
 sha256 of the normalized stdout. Visible tests also return stdout/stderr so the server can
-show a diff; hidden tests return nothing else. Output is one JSON list on stdout.
+show them; hidden tests return stdout only when marked keep_stdout (small ones, so the
+server can reveal a first failure). Output is one JSON list on stdout.
 """
 import hashlib
 import json
@@ -47,7 +48,7 @@ def run_test(manifest, test):
     seconds = time.perf_counter() - start
     lines = normalize(proc.stdout.decode(errors="replace"))
     result = {"seconds": seconds}
-    if not test["hidden"]:
+    if not test["hidden"] or test.get("keep_stdout"):
         result["stdout"] = "\n".join(lines)[:MAX_VISIBLE_CHARS]
 
     if proc.returncode != 0:

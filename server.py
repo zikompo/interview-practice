@@ -23,16 +23,19 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from run import (
-    DEFAULT_SET, SETS_DIR, list_problems, list_sets, problems_dir, resolve_problem,
-    resolve_set, run_tests,
+    DEFAULT_SET, SETS_DIR, TestCase, collect_tests, list_problems, list_sets, problems_dir,
+    reference_output, reference_path, resolve_problem, resolve_set, run_tests,
 )
 
 WEB_DIR = Path(__file__).resolve().parent / "web"
 STATIC_TYPES = {".html": "text/html", ".css": "text/css", ".js": "text/javascript"}
 HOSTED_TIMEOUT_SECONDS = 6   # per test
 HOSTED_BUDGET_SECONDS = 40   # per run; leaves room for VM boot under the function's maxDuration
-MAX_BODY_BYTES = 210_000
+MAX_BODY_BYTES = 1_300_000
 MAX_CODE_BYTES = 200_000
+MAX_CUSTOM_CASES = 10
+MAX_CUSTOM_CHARS = 50_000  # per custom input or expected output
+FAILED = ("FAIL", "CRASH", "TIMEOUT")
 
 
 def first_heading(path, fallback):
@@ -58,6 +61,24 @@ def lookup(set_ident, problem_ident=None):
         return set_name, resolve_problem(set_name, problem_ident) if problem_ident else None
     except ValueError:
         return None, None
+
+
+def parse_custom(raw):
+    """Validate the request's custom cases: a list of {"input": str, "expected": str|None}."""
+    if raw is None:
+        return []
+    if not isinstance(raw, list) or len(raw) > MAX_CUSTOM_CASES:
+        raise ValueError(f"custom must be a list of at most {MAX_CUSTOM_CASES} cases")
+    cases = []
+    for case in raw:
+        text = case.get("input") if isinstance(case, dict) else None
+        expected = case.get("expected") or ""
+        if not isinstance(text, str) or not isinstance(expected, str):
+            raise ValueError("each custom case needs a string input")
+        if len(text) > MAX_CUSTOM_CHARS or len(expected) > MAX_CUSTOM_CHARS:
+            raise ValueError(f"custom inputs and outputs are limited to {MAX_CUSTOM_CHARS} characters")
+        cases.append((text, expected))
+    return cases
 
 
 def json_response(status, obj):
@@ -104,6 +125,14 @@ class App:
                 "title": problem_title(set_name, name),
                 "readme": (pdir / "README.md").read_text(),
                 "solution": (pdir / "solution.py").read_text(),
+                "examples": [
+                    {"part": t.part, "input": t.in_path.read_text(),
+                     "expected": "\n".join(t.expected_lines())}
+                    for t in collect_tests(set_name, name)
+                ],
+                # Blank expected outputs on custom cases get filled from the reference
+                # solution, which only exists locally (it isn't committed or deployed).
+                "referenceExpected": not self.hosted and reference_path(set_name, name) is not None,
             })
         filename = "index.html" if not parts else "/".join(parts)
         target = (WEB_DIR / filename).resolve()
@@ -149,37 +178,77 @@ class App:
         if isinstance(code, str) and len(code.encode()) > MAX_CODE_BYTES:
             return json_response(413, {"error": "code too large"})
 
+        try:
+            custom = parse_custom(req.get("custom"))
+        except ValueError as err:
+            return json_response(400, {"error": str(err)})
+
         hidden = bool(req.get("hidden"))
-        if self.hosted:
-            from sandbox_runner import run_tests_in_sandbox
+        with tempfile.TemporaryDirectory() as tmp:
+            extra_tests, sources = self.write_custom(Path(tmp), set_name, name, custom, part or 2)
+            if self.hosted:
+                from sandbox_runner import run_tests_in_sandbox
 
-            try:
-                results = run_tests_in_sandbox(set_name, name, code, part, hidden,
-                                               HOSTED_TIMEOUT_SECONDS, HOSTED_BUDGET_SECONDS)
-            except Exception as err:  # sandbox quota, auth or API errors
-                return json_response(503, {"error": f"sandbox unavailable: {type(err).__name__}"})
-        elif isinstance(code, str):
-            with tempfile.TemporaryDirectory() as tmp:
-                solution = Path(tmp) / "solution.py"
-                solution.write_text(code)
-                results = run_tests(set_name, name, part, hidden, solution)
-        else:
-            results = run_tests(set_name, name, part, hidden)
+                try:
+                    results = run_tests_in_sandbox(set_name, name, code, part, hidden,
+                                                   HOSTED_TIMEOUT_SECONDS, HOSTED_BUDGET_SECONDS,
+                                                   extra_tests)
+                except Exception as err:  # sandbox quota, auth or API errors
+                    return json_response(503, {"error": f"sandbox unavailable: {type(err).__name__}"})
+            else:
+                solution = None
+                if isinstance(code, str):
+                    solution = Path(tmp) / "solution.py"
+                    solution.write_text(code)
+                results = run_tests(set_name, name, part, hidden, solution, extra_tests=extra_tests)
+        return json_response(200, self.payload(set_name, name, results, sources))
 
-        payload = []
+    def write_custom(self, tmp, set_name, name, custom, part):
+        """Write custom cases as TestCases; blank expected uses the local reference if any."""
+        tests, sources = [], {}
+        for i, (text, expected) in enumerate(custom, 1):
+            in_path = tmp / f"custom-{i}.in"
+            in_path.write_text(text)
+            if expected.strip():
+                sources[in_path.stem] = "you"
+            elif not self.hosted:
+                lines = reference_output(set_name, name, text, part)
+                if lines is not None:
+                    expected = "\n".join(lines)
+                    sources[in_path.stem] = "reference"
+            if in_path.stem in sources:
+                in_path.with_suffix(".out").write_text(expected)
+            tests.append(TestCase(in_path, part, custom=True))
+        return tests, sources
+
+    @staticmethod
+    def payload(set_name, name, results, sources):
+        """Results as JSON-ready dicts. Hidden tests keep their content only for the first
+        failure small enough to capture (huge perf tests are skipped over); the UI shows it
+        on request, like LeetCode's failing testcase."""
+        first_hidden_failure = next(
+            (r for r in results if r.hidden and r.status in FAILED and r.captured), None)
+        items = []
         for r in results:
             item = asdict(r) | {"slow": r.slow}
+            if r.custom:
+                item["expectedFrom"] = sources.get(r.name)
             if r.hidden:
-                for key in ("detail", "input", "expected", "actual"):
-                    item.pop(key)
-            payload.append(item)
-        return json_response(200, {
+                item.pop("detail")
+                if r is first_hidden_failure:
+                    item["revealable"] = True
+                else:
+                    for key in ("input", "expected", "actual"):
+                        item.pop(key)
+            items.append(item)
+        official = [r for r in results if not r.custom]
+        return {
             "set": set_name,
             "problem": name,
-            "results": payload,
-            "passed": sum(r.passed for r in results),
-            "total": len(results),
-        })
+            "results": items,
+            "passed": sum(r.passed for r in official),
+            "total": len(official),
+        }
 
 
 # ---------------------------------------------------------------- Vercel (WSGI)

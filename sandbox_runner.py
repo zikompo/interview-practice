@@ -12,7 +12,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from run import Result, collect_tests, diff_detail, normalize, resolve_problem, shown
+from run import Result, collect_tests, diff_detail, resolve_problem, shown
 
 HARNESS = Path(__file__).resolve().parent / "sandbox_harness.py"
 WORKDIR = "/vercel/sandbox"
@@ -25,21 +25,23 @@ def _digest(lines):
     return hashlib.sha256("\n".join(lines).encode()).hexdigest()
 
 
-def run_tests_in_sandbox(set_name, problem, code, part=None, hidden=False, timeout=6.0, budget=40.0):
+def run_tests_in_sandbox(set_name, problem, code, part=None, hidden=False, timeout=6.0, budget=40.0,
+                         extra_tests=()):
     """Same contract as run.run_tests(), but executes `code` in a Vercel Sandbox."""
     from vercel.sandbox import NetworkPolicy, SandboxResources
     from vercel.sandbox.sync import create_sandbox
 
     name = resolve_problem(set_name, problem)
-    tests = collect_tests(set_name, name, part, hidden)
+    tests = collect_tests(set_name, name, part, hidden) + list(extra_tests)
     manifest = {
         "solution": f"{WORKDIR}/solution.py",
         "workdir": WORKDIR,
         "timeout": timeout,
         "budget": budget,
         "tests": [
-            {"input": f"{WORKDIR}/tests/{i:03d}.in", "part": p, "hidden": is_hidden}
-            for i, (_, p, is_hidden) in enumerate(tests)
+            {"input": f"{WORKDIR}/tests/{i:03d}.in", "part": t.part, "hidden": t.hidden,
+             "keep_stdout": t.hidden and t.showable()}
+            for i, t in enumerate(tests)
         ],
     }
 
@@ -54,8 +56,8 @@ def run_tests_in_sandbox(set_name, problem, code, part=None, hidden=False, timeo
             batch.write_bytes(f"{WORKDIR}/solution.py", code.encode())
             batch.write_bytes(f"{WORKDIR}/harness.py", HARNESS.read_bytes())
             batch.write_bytes(f"{WORKDIR}/manifest.json", json.dumps(manifest).encode())
-            for i, (in_path, _, _) in enumerate(tests):
-                batch.write_bytes(f"{WORKDIR}/tests/{i:03d}.in", in_path.read_bytes())
+            for i, test in enumerate(tests):
+                batch.write_bytes(f"{WORKDIR}/tests/{i:03d}.in", test.in_path.read_bytes())
         proc = sandbox.run_process(
             "python3", [f"{WORKDIR}/harness.py", f"{WORKDIR}/manifest.json"],
             cwd=WORKDIR, capture_output=True,
@@ -65,17 +67,22 @@ def run_tests_in_sandbox(set_name, problem, code, part=None, hidden=False, timeo
     reports = json.loads(proc.stdout)
 
     results = []
-    for (in_path, p, is_hidden), report in zip(tests, reports):
+    for test, report in zip(tests, reports):
         status, seconds = report["status"], report["seconds"]
-        expected = normalize(in_path.with_suffix(".out").read_text())
+        expected = test.expected_lines()
         actual = report["stdout"].split("\n") if report.get("stdout") else []
         detail = ""
         if status == "DONE":
-            status = "PASS" if report["sha256"] == _digest(expected) else "FAIL"
-            if status == "FAIL" and not is_hidden:
+            # Pass/fail goes by hash, so truncated stdout can't cause a false FAIL.
+            if expected is None:
+                status = "RAN"
+            else:
+                status = "PASS" if report["sha256"] == _digest(expected) else "FAIL"
+            if status == "FAIL" and not test.hidden:
                 detail = diff_detail(expected, actual)
-        elif not is_hidden:
+        elif not test.hidden:
             detail = report.get("stderr", "")
-        extra = {} if is_hidden or status == "SKIPPED" else shown(in_path, expected, actual)
-        results.append(Result(in_path.stem, p, is_hidden, status, seconds, detail, **extra))
+        extra = {} if status == "SKIPPED" else shown(test, expected, actual)
+        results.append(Result(test.in_path.stem, test.part, test.hidden, status, seconds, detail,
+                              **({"custom": test.custom} | extra)))
     return results

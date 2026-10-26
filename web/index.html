@@ -219,6 +219,30 @@
   .cm-s-default .cm-variable, .cm-s-default .cm-variable-2, .cm-s-default .cm-property { color: var(--text); }
   .cm-s-default .cm-operator { color: var(--muted); }
 
+  #editor-pane { position: relative; }
+  .find {
+    position: absolute; top: 40px; right: 18px; z-index: 10;
+    display: flex; align-items: center; gap: 4px;
+    padding: 5px 6px; background: var(--panel); border: 1px solid var(--border);
+    border-radius: 8px; box-shadow: 0 6px 20px rgb(0 0 0 / 0.18);
+    font: 12.5px var(--sans);
+  }
+  .find[hidden] { display: none; }
+  .find input[type="text"] {
+    width: 200px; padding: 4px 8px; font: 13px var(--mono);
+    background: var(--panel-2); color: var(--text); border: 1px solid var(--border); border-radius: 5px; outline: none;
+  }
+  .find input[type="text"]:focus { border-color: var(--accent); }
+  .find.nomatch input[type="text"] { border-color: var(--fail); }
+  .find .count { min-width: 64px; color: var(--muted); text-align: center; font-variant-numeric: tabular-nums; }
+  .find button {
+    background: none; border: 1px solid transparent; border-radius: 5px; color: var(--muted);
+    cursor: pointer; padding: 2px 7px; font: 600 12.5px var(--sans);
+  }
+  .find button:hover { color: var(--text); background: var(--panel-2); }
+  .find button[aria-pressed="true"] { color: var(--text); border-color: var(--accent); }
+  .cm-find-match { background: color-mix(in srgb, var(--warn) 28%, transparent); border-radius: 2px; }
+  .cm-find-current { background: color-mix(in srgb, var(--accent) 45%, transparent); outline: 1px solid var(--accent); }
   .save-state { color: var(--muted); font-size: 12px; }
   .save-state.dirty { color: var(--warn); }
 
@@ -263,6 +287,23 @@
   .note { color: var(--muted); font: 12.5px var(--sans); margin-bottom: 12px; }
   .case-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font: 12.5px var(--sans); }
   .hidden-list .row { font: 12.5px var(--mono); }
+  .badge.RAN { color: var(--muted); background: var(--panel-2); }
+  .pane-tabs { display: flex; gap: 2px; }
+  .pane-tab {
+    background: none; border: 0; border-bottom: 2px solid transparent; cursor: pointer;
+    padding: 2px 8px; font: 600 12px var(--sans); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted);
+  }
+  .pane-tab[aria-selected="true"] { color: var(--text); border-bottom-color: var(--accent); }
+  .case.add { font-weight: 700; padding: 4px 10px; }
+  textarea.block {
+    display: block; width: 100%; min-height: 72px; max-height: 260px; resize: vertical;
+    border: 1px solid var(--border); white-space: pre; outline: none;
+  }
+  textarea.block:focus { border-color: var(--accent); }
+  .actions { display: flex; gap: 8px; margin: 4px 0 14px; }
+  .actions .btn { font: 12.5px var(--sans); padding: 3px 10px; }
+  .link-btn { background: none; border: 0; color: var(--accent); cursor: pointer; font: 600 12px var(--sans); padding: 0 4px; }
+  .revealed { margin: 6px 0 14px; padding: 10px 12px; border: 1px dashed var(--border); border-radius: 8px; }
   .summary { font: 600 13px var(--sans); }
   .summary.ok { color: var(--pass); }
   .summary.bad { color: var(--fail); }
@@ -308,11 +349,25 @@
     <div class="pane" id="editor-pane">
       <div class="pane-head">solution.py <span class="right save-state" id="save-state"></span><button class="btn" id="download" title="Download solution.py">Download</button></div>
       <div id="editor-wrap"></div>
+      <div class="find" id="find" role="search" hidden>
+        <input type="text" id="find-input" placeholder="Find" aria-label="Find in solution.py" spellcheck="false">
+        <span class="count" id="find-count"></span>
+        <button id="find-case" aria-pressed="false" title="Match case">Aa</button>
+        <button id="find-prev" title="Previous match (Shift+Enter)">↑</button>
+        <button id="find-next" title="Next match (Enter)">↓</button>
+        <button id="find-close" title="Close (Esc)">✕</button>
+      </div>
     </div>
     <div id="splitter" role="separator" aria-orientation="horizontal" aria-label="Resize results"></div>
     <div class="pane" id="results-pane">
-      <div class="pane-head">Results <span class="right" id="summary"></span></div>
-      <div id="results"><div class="empty">Run your solution to see test results. ⌘S saves, ⌘↵ runs.</div></div>
+      <div class="pane-head">
+        <div class="pane-tabs" role="tablist">
+          <button class="pane-tab" role="tab" data-view="testcases" aria-selected="true">Testcases</button>
+          <button class="pane-tab" role="tab" data-view="result" aria-selected="false">Test Result</button>
+        </div>
+        <span class="right" id="summary"></span>
+      </div>
+      <div id="results"></div>
     </div>
   </section>
 </main>
@@ -343,8 +398,118 @@
       "Cmd-S": () => save(), "Ctrl-S": () => save(),
       "Cmd-Enter": () => run(), "Ctrl-Enter": () => run(),
       "Cmd-/": "toggleComment", "Ctrl-/": "toggleComment",
+      Backspace: smartBackspace,
+      "Cmd-F": () => openFind(), "Ctrl-F": () => openFind(),
+      "Cmd-G": () => stepFind(1), "Shift-Cmd-G": () => stepFind(-1), F3: () => stepFind(1), "Shift-F3": () => stepFind(-1),
     },
   });
+
+  // Backspace in leading whitespace jumps back to the previous indent level (4 spaces),
+  // like VS Code and LeetCode. Anywhere else it deletes one character as usual.
+  function smartBackspace(cm) {
+    if (cm.somethingSelected() || cm.listSelections().length > 1) return CodeMirror.Pass;
+    const { line, ch } = cm.getCursor();
+    const before = cm.getLine(line).slice(0, ch);
+    if (ch === 0 || /[^ ]/.test(before)) return CodeMirror.Pass;
+    const unit = cm.getOption("indentUnit");
+    cm.replaceRange("", { line, ch: ch - (ch % unit || unit) }, { line, ch });
+  }
+
+  // ------------------------------------------------------------ find window (Ctrl/Cmd+F)
+  let findMarks = [], findMatches = [], findIndex = -1;
+
+  function clearFindMarks() {
+    findMarks.forEach((m) => m.clear());
+    findMarks = [];
+  }
+
+  function searchFind(fromCursor) {
+    clearFindMarks();
+    findMatches = [];
+    const query = $("find-input").value;
+    const caseSensitive = $("find-case").getAttribute("aria-pressed") === "true";
+    if (query) {
+      const needle = caseSensitive ? query : query.toLowerCase();
+      editor.eachLine((handle) => {
+        if (findMatches.length >= 1000) return;
+        const line = editor.getLineNumber(handle);
+        const text = caseSensitive ? handle.text : handle.text.toLowerCase();
+        for (let at = text.indexOf(needle); at !== -1 && findMatches.length < 1000; at = text.indexOf(needle, at + needle.length)) {
+          findMatches.push({ from: { line, ch: at }, to: { line, ch: at + query.length } });
+        }
+      });
+    }
+    findMarks = findMatches.map((m) => editor.markText(m.from, m.to, { className: "cm-find-match" }));
+    if (fromCursor) {
+      const cur = editor.getCursor("from");
+      findIndex = findMatches.findIndex((m) => CodeMirror.cmpPos(m.from, cur) >= 0);
+      if (findIndex === -1) findIndex = findMatches.length ? 0 : -1;
+    } else {
+      findIndex = Math.min(findIndex, findMatches.length - 1);
+    }
+    showFindCurrent();
+  }
+
+  let currentMark = null;
+  function showFindCurrent() {
+    if (currentMark) currentMark.clear();
+    currentMark = null;
+    const query = $("find-input").value;
+    $("find").classList.toggle("nomatch", !!query && !findMatches.length);
+    $("find-count").textContent = !query ? "" : findMatches.length
+      ? `${findIndex + 1} of ${findMatches.length}${findMatches.length >= 1000 ? "+" : ""}` : "No results";
+    if (findIndex < 0) return;
+    const m = findMatches[findIndex];
+    currentMark = editor.markText(m.from, m.to, { className: "cm-find-current" });
+    editor.scrollIntoView({ from: m.from, to: m.to }, 80);
+  }
+
+  function stepFind(delta) {
+    if ($("find").hidden) return openFind();
+    if (!findMatches.length) return;
+    findIndex = (findIndex + delta + findMatches.length) % findMatches.length;
+    showFindCurrent();
+  }
+
+  function openFind() {
+    const selected = editor.getSelection();
+    if (selected && !selected.includes("\n")) $("find-input").value = selected;
+    $("find").hidden = false;
+    $("find-input").focus();
+    $("find-input").select();
+    searchFind(true);
+  }
+
+  function closeFind() {
+    if ($("find").hidden) return;
+    const m = findMatches[findIndex];
+    $("find").hidden = true;
+    clearFindMarks();
+    if (currentMark) currentMark.clear();
+    currentMark = null;
+    if (m) editor.setSelection(m.from, m.to);
+    editor.focus();
+  }
+
+  $("find-input").addEventListener("input", () => searchFind(true));
+  $("find-input").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") { e.preventDefault(); stepFind(e.shiftKey ? -1 : 1); }
+    if (e.key === "Escape") { e.preventDefault(); closeFind(); }
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "f") { e.preventDefault(); $("find-input").select(); }
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "g") { e.preventDefault(); stepFind(e.shiftKey ? -1 : 1); }
+  });
+  $("find-case").addEventListener("click", () => {
+    const on = $("find-case").getAttribute("aria-pressed") !== "true";
+    $("find-case").setAttribute("aria-pressed", String(on));
+    searchFind(true);
+    $("find-input").focus();
+  });
+  $("find-prev").addEventListener("click", () => { stepFind(-1); $("find-input").focus(); });
+  $("find-next").addEventListener("click", () => { stepFind(1); $("find-input").focus(); });
+  $("find-close").addEventListener("click", closeFind);
+  editor.on("keydown", (cm, e) => { if (e.key === "Escape" && !$("find").hidden) closeFind(); });
+  // Keep highlights in sync while you edit with the find window open.
+  let findRefresh = null;
 
   let config = { hosted: false, defaultSet: "lyft" };
   let currentSet = null;  // set id, e.g. "lyft"
@@ -380,6 +545,7 @@
   }
 
   editor.on("change", () => {
+    if (!$("find").hidden) { clearTimeout(findRefresh); findRefresh = setTimeout(() => searchFind(false), 150); }
     if (editor.getValue() === savedText) { setSaveState("Saved"); return; }
     setSaveState("Unsaved", true);
     clearTimeout(saveTimer);
@@ -412,13 +578,19 @@
     $("problem").value = current;
     $("readme").innerHTML = marked.parse(data.readme);
     $("readme").scrollTop = 0;
+    if (!$("find").hidden) closeFind();
     const code = config.hosted ? store.get(codeKey(), data.solution) : data.solution;
     savedText = code;
     editor.setValue(code);
     editor.clearHistory();
     setSaveState(config.hosted ? "Saved in browser" : "Saved");
-    $("results").innerHTML = '<div class="empty">Run your solution to see test results. ⌘S saves, ⌘↵ runs.</div>';
+    examples = data.examples;
+    referenceExpected = data.referenceExpected;
+    customCases = store.get(customKey(), []);
+    lastData = null;
+    tcSelected = 0;
     $("summary").textContent = "";
+    showView("testcases");
     document.title = `${data.title.replace(/\s*\[.*\]$/, "")} · Interview Practice`;
   }
 
@@ -470,69 +642,180 @@
   const VERDICTS = {
     FAIL: "Wrong Answer", CRASH: "Runtime Error", TIMEOUT: "Time Limit Exceeded", SKIPPED: "Out of Time Budget",
   };
-  let lastData = null, selectedCase = 0;
+  const FAILED = ["FAIL", "CRASH", "TIMEOUT"];
+  let examples = [], referenceExpected = false, customCases = [];
+  let view = "testcases", tcSelected = 0;
+  let lastData = null, selectedCase = 0, revealed = false;
+  const customKey = () => `custom:${currentSet}/${current}`;
+  const saveCustom = () => store.set(customKey(), customCases);
+  const field = (label, body) => `<div class="field"><div class="field-label">${label}</div>${body}</div>`;
+  const pre = (text) => `<pre class="block">${esc(text) || '<span class="none">(empty)</span>'}</pre>`;
 
+  function showView(name) {
+    view = name;
+    document.querySelectorAll(".pane-tab").forEach((t) => t.setAttribute("aria-selected", String(t.dataset.view === name)));
+    if (name === "testcases") renderTestcases();
+    else if (lastData) renderResults(lastData, true);
+    else $("results").innerHTML = '<div class="empty">Run your solution to see test results. ⌘S saves, ⌘↵ runs.</div>';
+  }
+  document.querySelectorAll(".pane-tab").forEach((t) => t.addEventListener("click", () => showView(t.dataset.view)));
+
+  // Add a case to the custom list (from an example, a failed result, or blank) and open it.
+  function addCustom(input = "", expected = "") {
+    customCases.push({ input, expected });
+    saveCustom();
+    tcSelected = examples.length + customCases.length - 1;
+    showView("testcases");
+    const box = $("results").querySelector("textarea");
+    if (box && !input) box.focus();
+  }
+
+  // ---- Testcases tab: the problem's examples (read-only) plus your own custom cases
+  function caseLabel(partOf, index, multiPart) {
+    return (multiPart ? `P${partOf} · ` : "") + `Case ${index}`;
+  }
+
+  function renderTestcases() {
+    const multiPart = new Set(examples.map((e) => e.part)).size > 1;
+    const counters = {};
+    let tabs = examples.map((e, i) => {
+      counters[e.part] = (counters[e.part] || 0) + 1;
+      return `<button class="case" data-i="${i}" aria-selected="${i === tcSelected}">${caseLabel(e.part, counters[e.part], multiPart)}</button>`;
+    });
+    tabs = tabs.concat(customCases.map((_, j) => {
+      const i = examples.length + j;
+      return `<button class="case" data-i="${i}" aria-selected="${i === tcSelected}">Custom ${j + 1}</button>`;
+    }));
+    tabs.push('<button class="case add" id="add-case" title="Add a custom testcase">+</button>');
+    let html = `<div class="cases" role="tablist">${tabs.join("")}</div>`;
+
+    if (tcSelected < examples.length) {
+      const e = examples[tcSelected];
+      html += field("Input", pre(e.input)) + field("Expected", pre(e.expected));
+      html += '<div class="actions"><button class="btn" id="copy-case">Copy to custom case</button></div>';
+    } else {
+      const j = tcSelected - examples.length, c = customCases[j];
+      const hint = referenceExpected
+        ? "Optional. Leave blank to use the reference solution's output."
+        : "Optional. Leave blank to just see your output.";
+      html += field("Input", `<textarea class="block" id="custom-input" spellcheck="false">${esc(c.input)}</textarea>`);
+      html += field("Expected output", `<textarea class="block" id="custom-expected" spellcheck="false" placeholder="${hint}">${esc(c.expected || "")}</textarea>`);
+      html += '<div class="actions"><button class="btn" id="delete-case">Delete case</button></div>';
+      html += `<div class="note">Custom cases run with your next Run, as Part ${part || 2}. They're saved in this browser.</div>`;
+    }
+    $("results").innerHTML = html;
+
+    $("results").querySelectorAll(".case[data-i]").forEach((b) => b.addEventListener("click", () => {
+      tcSelected = Number(b.dataset.i);
+      renderTestcases();
+    }));
+    $("add-case").addEventListener("click", () => addCustom());
+    if ($("copy-case")) $("copy-case").addEventListener("click", () => {
+      const e = examples[tcSelected];
+      addCustom(e.input, e.expected);
+    });
+    if ($("delete-case")) $("delete-case").addEventListener("click", () => {
+      customCases.splice(tcSelected - examples.length, 1);
+      saveCustom();
+      tcSelected = Math.max(0, tcSelected - 1);
+      renderTestcases();
+    });
+    for (const [id, key] of [["custom-input", "input"], ["custom-expected", "expected"]]) {
+      if ($(id)) $(id).addEventListener("input", (ev) => {
+        customCases[tcSelected - examples.length][key] = ev.target.value;
+        saveCustom();
+      });
+    }
+  }
+
+  // ---- Test Result tab
   function outputBlock(actual, expected, status) {
     if (!actual) return '<pre class="block"><span class="none">(no output)</span></pre>';
-    const exp = expected.split("\n");
+    const exp = (expected || "").split("\n");
     const lines = actual.split("\n").map((line, i) =>
       status === "FAIL" && line !== exp[i] ? `<span class="diffline">${esc(line) || " "}</span>` : esc(line));
     return `<pre class="block">${lines.join("\n")}</pre>`;
   }
 
-  function renderCase(r) {
-    const field = (label, body) => `<div class="field"><div class="field-label">${label}</div>${body}</div>`;
+  function renderCase(r, useButton) {
     let html = `<div class="case-meta"><span class="badge ${r.status}">${r.status}</span>`
       + `<span class="time">${r.seconds.toFixed(2)}s</span>${r.slow ? '<span class="slow">SLOW</span>' : ""}</div>`;
-    html += field("Input", `<pre class="block">${esc(r.input)}</pre>`);
+    html += field("Input", pre(r.input));
     if (r.status === "CRASH" && r.detail) html += field("Error", `<pre class="block error">${esc(r.detail)}</pre>`);
     if (r.status === "TIMEOUT") html += '<div class="note">Stopped: your program ran past the time limit, so there is no output to compare.</div>';
     else html += field("Output", outputBlock(r.actual, r.expected, r.status));
-    html += field("Expected", `<pre class="block">${esc(r.expected) || '<span class="none">(no output)</span>'}</pre>`);
+    if (r.custom && !r.expectedFrom) {
+      html += '<div class="note">No expected output for this case, so it isn\'t marked pass or fail.</div>';
+    } else {
+      const label = r.expectedFrom === "reference" ? "Expected (from the reference solution)" : "Expected";
+      html += field(label, pre(r.expected));
+    }
+    if (useButton) html += `<div class="actions"><button class="btn" data-use="${useButton}">Use as testcase</button></div>`;
     return html;
   }
 
   function renderResults(data, keepSelection) {
     lastData = data;
-    const visible = data.results.filter((r) => !r.hidden);
-    const hidden = data.results.filter((r) => r.hidden);
-    const firstBad = data.results.find((r) => r.status !== "PASS");
-    if (!keepSelection) selectedCase = Math.max(0, visible.findIndex((r) => r.status !== "PASS"));
+    const shownCases = data.results.filter((r) => !r.hidden);  // examples, then custom cases
+    const official = data.results.filter((r) => !r.custom);
+    const visible = official.filter((r) => !r.hidden);
+    const hidden = official.filter((r) => r.hidden);
+    const custom = shownCases.filter((r) => r.custom);
+    const firstBad = data.results.find((r) => r.status !== "PASS" && r.status !== "RAN");
+    if (!keepSelection) {
+      selectedCase = Math.max(0, shownCases.findIndex((r) => FAILED.includes(r.status)));
+      revealed = false;
+    }
     const count = (rs) => `${rs.filter((r) => r.status === "PASS").length}/${rs.length}`;
     const total = data.results.reduce((t, r) => t + r.seconds, 0);
 
     let html = `<div class="verdict ${firstBad ? "bad" : "ok"}">${firstBad ? VERDICTS[firstBad.status] : "Accepted"}</div>`;
     const sub = [`${count(visible)} visible`];
     if (hidden.length) sub.push(`${count(hidden)} hidden`);
+    const judgedCustom = custom.filter((r) => r.status !== "RAN");
+    if (custom.length) sub.push(judgedCustom.length ? `${count(judgedCustom)} custom` : `${custom.length} custom`);
     sub.push(`${total.toFixed(2)}s total`);
     if (firstBad && firstBad.hidden) sub.push(`first failure: hidden ${esc(firstBad.name)}`);
     html += `<div class="verdict-sub">${sub.join(" · ")}</div>`;
 
-    if (visible.length) {
-      const parts = new Set(visible.map((r) => r.part));
+    if (shownCases.length) {
+      const multiPart = new Set(visible.map((r) => r.part)).size > 1;
       const counters = {};
-      html += '<div class="cases" role="tablist">' + visible.map((r, i) => {
-        counters[r.part] = (counters[r.part] || 0) + 1;
-        const label = (parts.size > 1 ? `P${r.part} · ` : "") + `Case ${counters[r.part]}`;
+      let n = 0;
+      html += '<div class="cases" role="tablist">' + shownCases.map((r, i) => {
+        let label;
+        if (r.custom) label = `Custom ${++n}`;
+        else { counters[r.part] = (counters[r.part] || 0) + 1; label = caseLabel(r.part, counters[r.part], multiPart); }
         return `<button class="case" role="tab" data-i="${i}" aria-selected="${i === selectedCase}">`
           + `<span class="dot ${r.status}"></span>${label}</button>`;
       }).join("") + "</div>";
-      html += renderCase(visible[selectedCase]);
+      const r = shownCases[selectedCase];
+      html += renderCase(r, !r.custom && FAILED.includes(r.status) ? "case" : "");
     }
 
     if (hidden.length) {
       html += `<div class="group">Hidden tests · ${count(hidden)} passed</div><div class="hidden-list">`;
       for (const r of hidden) {
+        const reveal = r.revealable ? `<button class="link-btn" id="reveal">${revealed ? "Hide" : "Reveal"}</button>` : "";
         html += `<div class="row"><span class="badge ${r.status}">${r.status}</span>`
-          + `<span>${esc(r.name)}${r.slow ? '<span class="slow">SLOW</span>' : ""}</span>`
+          + `<span>${esc(r.name)}${r.slow ? '<span class="slow">SLOW</span>' : ""}${reveal}</span>`
           + `<span class="time">${r.seconds.toFixed(2)}s</span></div>`;
+        if (r.revealable && revealed) html += `<div class="revealed">${renderCase(r, "hidden")}</div>`;
       }
       html += "</div>";
+      if (hidden.some((r) => FAILED.includes(r.status)) && !hidden.some((r) => r.revealable)) {
+        html += '<div class="note">The failing hidden tests are all too large to show.</div>';
+      }
     }
     $("results").innerHTML = html || '<div class="empty">No tests found.</div>';
     $("results").querySelectorAll(".case").forEach((b) => b.addEventListener("click", () => {
       selectedCase = Number(b.dataset.i);
       renderResults(lastData, true);
+    }));
+    if ($("reveal")) $("reveal").addEventListener("click", () => { revealed = !revealed; renderResults(lastData, true); });
+    $("results").querySelectorAll("[data-use]").forEach((b) => b.addEventListener("click", () => {
+      const r = b.dataset.use === "hidden" ? hidden.find((h) => h.revealable) : shownCases[selectedCase];
+      addCustom(r.input, r.expected);
     }));
     const ok = data.passed === data.total;
     $("summary").innerHTML = `<span class="summary ${ok ? "ok" : "bad"}">${data.passed}/${data.total} passed</span>`;
@@ -548,6 +831,8 @@
       await save();
       const body = { set: currentSet, problem: current, part: part ? Number(part) : null, hidden: $("hidden").checked };
       if (config.hosted) body.code = editor.getValue();
+      const cases = customCases.filter((c) => c.input.trim() || (c.expected || "").trim());
+      if (cases.length) body.custom = cases.map((c) => ({ input: c.input, expected: c.expected || "" }));
       let res;
       for (let attempt = 0; attempt < 2; attempt++) {
         res = await fetch("/api/run", {
@@ -562,8 +847,12 @@
       }
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+      lastData = data;
       renderResults(data);
+      showView("result");
     } catch (err) {
+      view = "result";
+      document.querySelectorAll(".pane-tab").forEach((t) => t.setAttribute("aria-selected", String(t.dataset.view === "result")));
       $("results").innerHTML = `<div class="empty">Run failed: ${esc(String(err))}. ${config.hosted ? "" : "Is server.py still running?"}</div>`;
     } finally {
       running = false;

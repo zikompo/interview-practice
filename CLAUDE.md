@@ -24,7 +24,9 @@ The spec comes from `PROBLEM_SET_PROMPT.md`. Steps:
 1. Read the spec. Check each example by hand. If an example looks wrong or a rule is
    ambiguous, ask me before changing anything.
 2. `python3 tools/new_set.py <name> <spec path>` creates the READMEs, stubs and visible tests.
-3. Write a reference solution per problem in `sets/<name>/.reference/` and a
+3. Write a reference solution per problem as `sets/<name>/.reference/<problem-dir>.py`
+   (e.g. `01-transactional-kv.py`; the web UI uses it to fill blank expected outputs on
+   custom testcases when running locally), and a
    `build_hidden.py` modeled on `sets/lyft/.reference/build_hidden.py`. It should:
    - check each reference against the visible tests;
    - fuzz each reference against a brute-force model;
@@ -50,6 +52,15 @@ sets/<name>/problems/NN-slug/   README.md, solution.py (mine), tests/part{1,2}/*
 sets/<name>/.reference/  reference solutions + build_hidden.py (gitignored)
 sets/<name>/.hidden-tests/      hidden tests (committed; honor system, I don't open them)
 ```
+
+## Web UI features
+- Editor: Backspace in leading whitespace jumps back one indent level; Ctrl/Cmd+F opens a
+  find window (Enter/Shift+Enter or Cmd+G to step, Esc to close, Aa for match case).
+- Results pane has LeetCode-style Testcases and Test Result tabs. Custom testcases (with
+  an optional expected output) are saved per problem in the browser and run with every
+  Run as Part 2 (or the selected part). A blank expected output is filled from the local
+  reference solution when there is one, otherwise the case just shows your output (RAN).
+  Failed cases, including a revealed hidden test, have "Use as testcase".
 
 ## Commands
 `python` is not on PATH here; use `python3`.
@@ -81,7 +92,9 @@ problem 6 solution can branch on it to keep both parts passing.
 - Hosted runs never execute inside the function. `sandbox_runner.py` boots a throwaway
   Vercel Sandbox microVM per run: 1 vCPU, network blocked, not persistent, 90s limit.
   Only the code and test *inputs* go in. Expected outputs stay in the function, and the
-  VM returns sha256 hashes for hidden tests, so hidden answers can't leak.
+  VM returns sha256 hashes for hidden tests. Like LeetCode, the reply includes the first
+  failing hidden test that's small enough to capture (huge perf tests are skipped over),
+  and the UI shows it only when I click Reveal; every other hidden test stays content-free.
 - The site is open (no password). Abuse protection comes from a Vercel firewall rule,
   "Rate limit test runs": 60 POST /api/run per IP per 10 min. Optionally set
   `PRACTICE_PASSWORD` (Production) to require a password again; unset means open.
@@ -93,7 +106,17 @@ problem 6 solution can branch on it to keep both parts passing.
 
 ## Stub template (for "reset")
 ```python
+# Common imports, ready to use. Delete the ones you don't need before you call it done.
+import bisect
+import heapq
+import itertools
+import math
+import re
 import sys
+from collections import Counter, OrderedDict, defaultdict, deque
+from dataclasses import dataclass, field
+from decimal import ROUND_HALF_UP, Decimal
+from functools import cache, lru_cache, reduce
 
 
 def main():
