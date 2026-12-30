@@ -1,0 +1,13 @@
+SET 0 a apple 10
+SET 3 b banana 5
+COUNT 3
+TTL 3 a
+GET 7 b
+GET 8 b
+TTL 8 b
+COUNT 8
+SET 9 a apricot 4
+TTL 10 a
+DELETE 11 a
+GET 11 a
+COUNT 11

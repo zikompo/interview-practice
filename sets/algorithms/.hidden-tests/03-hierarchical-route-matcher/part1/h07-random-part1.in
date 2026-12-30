@@ -1,0 +1,2000 @@
+ADD /c/* h30
+MATCH /b
+ADD /b/b h4
+ADD / h10
+MATCH /b/b/c/a
+ADD / h8
+ADD / h1
+MATCH /
+MATCH /
+ADD / h28
+MATCH /b/c
+ADD / h22
+ADD /*/*/c h8
+MATCH /c/c/b/c
+MATCH /c/a/b
+MATCH /b/a/a/a
+MATCH /a/a
+MATCH /c/c/a/c/c
+MATCH /b/a
+ADD /b/a h37
+MATCH /
+ADD /c/*/*/c h44
+ADD /a/b/*/c h3
+MATCH /b
+ADD / h27
+MATCH /c/a
+MATCH /b/b
+MATCH /c/a/c/a
+ADD /*/c h38
+MATCH /b/c/c/c/b
+MATCH /b/a/a
+ADD /*/c/*/c h37
+MATCH /a
+MATCH /a
+MATCH /
+MATCH /b
+MATCH /c/c/c/c
+MATCH /b/a/c
+ADD /b/*/a h27
+MATCH /c/b/b/a/c
+MATCH /b/a/b
+MATCH /a
+MATCH /a
+ADD /b h23
+MATCH /a/a/c/a/a
+MATCH /
+MATCH /a/b/b/c
+ADD /*/a h47
+MATCH /c/b/a
+MATCH /b
+MATCH /
+MATCH /
+MATCH /c/b/c/a
+MATCH /a/c/b/a
+MATCH /b/b/b/c
+ADD /b/*/b h10
+MATCH /c/c/b/c
+MATCH /a/b
+ADD /*/a/b/b h13
+MATCH /c/c/a/a/c
+MATCH /c/a/a/a
+ADD / h14
+MATCH /
+ADD /* h38
+ADD /c/*/a h12
+ADD / h33
+MATCH /a/c/c/c
+MATCH /b/c/a
+MATCH /a/c
+ADD /* h18
+MATCH /c/b/c/b/b
+ADD /* h13
+ADD /a/*/b/a h18
+MATCH /c/c
+ADD /c/c/* h38
+ADD /c/a/c h17
+ADD /b/c h6
+ADD /b/b/b h46
+ADD /b/b/b/a h17
+MATCH /
+ADD /b/* h47
+MATCH /c/c/b/a
+MATCH /
+ADD /a/c/* h36
+MATCH /c
+MATCH /a/c/c/a/a
+MATCH /a
+MATCH /a/c/a/b
+MATCH /b/b/a/a
+MATCH /b/b/c
+ADD /* h32
+ADD / h0
+MATCH /b/b/a/a/a
+ADD /*/a/c h2
+ADD /c/c/a/c h13
+ADD / h30
+ADD /a/a h11
+MATCH /b/c
+MATCH /b/a/b/a/b
+MATCH /a/c/c/a/b
+MATCH /b
+MATCH /a/a/b/c
+MATCH /c/a/a
+ADD /a/* h29
+ADD /c/*/a/a h12
+ADD /b/a/b/b h38
+MATCH /a/c
+ADD /*/b h7
+MATCH /c/b
+MATCH /c/a/c/c/b
+MATCH /b/a/c/b
+MATCH /c/b
+MATCH /b/a/a/a/a
+ADD /a/b/c h42
+ADD /a/b h42
+MATCH /c/b/b/b
+MATCH /a
+MATCH /
+ADD /c/a h5
+MATCH /b/a/c/a
+MATCH /a/a/a/a
+ADD /c/a h31
+MATCH /c/a/b
+MATCH /b/a
+ADD /c/*/b h2
+MATCH /a
+MATCH /
+ADD / h30
+ADD /c/*/b/b h48
+MATCH /c/a/a
+MATCH /b/a/c
+MATCH /
+MATCH /c/a/c/c
+ADD /*/c/c/a h29
+MATCH /b
+MATCH /
+ADD /*/* h1
+ADD /a/a/c/c h34
+MATCH /b/a/c/c/b
+ADD / h5
+MATCH /
+MATCH /b/c/a/b
+ADD /a h10
+ADD /*/b/b h15
+ADD /c/c h40
+ADD / h5
+ADD /*/* h34
+MATCH /a/a/a
+ADD /a/c/*/b h37
+MATCH /a/a/b/b
+ADD /c/b/c/a h6
+MATCH /a/b
+ADD /* h11
+MATCH /
+MATCH /
+ADD /b/a/b/a h1
+ADD /*/b/c h1
+ADD / h12
+MATCH /b/b/c
+ADD /b/c/*/* h47
+ADD /b/a/a h23
+MATCH /b/c/a/a
+ADD /a/a h35
+MATCH /b/b
+MATCH /b/c/c
+MATCH /b
+MATCH /b/b/a
+ADD /c/* h1
+MATCH /a/a
+MATCH /
+MATCH /b/b
+ADD /*/a h35
+MATCH /a/b/a/c/c
+MATCH /c/a/c/a/b
+MATCH /c/a/b
+ADD / h14
+ADD /*/b/b/c h20
+MATCH /c/b
+ADD /c/a h49
+ADD /*/*/b h39
+MATCH /b/b/a/c
+MATCH /c/c
+MATCH /b/a/b/a
+MATCH /a/c/a
+MATCH /
+MATCH /a/b
+MATCH /
+MATCH /b/a/b
+MATCH /c/c/c/c
+ADD / h49
+ADD /c/* h12
+ADD /b/*/c h9
+ADD /c h42
+MATCH /a/c/b
+MATCH /b
+MATCH /a
+MATCH /a
+ADD /*/c/c/a h38
+MATCH /c/b/c
+ADD /b/*/*/a h5
+MATCH /c
+ADD /a/b/b/a h49
+ADD /a h24
+MATCH /
+MATCH /c/c
+MATCH /c/c/c/c
+MATCH /
+ADD / h12
+ADD /a/*/a h25
+MATCH /b/a/b
+MATCH /
+MATCH /
+ADD /*/a/b h47
+MATCH /b/c
+ADD / h36
+ADD /b/b h33
+ADD /*/b/* h23
+MATCH /b
+MATCH /c/a/a/c/b
+MATCH /b/c/c/c
+ADD /b/c/b/b h41
+ADD /b/a/* h18
+ADD /* h13
+MATCH /
+MATCH /a/b
+MATCH /b
+MATCH /a/a/a/c/c
+MATCH /b/b
+ADD / h39
+MATCH /c/c/a
+ADD /b/a h13
+MATCH /
+ADD / h37
+MATCH /b/a/c/b
+MATCH /c/c/b/a
+MATCH /a
+MATCH /a
+MATCH /a
+MATCH /b/a/a/b/a
+ADD /b h35
+MATCH /b/a/a
+MATCH /c/a/b/a
+MATCH /a/c/c/b
+MATCH /b/b/a/a
+ADD /b/b h12
+MATCH /c/c/c
+MATCH /c/b/b/c/a
+MATCH /a/a/b/a/b
+MATCH /a
+MATCH /c
+MATCH /c/b/c
+MATCH /
+MATCH /c/c
+MATCH /a/c/a
+MATCH /
+MATCH /c
+MATCH /c/a
+MATCH /b/c
+ADD /b/*/a/b h13
+MATCH /a/a/a/a
+ADD /b h49
+ADD / h18
+ADD /c/b/a h1
+MATCH /b/b/c/b/c
+ADD /a h34
+MATCH /b
+ADD / h40
+MATCH /a/b/a
+MATCH /c/c
+MATCH /
+ADD /*/b h47
+MATCH /
+MATCH /c/b
+MATCH /b/a/b/c/a
+ADD /c/a/b/b h47
+MATCH /b/c/b
+ADD /b/b h2
+MATCH /c/c
+MATCH /a/c/a
+MATCH /
+MATCH /b
+MATCH /c/a/b
+ADD /c/c h39
+MATCH /a
+MATCH /b/b/c/a/c
+ADD /b h43
+MATCH /b/a/b/b/c
+ADD /b/c/a/a h35
+MATCH /b/c
+MATCH /
+MATCH /a/a/b/c/c
+ADD /*/*/b/b h46
+MATCH /b/b/b/c/c
+ADD / h35
+ADD /b/*/a h17
+MATCH /a/a/c/b
+ADD / h9
+ADD /*/*/*/a h3
+ADD /c/b/a h2
+MATCH /b/c/c/b
+MATCH /b
+MATCH /b/a/c/a
+ADD /b h13
+MATCH /
+MATCH /b
+MATCH /a/b/a/b
+MATCH /a/c
+MATCH /a/b/a
+MATCH /a
+MATCH /c/a/b/c/a
+MATCH /
+MATCH /
+ADD / h44
+ADD / h20
+ADD / h36
+MATCH /b/c/a
+ADD / h10
+MATCH /a/b/c/a/a
+MATCH /
+ADD /b/c/a h13
+MATCH /b/c/a/b/c
+MATCH /b/a/a/b/a
+MATCH /b/a/a
+MATCH /c/a/b/a
+MATCH /b/c/b
+ADD / h17
+MATCH /a/a/a/b
+MATCH /c/a
+MATCH /b/c/a/c
+MATCH /c/c/b/b
+MATCH /
+ADD / h10
+MATCH /b
+MATCH /
+MATCH /b/b/a/a/c
+MATCH /c/c
+ADD /c/b/b h32
+MATCH /
+ADD / h17
+ADD / h19
+MATCH /
+MATCH /a/c/c
+ADD /b/c/*/a h43
+ADD /*/c/c h41
+ADD /b/b h20
+MATCH /a
+MATCH /b/b/c/b/a
+ADD /*/b/c h0
+MATCH /
+ADD /*/*/b h15
+MATCH /b/b/a
+ADD /*/a h15
+MATCH /b/a/b/c/b
+ADD /c/b/c/a h44
+MATCH /c/c
+ADD / h42
+MATCH /a/c/a
+MATCH /b/c/a/a/b
+MATCH /a/c
+ADD /c/c h23
+MATCH /c/a/c/a
+MATCH /c/c/a/c
+MATCH /a/b/b/a/c
+MATCH /a/a/a
+ADD / h32
+MATCH /a/c/a/c/c
+MATCH /
+MATCH /a
+MATCH /c/a/b
+MATCH /b/b
+MATCH /c
+ADD /*/b h33
+ADD / h22
+MATCH /c/c
+MATCH /a/a/a/b
+MATCH /c/b/c/a
+ADD /*/b h19
+MATCH /
+ADD /b/a/c h18
+ADD /b h33
+ADD /a/b/a/a h47
+ADD /* h43
+MATCH /a/a/c/b
+ADD /a/* h37
+MATCH /b/b/a
+MATCH /a
+MATCH /
+ADD /a/*/*/* h19
+MATCH /a/a
+ADD /b/*/c h42
+MATCH /c/c/b/b
+ADD / h39
+MATCH /
+MATCH /c/a/c/b
+ADD /a/a h20
+MATCH /a/a/c
+MATCH /
+ADD /b/* h15
+ADD / h34
+MATCH /a/c/b/b/b
+MATCH /b
+MATCH /c/b/c/c/c
+ADD /c/a/a/* h39
+MATCH /
+ADD /a/a/b h37
+MATCH /c
+MATCH /a/b
+ADD /c/a/a h16
+ADD /c/a h8
+MATCH /b
+MATCH /b
+ADD / h45
+MATCH /b/a/c
+MATCH /a/a/c
+MATCH /b/a/c/b/a
+ADD /b/c/c h46
+MATCH /a/c
+MATCH /b/c/a/a
+MATCH /
+ADD /*/b/a h48
+MATCH /b
+MATCH /b/a/a/a
+MATCH /
+ADD /a h48
+ADD / h22
+ADD /c/b h25
+MATCH /b/a/c/b/b
+MATCH /
+MATCH /a/a
+MATCH /c/b/a/b/b
+MATCH /b/c/c
+ADD /b/*/c h6
+MATCH /
+MATCH /b/a
+ADD /b h39
+ADD /*/*/c/* h22
+ADD /a h34
+MATCH /
+MATCH /c/a
+MATCH /a/a/a/c/a
+MATCH /c
+MATCH /
+ADD /b/*/b h37
+ADD /b/c h28
+MATCH /c/c/a/c
+MATCH /c
+ADD / h48
+ADD /b h21
+MATCH /c/c/b/a
+ADD /c/c/* h10
+MATCH /b/c
+MATCH /a
+ADD /a/a h22
+ADD /c/a/c h14
+ADD /c/*/* h22
+MATCH /b/a
+ADD /*/*/c h31
+MATCH /a/b/b/c/c
+MATCH /
+MATCH /c
+ADD /c/* h8
+ADD /a/c/c/a h23
+ADD /b/b/c h30
+ADD /* h45
+MATCH /c/b
+MATCH /c
+ADD /a/b/*/b h42
+ADD /b h19
+ADD / h25
+MATCH /b/b/c/c
+MATCH /c
+MATCH /c/b
+ADD /c/*/b/b h8
+MATCH /b/c/c
+ADD /b h10
+ADD / h0
+ADD /c h37
+MATCH /a/a/c/c/b
+ADD /c/b h49
+MATCH /b/b/b
+MATCH /
+MATCH /c/b/b/a/b
+ADD / h38
+ADD /c/a/b h12
+ADD /a h26
+MATCH /b/c
+MATCH /b/a
+ADD /*/a/*/c h20
+ADD /*/c h22
+MATCH /c/c
+MATCH /c
+MATCH /
+ADD /*/b/b/a h13
+MATCH /a/c/c/b/b
+ADD /c/c/* h37
+ADD /a/c/* h28
+ADD / h39
+MATCH /c/c/b/a
+MATCH /c/c/b/b/a
+MATCH /b/a/c/a
+MATCH /
+ADD /b h34
+MATCH /a/b
+ADD /b/c/b h42
+ADD / h46
+MATCH /
+MATCH /c/a/a/b
+MATCH /b/b/b/a
+MATCH /b/a
+MATCH /
+MATCH /a/c
+ADD /a/a/b h22
+MATCH /a
+MATCH /c/a/b
+ADD / h49
+ADD /a/c/c h9
+MATCH /
+ADD / h42
+ADD /c h1
+ADD /b/*/*/b h21
+MATCH /c/c
+ADD /a/c h36
+ADD /c/a/b h31
+ADD / h11
+MATCH /b/a
+ADD /c/* h12
+MATCH /
+MATCH /b/a/b/c/b
+MATCH /c/a/b/a/a
+MATCH /c/b/b
+ADD /b/c/c h8
+ADD /b/a h37
+ADD /b/a/a/c h44
+MATCH /b
+MATCH /a
+ADD / h3
+MATCH /b
+ADD /c/* h5
+MATCH /b/c
+ADD /a/a h2
+ADD /*/c/b h7
+ADD /b h23
+MATCH /c/b/a/c
+MATCH /c/b/c/b
+MATCH /a/c/c/c
+MATCH /a
+MATCH /a
+ADD /*/b/c/a h35
+ADD /a h2
+MATCH /a/a/b
+ADD /b/a/* h23
+ADD /c h21
+MATCH /c/b/c/b/a
+MATCH /a/a/b/a/c
+ADD /c/c h18
+ADD / h47
+MATCH /a/a/c/c/a
+MATCH /c
+MATCH /
+MATCH /b/b/c
+MATCH /
+MATCH /a
+ADD /a/c h22
+ADD /a/a/c h40
+MATCH /a/c/a
+MATCH /b/a/a/a
+ADD / h19
+MATCH /a
+ADD /*/*/b h30
+MATCH /c/a/b/b
+ADD /* h10
+MATCH /a/c/a/a/b
+ADD /c h23
+MATCH /c/b
+ADD /c/a/a h19
+ADD /a/c/a h31
+MATCH /a/b/c
+ADD /c/a h39
+MATCH /b/a
+MATCH /
+ADD /c/c h16
+MATCH /a/c/c
+MATCH /
+ADD / h39
+ADD /c/b h28
+ADD /b/b h13
+ADD /c/b/* h34
+MATCH /a/b
+MATCH /a/c/a/c
+MATCH /b/a/c
+MATCH /a
+MATCH /b/c/a/c
+MATCH /
+ADD /b/b h47
+MATCH /c/c
+MATCH /b/b/c
+MATCH /a/b/c/b
+MATCH /c/c/b/b
+ADD /a/a/*/b h5
+ADD /c/a/c/a h40
+MATCH /c
+MATCH /a
+MATCH /b/c
+MATCH /b/b/b/b/a
+MATCH /a/c
+MATCH /b/a
+ADD / h8
+MATCH /c/c/c/c
+MATCH /
+MATCH /b/b/b
+MATCH /a/c
+MATCH /
+MATCH /a/c/a/c
+ADD /c h22
+MATCH /a
+MATCH /b/c/c/a
+ADD / h1
+MATCH /
+MATCH /a
+ADD /b/a h19
+MATCH /b/c/a/c
+MATCH /c
+MATCH /a/b/c
+MATCH /a/b/b/a
+MATCH /b
+ADD /*/a h15
+ADD /b/b/b h39
+MATCH /b/c
+MATCH /b
+MATCH /a/a/b
+MATCH /
+MATCH /a/b/c
+ADD /b/*/* h26
+MATCH /a
+ADD /b/a/* h18
+ADD /c h33
+MATCH /b/a/b/c
+MATCH /
+ADD /b/b h13
+MATCH /c
+ADD /c/a h21
+MATCH /b/c
+ADD / h5
+ADD / h38
+ADD /b/b h38
+MATCH /a/b/c/a
+MATCH /
+MATCH /b/b/b
+ADD /b/*/c h41
+MATCH /c/a
+ADD / h33
+MATCH /c/b
+MATCH /
+MATCH /b
+MATCH /
+MATCH /c/c/b/c/c
+ADD /*/a h46
+MATCH /c
+ADD /* h10
+MATCH /a/c
+ADD / h18
+ADD /*/b/a h18
+ADD / h13
+ADD /b/b/b/b h29
+MATCH /b
+MATCH /a/c/b/b/c
+MATCH /a/a/a/b/b
+MATCH /b/c/a
+ADD /a/b/b/c h0
+MATCH /c/a/c/a/b
+MATCH /b
+ADD / h25
+MATCH /b/b/b
+ADD /a/b/b h28
+ADD /a/c/c h41
+ADD /c/c/b h17
+ADD / h41
+MATCH /c/a/c
+ADD /b/a/c/a h0
+MATCH /a/c/a/c/c
+MATCH /a/a
+MATCH /b/c/b
+MATCH /c/a/a/a
+MATCH /
+MATCH /a/a/b/c
+MATCH /b/c/c/b/c
+ADD / h1
+ADD /a/c/a/b h25
+MATCH /
+MATCH /b/b/b/a
+ADD / h45
+ADD /c h34
+MATCH /
+MATCH /c/b/c
+ADD /c/a h27
+MATCH /
+ADD /*/c h30
+MATCH /b/c
+MATCH /
+ADD /*/*/a/a h44
+MATCH /c/b/a/b
+ADD / h23
+ADD /b/a/c/a h4
+MATCH /c/b
+ADD /c/*/b h28
+MATCH /c/a/b
+MATCH /a
+MATCH /b/b
+MATCH /c
+MATCH /c/a/b/b
+MATCH /
+MATCH /c/a
+ADD /b/a/c h38
+MATCH /a/b/c/b
+ADD /*/a h49
+MATCH /
+ADD / h20
+ADD /a h23
+MATCH /a/b/c/b/c
+MATCH /c/b/a/b
+ADD /b h13
+MATCH /a/b/b/a
+MATCH /b/a/c
+ADD /b h2
+MATCH /b/b/c
+MATCH /a/c/a/a/c
+ADD /b/c/* h8
+ADD /b h23
+MATCH /
+MATCH /b/c/a/c/a
+ADD /b/c/a/* h13
+MATCH /a/b
+MATCH /c/b/c
+MATCH /
+ADD /c/b h2
+ADD /c/*/* h5
+ADD /a h45
+MATCH /c/a
+MATCH /a/c/a
+MATCH /a/b/b
+ADD /c/* h40
+ADD / h49
+MATCH /a/c/a/b/c
+ADD /*/c h32
+ADD /c/b h22
+MATCH /c
+MATCH /b/c/a/c/a
+ADD /a/c h30
+MATCH /a/c/a/c
+MATCH /a/a/c/b/a
+MATCH /b/b/a
+MATCH /
+MATCH /a/c/c
+ADD /c h1
+MATCH /b/c/c
+MATCH /a
+ADD /a/c/*/c h0
+ADD /b/a/* h41
+MATCH /a/a
+MATCH /c
+ADD /*/b/a/* h8
+MATCH /c/a/c/a
+MATCH /c/a/b/a/a
+ADD /c/*/*/b h26
+ADD /c/b h34
+MATCH /c/c/c/a/c
+MATCH /a/a/a/b
+MATCH /b/c/a
+MATCH /b
+MATCH /b/b/c
+ADD / h36
+MATCH /b
+MATCH /b/a/a/c/c
+ADD /b/c/a/a h44
+MATCH /b/c/a/a
+MATCH /a/a/b/b
+ADD /* h11
+MATCH /b/c/c/b
+MATCH /a/b/a/c
+ADD / h10
+ADD /a/c/c h16
+ADD /b/c/a/c h17
+MATCH /a/c/c/a/a
+ADD /c/* h48
+ADD /b/a/c h13
+MATCH /
+MATCH /a/a/b
+MATCH /c
+ADD /b/c/* h26
+ADD /c h46
+MATCH /
+MATCH /c/b/c
+MATCH /b/b/a/c
+MATCH /b/a/a
+ADD /b h4
+MATCH /c/c/c/a
+MATCH /c/a/a
+MATCH /a/a
+MATCH /c/c/b/c/a
+MATCH /a/c/b/b/c
+MATCH /b/a
+MATCH /a/b/c
+ADD /* h46
+MATCH /c
+ADD /b/*/b h16
+ADD /* h0
+ADD /*/b/c h7
+MATCH /b/a/c
+MATCH /
+ADD /c/a/a h12
+ADD / h4
+ADD /a/b/c h39
+MATCH /
+MATCH /a/a
+MATCH /a/c/c
+ADD /c/a h22
+MATCH /a/a/c
+MATCH /c/a/c/b
+MATCH /a/b/b/a/c
+MATCH /b/b
+ADD / h43
+MATCH /
+MATCH /
+MATCH /c/c/a
+ADD /*/*/b h4
+MATCH /c
+MATCH /b/c/c
+ADD /*/c/* h20
+MATCH /c/b/c/a
+MATCH /c/a/b/b
+ADD /* h17
+MATCH /b/b/b/b/c
+MATCH /a/c/c
+MATCH /b/b/a
+ADD /*/a/c h28
+MATCH /c/b/a/b
+MATCH /a/a/a
+MATCH /b/b/c/c/c
+MATCH /b/a/a/c
+MATCH /a/a/a
+ADD /b/* h9
+ADD / h12
+ADD /b/*/* h12
+MATCH /a/b/c/c/c
+ADD /*/c/a h43
+MATCH /b/b/b/c
+ADD /a/c h27
+MATCH /c/c/a
+MATCH /b/a/a/c
+MATCH /a/b
+ADD / h14
+MATCH /b/c/b/c
+MATCH /a/a
+ADD /a/b/a h39
+MATCH /b/c/c/c
+ADD /c h11
+ADD /c/b h17
+ADD / h20
+MATCH /b/c/a/c/c
+MATCH /c
+MATCH /c/a/a/b/a
+ADD /*/* h40
+MATCH /
+MATCH /a
+MATCH /a
+ADD / h47
+MATCH /
+MATCH /b/c/c
+MATCH /b/a/a/b/a
+ADD /b h33
+MATCH /c
+MATCH /c/c
+ADD /c/b h34
+MATCH /b/b/c/a
+ADD /a/*/*/* h9
+MATCH /a
+ADD /a/*/c/c h25
+ADD /c/a/*/a h41
+MATCH /c/c/a/b
+ADD /*/c/b/* h37
+MATCH /c/a/b/a/c
+MATCH /c/c/a
+MATCH /
+MATCH /b
+ADD /* h45
+MATCH /b/c/c
+MATCH /a
+ADD /b/c/b/a h22
+MATCH /b/b/b
+MATCH /a
+MATCH /c/a
+MATCH /b/a/b
+ADD /c/c/c h1
+ADD /a/b/c h23
+ADD /a/*/b h49
+ADD / h47
+MATCH /c
+ADD /b h46
+MATCH /a/a/a
+ADD /*/b/*/* h7
+MATCH /b/c
+ADD /c h31
+ADD /* h42
+ADD / h13
+ADD /b/b h8
+ADD /* h10
+ADD /b h46
+ADD /b h9
+MATCH /b/c/a/c
+MATCH /a/c/b/a
+MATCH /c/c/b/a/b
+MATCH /a/c/a
+ADD / h0
+ADD /c/a/a/a h15
+MATCH /c/c/c
+MATCH /c/c
+MATCH /a/c/b/b
+MATCH /c/b/b
+MATCH /b/c/b/a
+MATCH /b/c
+ADD /c/a/* h5
+MATCH /a/c
+ADD /*/a h30
+MATCH /c/c/b
+MATCH /b
+MATCH /a/b/b/a/c
+MATCH /
+MATCH /a/a/b/b/a
+MATCH /c/a/a/b
+MATCH /b
+MATCH /b/c/b/a/c
+ADD /b/b h45
+MATCH /a
+ADD /b h31
+ADD /c/* h10
+MATCH /c/c/a
+MATCH /
+MATCH /a
+MATCH /
+ADD /a h22
+MATCH /b/a/b/c/b
+ADD /c/*/*/* h26
+MATCH /c/c/a
+MATCH /a/b/b/a
+MATCH /b/c/c/b/b
+ADD /b/b/b h39
+ADD / h28
+ADD / h35
+ADD /b/c h45
+MATCH /c/b
+MATCH /b/a/c/c
+MATCH /
+MATCH /b/b/b
+MATCH /a/a/b/c
+ADD /a/b h33
+MATCH /a/c/a
+MATCH /b
+MATCH /
+MATCH /b/c/a/c/a
+MATCH /a/a
+ADD /a/b/c/* h44
+MATCH /c/b
+MATCH /b/b
+MATCH /a/c
+MATCH /b/b/a/c/a
+ADD / h40
+MATCH /a/c/c
+ADD / h4
+MATCH /c
+MATCH /a/c/a
+ADD /a/a h23
+ADD /a/c/c h35
+ADD / h6
+MATCH /a/b
+ADD /b/*/b h38
+ADD /*/c/c h32
+MATCH /c/a/c
+ADD /b/* h15
+MATCH /
+MATCH /c/c/b/c/c
+ADD /b/* h15
+ADD / h13
+MATCH /
+MATCH /a/c
+ADD /b/*/b/* h36
+ADD /c h47
+MATCH /b/c/a
+ADD /*/* h27
+ADD /b/*/* h29
+ADD /a/c h26
+ADD /* h36
+MATCH /b
+ADD /a h19
+ADD /a/a/c h8
+MATCH /a/a/c
+ADD /b h21
+ADD /a/c/b h26
+ADD / h15
+MATCH /a
+MATCH /c/b
+ADD /*/b h26
+MATCH /a/b/b/c
+MATCH /b/c/c/a
+ADD /c h8
+MATCH /b
+MATCH /b/c/c
+MATCH /b/c/a
+MATCH /
+MATCH /b/a/b/b/c
+MATCH /a/a/b/b
+MATCH /a/b/c/a/b
+MATCH /c/c
+MATCH /c
+MATCH /c/b
+ADD / h48
+ADD / h48
+MATCH /
+MATCH /b/c/a
+MATCH /a/c
+MATCH /b
+MATCH /c
+ADD /*/a h12
+ADD /c/c/c/* h48
+MATCH /a/b/b
+ADD /c h48
+MATCH /b
+MATCH /b/b/a/b
+ADD /a/c/b/a h36
+MATCH /b/a
+MATCH /c/c/a
+MATCH /c/a/c
+ADD /*/c/c h37
+MATCH /b/b/c/b/c
+MATCH /
+ADD /* h15
+MATCH /
+ADD /b/a/* h23
+MATCH /a/c/b/c
+MATCH /b
+ADD / h6
+MATCH /b/a/b
+MATCH /a/b/c/b/b
+MATCH /c/b
+MATCH /a/b/a/b
+ADD /c/c/a h18
+ADD /b/*/* h47
+MATCH /a/c/c/b/b
+MATCH /c/a/a
+MATCH /c/a/b/b/a
+ADD /*/c h42
+MATCH /b
+MATCH /
+MATCH /a/c/a
+ADD /*/*/a/* h24
+ADD /c/*/* h10
+ADD /c/*/*/* h1
+ADD / h22
+ADD / h26
+MATCH /b/c
+MATCH /b/b/b/a
+MATCH /
+MATCH /
+ADD / h28
+ADD /*/a/b/b h28
+MATCH /b/b/a
+MATCH /
+ADD /a/a/*/b h37
+ADD /c/a h14
+MATCH /
+ADD / h32
+MATCH /b
+MATCH /b/c/c/a
+MATCH /b
+ADD /c/a/* h1
+MATCH /b/a
+ADD /*/*/a h11
+ADD /* h5
+ADD /b/a/a/a h2
+MATCH /c/a
+ADD /*/c h14
+ADD / h24
+ADD / h35
+ADD /a h28
+MATCH /c/c/a/c/a
+ADD /b/a/* h12
+MATCH /b/c/c
+ADD /a/b/b h21
+MATCH /b/a
+ADD /a/b h22
+MATCH /a/b/b
+MATCH /c/b/b/b/a
+ADD /*/*/a h21
+ADD /c/c/c/* h35
+ADD /a/c h46
+ADD / h17
+MATCH /a/b/b/a
+ADD /c/c/a h38
+MATCH /a
+MATCH /c/b/a/b
+ADD /c/c/c/c h25
+MATCH /a/a/c
+ADD /b h26
+ADD /*/b/a/a h9
+MATCH /b/b
+MATCH /b/a/a
+ADD /a/b/*/b h24
+MATCH /b
+MATCH /b/a/a/a
+MATCH /c
+MATCH /a/b/c
+MATCH /b/c
+MATCH /c/a/a/a
+MATCH /b
+ADD /*/*/a h27
+MATCH /a/a/c/a/c
+ADD / h19
+ADD /b/c/c/* h23
+ADD /a h1
+ADD /a/a h32
+ADD / h11
+MATCH /c/b
+ADD / h13
+MATCH /a/c/c/c/a
+MATCH /c/c
+ADD /b/b/* h30
+MATCH /b/c/a
+ADD /a/*/*/b h44
+MATCH /a/c/b/b/a
+MATCH /b/a/a/b/b
+ADD /b/* h40
+MATCH /a/c
+MATCH /a/b
+MATCH /a
+ADD / h8
+ADD / h47
+MATCH /
+MATCH /c/c/a/b
+ADD /a/*/b/a h42
+ADD /c/c/* h29
+ADD /b h47
+ADD / h24
+ADD / h42
+MATCH /a
+ADD /c/b/a/* h7
+ADD /b h22
+MATCH /c/a/a/a/a
+MATCH /c/b/c
+MATCH /c
+MATCH /
+MATCH /b/b
+MATCH /
+MATCH /c/c/b/c/b
+MATCH /c
+MATCH /
+MATCH /c/b/c/b
+ADD /a/*/c/* h46
+MATCH /c/a
+MATCH /
+ADD /a/b h35
+MATCH /c
+MATCH /
+MATCH /c/b/b/a
+MATCH /b
+ADD /a/*/c/c h11
+ADD /b/c h49
+MATCH /a
+MATCH /b/c/a/c/b
+MATCH /c
+MATCH /
+MATCH /b/b/a/a
+MATCH /c
+ADD /b/*/b h7
+MATCH /c/b
+ADD /*/b/b h49
+MATCH /
+MATCH /a/c
+MATCH /a
+ADD /*/* h37
+MATCH /a/b/b/a
+MATCH /
+ADD / h21
+MATCH /a/c/c/a/a
+MATCH /a/c
+MATCH /
+MATCH /a/a/b/b/c
+ADD /c/a/c/* h15
+ADD / h15
+MATCH /c/a/c/c
+ADD / h43
+MATCH /
+ADD /c/a/c/b h15
+ADD / h9
+MATCH /a
+ADD /c/c/a/* h47
+ADD /a h36
+MATCH /b
+MATCH /
+MATCH /
+ADD /*/* h22
+MATCH /a/c
+MATCH /b/c/b/c
+ADD / h48
+MATCH /a/a/c/c
+ADD /b/c/a/* h30
+MATCH /b/c
+MATCH /b/b/b
+ADD / h20
+MATCH /
+ADD /c h21
+MATCH /
+ADD /c h18
+MATCH /
+MATCH /b
+MATCH /c/a/c/a/b
+ADD /*/b/a/c h15
+ADD /b/c/a/c h49
+MATCH /c/c/c/c
+ADD /c/b/a/c h34
+ADD /b/a h25
+MATCH /b
+MATCH /a/a/a/c/a
+MATCH /c/a/c
+MATCH /b/c/c/c
+MATCH /b/c/b
+ADD /c/b/c h14
+ADD /*/a/b h27
+MATCH /a/a/b/c/c
+MATCH /c/b/a/b
+MATCH /a/c/c/a/b
+MATCH /b/c/a/b
+MATCH /
+ADD /b/* h22
+MATCH /b/a/a
+ADD /b h24
+MATCH /a/b/b/c/a
+ADD /a/a/c/b h47
+MATCH /
+MATCH /c
+MATCH /c/a/b/a/b
+MATCH /b/c/a/a
+MATCH /a
+MATCH /b/c/c
+MATCH /
+MATCH /b/a/c/a
+MATCH /b
+ADD /a h2
+ADD /* h10
+MATCH /b/b
+MATCH /c/a/c/c/a
+MATCH /c
+MATCH /a/c/a
+ADD /a h16
+ADD /c/b/c h11
+MATCH /b/a
+ADD /c h3
+ADD /b/b/* h41
+MATCH /a/b/b
+MATCH /b/a
+MATCH /c/c/b/b/a
+ADD /b/c/c h47
+MATCH /a/b/c/c
+MATCH /a/b
+MATCH /
+MATCH /b/c/b/c
+MATCH /a/a/c/b
+ADD / h30
+MATCH /a/a/a
+MATCH /a/a/a/c
+ADD /b/c/a h13
+ADD /b/* h29
+ADD / h9
+MATCH /b/c
+MATCH /
+MATCH /c/a
+MATCH /a/b/b
+ADD / h41
+MATCH /c/b/c/c/a
+ADD /b h36
+ADD /c/c/*/b h21
+ADD /c/* h40
+MATCH /a/c/a/c/a
+MATCH /a
+MATCH /a/c/a
+MATCH /a/a
+ADD /*/a/*/b h7
+ADD /a/a/c/c h38
+ADD /c h26
+MATCH /b
+MATCH /a/c/b/a/c
+MATCH /b/b/b
+MATCH /b
+MATCH /c/c/b/b/a
+MATCH /a/b
+MATCH /a
+MATCH /a/c/b/b
+ADD /a/a/c h45
+MATCH /c/a/c
+ADD /c/*/b/b h25
+MATCH /b/c/b/c/b
+ADD /c/b/a/* h44
+MATCH /b/c/a
+MATCH /c/a/b/b
+ADD /*/c/c h23
+MATCH /
+MATCH /
+ADD / h23
+MATCH /c
+MATCH /b
+MATCH /b/a/c/b/c
+MATCH /a/c
+MATCH /
+MATCH /
+ADD /*/b/* h32
+ADD /* h13
+ADD /b/c h15
+ADD / h44
+ADD /b/*/a/b h27
+MATCH /b/b/c/c/a
+MATCH /c/b/b/c/c
+ADD /*/* h26
+MATCH /a/b
+MATCH /a
+ADD /a/a h15
+MATCH /a/b
+MATCH /c/b/b
+ADD /b h34
+ADD /*/b h7
+MATCH /b/c/b
+ADD /*/b/b/a h25
+ADD / h21
+MATCH /a/b
+MATCH /c/c
+MATCH /c/b/a
+ADD / h43
+ADD /c/* h23
+ADD /b h29
+ADD /b/c h32
+ADD /c/c/a h24
+MATCH /b/a/b
+MATCH /b/b/b/c
+MATCH /
+MATCH /c/c
+ADD /*/a h13
+ADD /b/*/c h46
+MATCH /
+MATCH /a/b
+ADD / h34
+ADD /b/b h28
+MATCH /a/b/a/c/c
+MATCH /c
+MATCH /
+MATCH /a/a/a/a/c
+MATCH /c
+MATCH /c/b/c
+MATCH /c
+MATCH /b/b
+MATCH /a
+MATCH /b/c
+ADD /b/* h0
+ADD /*/c/* h33
+MATCH /a/c/a/b/c
+MATCH /a/c/a/b/b
+ADD /c/*/a/* h47
+MATCH /b/c/a/c/b
+ADD / h35
+MATCH /a/a
+ADD /b h1
+MATCH /a/c/b/c
+MATCH /c/a/b/b
+MATCH /b/b/b
+MATCH /c/c/c
+ADD / h49
+MATCH /c/a/b
+ADD / h3
+MATCH /c/b/a/b/a
+ADD /b/b/b/c h29
+ADD / h12
+ADD /a h40
+ADD /b/b h5
+MATCH /
+MATCH /a/c/a/a
+ADD / h4
+MATCH /a
+MATCH /b/a/a/c
+ADD /b/a/*/b h9
+MATCH /a
+MATCH /a/c/b
+MATCH /a/b/a
+ADD / h14
+ADD / h34
+ADD /* h38
+MATCH /a
+MATCH /b/c/c
+MATCH /c/c/b/a
+MATCH /
+ADD /*/a/* h35
+ADD / h13
+ADD / h7
+ADD /*/*/b/* h18
+MATCH /b/c
+ADD /b/* h28
+MATCH /b/b/a
+MATCH /b/c
+MATCH /c
+ADD /b/a/b h31
+MATCH /c
+ADD /c/a h44
+MATCH /a/c/b
+ADD /c/b/a h29
+MATCH /
+MATCH /a/a/c/c/c
+ADD /c/b/c/c h21
+MATCH /b
+MATCH /c/b/b/a/c
+MATCH /c/c
+MATCH /
+ADD /b/b/c h45
+MATCH /a/a/b/c
+ADD /*/b h8
+ADD /c/c h48
+MATCH /
+MATCH /a/c/c/b/a
+ADD /c/b/b/b h49
+MATCH /c/c/b
+ADD /*/b/b h24
+ADD /b/c/*/c h49
+MATCH /a/b/c/a/a
+ADD /c h16
+ADD /a h5
+ADD / h4
+MATCH /
+MATCH /b
+ADD /a/b/c/a h11
+MATCH /b
+ADD / h49
+MATCH /a/c/a/c/a
+ADD /b h41
+ADD / h16
+ADD /a h45
+MATCH /c/a
+MATCH /b/a/b/c
+MATCH /b/b/b
+ADD / h33
+ADD /b/c/* h43
+ADD /c/* h7
+MATCH /a/c/c
+MATCH /a/c/a
+ADD /*/b/c h43
+ADD / h22
+MATCH /a
+ADD /*/a h30
+MATCH /
+MATCH /a/c/b
+MATCH /b/a/c
+ADD /c/c/b/c h42
+MATCH /a
+ADD /*/a/* h10
+ADD /c/a h37
+MATCH /c/a/c/a
+MATCH /b/c
+MATCH /b
+MATCH /a/b/b/a
+MATCH /c
+MATCH /a
+MATCH /c/a/c/b
+ADD /b/b h28
+ADD /c/b/* h11
+ADD /a/a h17
+ADD / h31
+MATCH /c/a/a/b/b
+ADD /*/a/b/* h24
+ADD /c/b h22
+MATCH /
+ADD /a h45
+MATCH /
+MATCH /a/a/a/b/c
+ADD /* h23
+ADD /b/c h34
+ADD / h12
+MATCH /a/c/a/b
+ADD /*/* h1
+MATCH /c/c/a
+MATCH /a/a
+MATCH /b/c/b/c/c
+ADD /a/b/c h18
+MATCH /a
+MATCH /c/b/a/b
+ADD /*/*/b/* h29
+MATCH /a/a/c/c/b
+MATCH /c/b
+ADD /*/*/b/a h13
+ADD /a h45
+MATCH /
+MATCH /c/c/c/c/a
+MATCH /a/b
+ADD /c/b/b/a h28
+MATCH /a/c/b/b/b
+ADD /b/b/b/b h40
+ADD /a/c/a/a h9
+ADD / h19
+MATCH /a/c/a
+ADD /a/c h29
+ADD /b/* h5
+ADD /c/c/a/b h3
+MATCH /a/a/c/c
+MATCH /b/b/c/c
+ADD /b/a/* h29
+MATCH /
+MATCH /c/b/c
+MATCH /c/c/b/b
+MATCH /b/c/b/c/a
+ADD /b/* h30
+MATCH /b/b/a/c
+MATCH /a/c/a/c
+MATCH /c/a
+MATCH /c/c/b/b/a
+ADD /b/c h2
+MATCH /
+ADD /a/* h49
+ADD /a/c h10
+MATCH /
+MATCH /a/a/a
+MATCH /
+ADD /c/c h43
+ADD /a/b/b/* h48
+MATCH /b/c/c/b
+MATCH /
+MATCH /c
+MATCH /a
+ADD /c h10
+MATCH /b/b/b
+MATCH /b/b/b/c/a
+MATCH /b/c/b
+ADD /a/*/b h21
+MATCH /b/b/b/a
+MATCH /a/a/a/a/c
+MATCH /a/a
+MATCH /c/c
+ADD /*/a h48
+ADD /b/b/c/* h13
+MATCH /b/b/b/c/c
+MATCH /c
+MATCH /
+MATCH /a/b/b/b/c
+MATCH /
+MATCH /a/a/b/c
+MATCH /b
+ADD /a h40
+MATCH /c/b/c
+MATCH /a/b
+ADD /c/a/a/* h5
+ADD /c/* h8
+ADD /b/*/b h43
+MATCH /b/a/b/a/a
+ADD /*/c/a/c h16
+ADD / h32
+ADD / h33
+ADD /a/c/a h11
+ADD / h38
+MATCH /c/b/c/c/a
+ADD /c/c h24
+ADD /*/a h14
+MATCH /c/c/a/a
+MATCH /
+ADD / h25
+MATCH /a/b/a/b
+MATCH /a/b/a/a/a
+ADD /c h12
+MATCH /a
+ADD / h29
+MATCH /c
+ADD /*/a/b/c h10
+MATCH /b/c
+ADD / h17
+ADD /c h23
+ADD /*/a/a h24
+MATCH /b/a
+MATCH /a
+MATCH /b/b/a/a/a
+MATCH /a/b/a
+MATCH /
+MATCH /
+MATCH /b/b/c/b/b
+ADD /*/b h27
+MATCH /a/b/c/c
+MATCH /a/b/b/b
+MATCH /a/a
+ADD /*/a/b h9
+ADD /c/*/* h40
+ADD /a/c/a/c h9
+ADD /a h26
+ADD /b/*/a/* h42
+MATCH /a/c/c/a
+ADD /b/b/c h14
+MATCH /c/c/a/b
+MATCH /b/a/a/a/b
+ADD /a/a/a/b h24
+ADD /b/*/* h43
+MATCH /b/a/c/c/b
+MATCH /b/b
+MATCH /c/a
+ADD /c/a/a h16
+MATCH /b/b
+ADD / h12
+MATCH /b/a/a/b
+MATCH /a/c
+ADD / h40
+MATCH /
+ADD /* h46
+ADD /b h35
+MATCH /a/b/a
+ADD /a/c/* h4
+MATCH /a
+MATCH /
+MATCH /c
+MATCH /a
+ADD /a/b h40
+MATCH /b/a/b
+ADD /a h33
+MATCH /c/b/c/c
+ADD /*/c/*/a h28
+MATCH /c/b/a
+MATCH /a/c
+ADD /c/*/c/c h19
+MATCH /a
+ADD /c/*/*/* h12
+ADD /a/b/* h27
+MATCH /c/b
+MATCH /
+ADD /c/a/c h39
+ADD /c/* h47
+MATCH /b
+ADD /a/c/c h22
+MATCH /c/a/a/a
+MATCH /b/a/c
+ADD / h23
+ADD /c/*/c/b h19
+ADD /b h24
+MATCH /a/b
+MATCH /b/a/b/b
+MATCH /
+MATCH /c/c/b/a
+ADD /c/a h6
+MATCH /c/c/a/b
+MATCH /c
+ADD /c/a/a h38
+ADD /b/b h48
+MATCH /a/a/a/b/b
+ADD /a/b/b/a h13
+ADD /b/a/a/b h43
+MATCH /
+MATCH /a/c/b/a/a
+ADD / h1
+MATCH /c/a/a
+MATCH /c
+MATCH /b/c/b/b/c
+MATCH /c/c/c
+ADD /c/*/a/* h41
+MATCH /a/b/b/b/c
+ADD /c/b/a h1
+MATCH /a/c
+ADD /b/c/a/c h22
+ADD /b/a h47
+ADD /c/a h37
+ADD /*/c/* h14
+ADD /b/c h1
+ADD /a/a h27
+ADD /b h36
+MATCH /b
+ADD / h20
+MATCH /b/a/b/a
+ADD /* h13
+MATCH /
+MATCH /a/c/c/a
+MATCH /b/c/a
+MATCH /b/a/c/a
+MATCH /c/b/c/a/c
+MATCH /c/b
+MATCH /a/c/a
+MATCH /c
+MATCH /
+ADD /c h16
+MATCH /c/a/a/b
+ADD / h46
+MATCH /c/b/a
+MATCH /a
+ADD /b h4
+ADD /c h46
+ADD /*/* h7
+MATCH /a/b
+MATCH /a/c/c
+ADD /*/*/c h32
+MATCH /b
+MATCH /c
+ADD /b/a/c h0
+ADD / h21
+MATCH /
+MATCH /c/c/c
+ADD /b h41
+ADD /b/b/c/a h0
+MATCH /a/c/b
+MATCH /c/a/a/c/b
+MATCH /
+ADD /c h22
+MATCH /b/c/a/b
+MATCH /b/c/a
+MATCH /c
+MATCH /a/c/a/b/a
+ADD /b h23
+MATCH /
+MATCH /c
+ADD /a/b h36
+MATCH /c/c
+MATCH /a
+ADD /*/c h16
+MATCH /b/a/c/c
+ADD /c/* h45
+ADD /a/b/c h32
+MATCH /b/b/b/b/b
+MATCH /
+ADD /c/*/c/* h46
+MATCH /a/c/b/a
+ADD /b/b/c/a h47
+MATCH /a
+ADD /b/c h45
+ADD /*/*/b h8
+ADD / h18
+MATCH /
+MATCH /a/a/a/b
+ADD /c/c/b h34
+ADD /c/c/a/* h29
+MATCH /b
+ADD / h9
+MATCH /c/a/a/b
+MATCH /
+ADD /*/b h37
+ADD /a/c/a/c h12
+MATCH /c/b/a/b
+MATCH /b/c/c
+ADD /a h22
+MATCH /a
+MATCH /b/c/b
+ADD /b/*/b h15
+MATCH /c/b/a
+ADD /a h36
+MATCH /c/c
+ADD /*/*/a h46
+MATCH /c/b/a/b
+ADD /c/a/b/* h40
+ADD /b/b h37
+MATCH /c/a
+MATCH /c
+MATCH /a
+ADD /*/b/*/a h32
+MATCH /b/c/a/a
+MATCH /a/a/a/b/b
+MATCH /a
+MATCH /
+MATCH /a/c
+MATCH /a
+ADD /c/c/a h16
+MATCH /b/c/c/c
+MATCH /a/a/a/a
+ADD /*/* h23
+MATCH /c/c/b
+ADD /b/a h35
+ADD /c/a/c/c h26
+MATCH /c/b
+ADD /b h32
+ADD /c/b/* h14
+ADD /b/a/c h32
+MATCH /b
+MATCH /
+MATCH /b/a/c/c
+ADD / h39
+ADD / h4
+MATCH /
+MATCH /a/a/b/b/c
+ADD / h29
+MATCH /a/b
+ADD /* h8
+MATCH /
+MATCH /a/c/a/c/c
+ADD /* h22
+MATCH /
+MATCH /b/c/b/c/c
+ADD /b/*/c/* h24
+MATCH /a/a/c/b
+MATCH /b/c/b/c
+MATCH /b/c/b/c
+ADD /a/b h31
+MATCH /c/a/c/a/b
+MATCH /b/b/a/b
+ADD /*/a/a/b h40
+MATCH /b/a/c/b/c
+MATCH /c/a/b/b/b
+MATCH /c/b/b/a/a
+MATCH /b/c
+MATCH /a/b/b/c
+ADD /*/a/c h34
+MATCH /b
+MATCH /
+ADD /a h38
+MATCH /a
+MATCH /a/c/c
+MATCH /b/c/b/c
+MATCH /
+MATCH /c/a/c/c
+MATCH /c/b
+ADD /c/*/b h16
+ADD /*/*/a/* h48
+ADD / h48
+ADD /a/b h11
+MATCH /c/c/c/a
+MATCH /a/c/c/a
+MATCH /a/c/b/a/b
+MATCH /a/c
+ADD /a/b/b/* h35
+MATCH /
+MATCH /c
+ADD /a/c/b h47
+ADD /b/*/*/c h22
+ADD /*/* h43
+MATCH /a
+MATCH /c/b
+MATCH /b/a
+MATCH /a/c/c/b/a
+ADD /b/a/a h22
+MATCH /c/a/c
+MATCH /a/a/a
+MATCH /c/b/a/a
+MATCH /c/b/b/a/a
+MATCH /b
+MATCH /
+ADD / h27
+MATCH /
+MATCH /b/a/c/a/b
+MATCH /b
+MATCH /c/c/b/a/c
+MATCH /b/b/c
+MATCH /
+ADD /* h9
+ADD /c/*/*/b h3
+MATCH /a
+ADD / h22
+ADD / h6
+ADD /c h6
+ADD /b/b/c/a h0
+MATCH /b/c/a/b/a
+MATCH /c/b
+MATCH /
+ADD / h35
+ADD /a/c h32
+ADD /*/a/b/* h5
+ADD /*/*/a h12
+MATCH /b/a/b/a/b
+MATCH /b/a/c/b
+MATCH /a/b/c/c
+MATCH /a/c/b/a
+MATCH /c
+ADD / h44
+MATCH /
+MATCH /a
+MATCH /c/b/b/c/b
+MATCH /b/b/a
+ADD /b h35
+ADD /a/b/b/* h5
+MATCH /b/b/b/c
+ADD / h26
+ADD /* h38
+ADD / h15
+MATCH /
+MATCH /
+MATCH /b/c/c/b
+ADD /*/c/b h40
+MATCH /c/c/a
+ADD /c/a/a/* h18
+MATCH /
+MATCH /a/b
+ADD /c h33
+ADD / h9
+MATCH /a/b/a
+MATCH /b/a/a/a/c
+ADD /a/c/c/b h37
+MATCH /
+ADD /a/a/b/a h24
+MATCH /a/a
+ADD /a h27
+MATCH /b/c/b
+ADD /*/c/a/a h8
+MATCH /c/c/b
+ADD /b/*/* h19
+ADD /b/b/b h47
+ADD /b h39
+ADD /c/b/a/a h49
+MATCH /a
+MATCH /b/b/c/c
+MATCH /c/a/b/b
+ADD / h27
+MATCH /c/b/a
+ADD /b/* h26
+MATCH /a/a/a/a/b
+MATCH /c/c/c
+MATCH /
+ADD /b/b/*/a h20
+MATCH /a
+MATCH /
+ADD /b h15
+MATCH /c
+ADD /a/*/b/a h2
+ADD / h36
+MATCH /a/a/c/b
+MATCH /c/c/a/b/a
+ADD /c/c/c h4
+MATCH /a
+ADD / h31
+ADD /*/c/*/c h14
+ADD /a h48
+MATCH /b/c/c/b
+MATCH /a/b/c/b/b
+MATCH /b
+MATCH /b/a/a
+MATCH /
+ADD /a/a/c/b h2
+MATCH /a/a/b/a/a
+ADD /b/*/c h21
+MATCH /c/a/a/b/b
+MATCH /
+MATCH /b/c/b/a
+ADD /c/b h39
+ADD /b/c h46
+ADD /*/b/c h37
+MATCH /a/c/c/c/a
+MATCH /b/c/b/c/a
+ADD /c/c h26
+ADD /b/c/c/c h3
+ADD /c h17
+ADD /* h43
+MATCH /c/b/c/a/c
+MATCH /a/b
+MATCH /c/b/a
+ADD /c/a/c h40
+ADD /b/*/b h28
+ADD /*/b/a/c h34
+MATCH /b/c
+MATCH /
+ADD / h4
+MATCH /b/c/a/c
+ADD /a h33
+MATCH /c/c
+MATCH /c/c/c/c
+MATCH /a/c
+MATCH /a/a/b/b
+MATCH /a/b/b
+ADD / h0
+MATCH /
+ADD /c/* h30
+ADD /a/b h48
+ADD /*/* h17
+ADD /*/b h40
+ADD / h33
+ADD /*/*/b/c h27
+MATCH /c/c/c/c
+ADD /b/b/a/* h15
+MATCH /a/b
+ADD /c/c h15
+ADD /*/b h42
+MATCH /a/c/a
+MATCH /
+ADD /*/a/c h29
+ADD /* h17
+MATCH /c/b
+ADD /a/* h12
+MATCH /c/c/a
+ADD /c/* h18
+MATCH /a/c/a/b/a
+MATCH /c
+MATCH /
+MATCH /
+ADD /c/*/c h2
+MATCH /a/a
+MATCH /c/a/a/b/a
+MATCH /c/b/b/a/a
+ADD /b/a h1
+MATCH /b
+ADD /*/*/a/b h44
+MATCH /a/b
+ADD /b/b h41
+MATCH /c/b/b/b
+ADD /b/a/*/c h42
+MATCH /a/c
+MATCH /a/b/a
+MATCH /
+ADD /a/c/c h27
+ADD /* h33
+MATCH /b/b/b/b/a
+MATCH /c/c/a/b
+MATCH /c/a
+MATCH /b/a/b/c/b
+MATCH /

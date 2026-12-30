@@ -1,0 +1,4 @@
+SCHEMA id:str tag:str n:int
+DELETE x
+UPDATE x tag a
+FIND tag a ORDER n ASC LIMIT 3

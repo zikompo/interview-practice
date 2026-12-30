@@ -1,0 +1,7 @@
+REMOVE /nope
+ADD /a/b h1
+REMOVE /a/b/**
+MATCH /a/b
+REMOVE /a/b
+REMOVE /a/b
+MATCH /a/b

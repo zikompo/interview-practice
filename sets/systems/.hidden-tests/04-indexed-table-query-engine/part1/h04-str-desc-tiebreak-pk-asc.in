@@ -1,0 +1,8 @@
+SCHEMA id:str grp:str name:str
+INSERT u3 g bob
+INSERT u1 g bob
+INSERT u2 g zoe
+INSERT u4 g zoe
+INSERT u5 g amy
+FIND grp g ORDER name DESC LIMIT 5
+FIND grp g ORDER name ASC LIMIT 5

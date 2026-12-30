@@ -21,9 +21,10 @@ from dataclasses import asdict
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
 
 from run import (
-    DEFAULT_SET, SETS_DIR, TestCase, collect_tests, list_problems, list_sets, problems_dir,
+    DEFAULT_SET, SETS_DIR, STUB, TestCase, collect_tests, list_problems, list_sets, problems_dir,
     reference_output, reference_path, resolve_problem, resolve_set, run_tests,
 )
 
@@ -93,20 +94,77 @@ class App:
 
     def handle(self, method, path, headers, body):
         """Return (status, content_type, body_bytes). headers is a dict with lowercase keys."""
-        parts = [p for p in path.split("?")[0].split("/") if p]
+        parsed = urlsplit(path)
+        parts = [p for p in parsed.path.split("/") if p]
+        query = {k: vals[0] for k, vals in parse_qs(parsed.query).items() if vals}
         if method == "GET":
-            return self.get(parts)
+            return self.get(parts, query)
         if method == "PUT":
             return self.put(parts, body)
         if method == "POST":
             return self.post(parts, headers, body)
         return json_response(405, {"error": "method not allowed"})
 
-    def get(self, parts):
+    def problem_payload(self, set_name, name):
+        pdir = problems_dir(set_name) / name
+        return {
+            "set": set_name,
+            "id": name,
+            "title": problem_title(set_name, name),
+            "readme": (pdir / "README.md").read_text(),
+            "solution": (pdir / "solution.py").read_text(),
+            "stub": STUB,
+            "examples": [
+                {"part": t.part, "input": t.in_path.read_text(),
+                 "expected": "\n".join(t.expected_lines())}
+                for t in collect_tests(set_name, name)
+            ],
+            # Blank expected outputs on custom cases get filled from the reference
+            # solution, which only exists locally (it isn't committed or deployed).
+            "referenceExpected": not self.hosted and reference_path(set_name, name) is not None,
+        }
+
+    def ordered_sets(self):
+        names = list_sets()
+        if DEFAULT_SET in names:
+            names = [DEFAULT_SET] + [s for s in names if s != DEFAULT_SET]
+        return [{"id": s, "title": set_title(s)} for s in names]
+
+    def get(self, parts, query=None):
+        query = query or {}
         if parts == ["api", "config"]:
             return json_response(200, {"hosted": self.hosted, "defaultSet": DEFAULT_SET})
         if parts == ["api", "sets"]:
-            return json_response(200, [{"id": s, "title": set_title(s)} for s in list_sets()])
+            return json_response(200, self.ordered_sets())
+        if parts == ["api", "bootstrap"]:
+            sets = self.ordered_sets()
+            if not sets:
+                return json_response(200, {
+                    "hosted": self.hosted,
+                    "defaultSet": DEFAULT_SET,
+                    "sets": [],
+                    "set": None,
+                    "problems": [],
+                    "problem": None,
+                })
+            requested_set = query.get("set")
+            set_name, _ = lookup(requested_set) if requested_set else (None, None)
+            if not set_name:
+                set_name = DEFAULT_SET if any(s["id"] == DEFAULT_SET for s in sets) else sets[0]["id"]
+            problem_names = list_problems(set_name)
+            problems = [{"id": n, "title": problem_title(set_name, n)} for n in problem_names]
+            requested_prob = query.get("problem")
+            _, active_prob = lookup(set_name, requested_prob) if requested_prob else (set_name, None)
+            if not active_prob and problem_names:
+                active_prob = problem_names[0]
+            return json_response(200, {
+                "hosted": self.hosted,
+                "defaultSet": DEFAULT_SET,
+                "sets": sets,
+                "set": set_name,
+                "problems": problems,
+                "problem": self.problem_payload(set_name, active_prob) if active_prob else None,
+            })
         if len(parts) == 4 and parts[:2] == ["api", "sets"] and parts[3] == "problems":
             set_name, _ = lookup(parts[2])
             if not set_name:
@@ -118,22 +176,7 @@ class App:
             set_name, name = lookup(parts[2], parts[4])
             if not name:
                 return json_response(404, {"error": "unknown problem"})
-            pdir = problems_dir(set_name) / name
-            return json_response(200, {
-                "set": set_name,
-                "id": name,
-                "title": problem_title(set_name, name),
-                "readme": (pdir / "README.md").read_text(),
-                "solution": (pdir / "solution.py").read_text(),
-                "examples": [
-                    {"part": t.part, "input": t.in_path.read_text(),
-                     "expected": "\n".join(t.expected_lines())}
-                    for t in collect_tests(set_name, name)
-                ],
-                # Blank expected outputs on custom cases get filled from the reference
-                # solution, which only exists locally (it isn't committed or deployed).
-                "referenceExpected": not self.hosted and reference_path(set_name, name) is not None,
-            })
+            return json_response(200, self.problem_payload(set_name, name))
         filename = "index.html" if not parts else "/".join(parts)
         target = (WEB_DIR / filename).resolve()
         if target.parent == WEB_DIR and target.is_file() and target.suffix in STATIC_TYPES:
@@ -267,8 +310,11 @@ def app(environ, start_response):
     else:
         headers = {k[5:].replace("_", "-").lower(): v for k, v in environ.items() if k.startswith("HTTP_")}
         body_in = environ["wsgi.input"].read(length) if length else b""
+        full_path = environ.get("PATH_INFO", "/")
+        if environ.get("QUERY_STRING"):
+            full_path = f"{full_path}?{environ['QUERY_STRING']}"
         status, ctype, body = _hosted_app.handle(
-            environ["REQUEST_METHOD"], environ.get("PATH_INFO", "/"), headers, body_in)
+            environ["REQUEST_METHOD"], full_path, headers, body_in)
     start_response(f"{status} {HTTPStatus(status).phrase}", [
         ("Content-Type", f"{ctype}; charset=utf-8"),
         ("Content-Length", str(len(body))),

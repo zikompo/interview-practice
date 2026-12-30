@@ -1,6 +1,0 @@
-PUT a x
-DELETE b
-GET a
-GET b
-GET a 2
-GET b 2

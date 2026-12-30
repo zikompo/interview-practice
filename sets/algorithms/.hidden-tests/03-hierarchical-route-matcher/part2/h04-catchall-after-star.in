@@ -1,0 +1,6 @@
+ADD /*/x/** sx
+ADD /a/** ac
+ADD /a/x/y exact
+MATCH_ALL /a/x/y
+REMOVE /a/x/y
+MATCH_ALL /a/x/y

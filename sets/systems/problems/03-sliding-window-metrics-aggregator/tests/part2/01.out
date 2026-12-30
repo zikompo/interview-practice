@@ -1,0 +1,4 @@
+mem:50 cpu:30 disk:30
+cpu:30 disk:30 net:-5
+net:0
+NONE

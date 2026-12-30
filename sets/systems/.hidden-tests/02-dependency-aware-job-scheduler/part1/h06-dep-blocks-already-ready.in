@@ -1,0 +1,7 @@
+JOB a 100
+JOB b 1
+STATUS a
+DEP a b
+STATUS a
+NEXT
+NEXT

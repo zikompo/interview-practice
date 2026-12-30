@@ -1,0 +1,11 @@
+SCHEMA id:str dept:str level:int
+INSERT u1 eng 3
+INSERT u2 eng 5
+INSERT u3 ops 5
+INSERT u4 eng 5
+FIND dept eng ORDER level DESC LIMIT 2
+UPDATE u1 level 6
+FIND dept eng ORDER level DESC LIMIT 3
+DELETE u2
+FIND dept eng ORDER level ASC LIMIT 5
+FIND dept sales ORDER level ASC LIMIT 5

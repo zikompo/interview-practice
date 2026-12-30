@@ -1,0 +1,3 @@
+ADD /v1/user-profiles/*/meta_2 ok
+MATCH /v1/user-profiles/u_42-a/meta_2
+MATCH /v1/user-profiles/u_42-a/meta_3

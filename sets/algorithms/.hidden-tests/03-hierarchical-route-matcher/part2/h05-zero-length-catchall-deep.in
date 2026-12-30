@@ -1,0 +1,4 @@
+ADD /a/b/c/** deep_ca
+MATCH /a/b
+MATCH /a/b/c
+MATCH /a/b/c/d/e/f

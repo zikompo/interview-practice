@@ -1,0 +1,9 @@
+SET 5 a one 1
+GET 5 a
+TTL 5 a
+COUNT 5
+GET 6 a
+TTL 6 a
+COUNT 6
+DELETE 6 a
+COUNT 6

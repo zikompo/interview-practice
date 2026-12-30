@@ -1,0 +1,5 @@
+SCHEMA id:str a:str b:int
+INSERT r1 x 1
+INSERT r2 x 2
+COUNT_ALL a=x
+FIND_ALL a=x ORDER b DESC LIMIT 2

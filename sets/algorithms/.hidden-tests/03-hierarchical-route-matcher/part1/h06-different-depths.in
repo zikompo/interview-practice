@@ -1,0 +1,8 @@
+ADD /a h1
+ADD /a/b h2
+ADD /a/b/c h3
+MATCH /
+MATCH /a
+MATCH /a/b
+MATCH /a/b/c
+MATCH /a/b/c/d

@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Interview Practice</title>
+<script>
+  try {
+    const t = JSON.parse(localStorage.getItem("theme"));
+    if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
+  } catch {}
+</script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
@@ -89,59 +95,79 @@
   header {
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 8px 16px;
+    gap: 8px;
+    padding: 7px 14px;
     background: var(--panel);
     border-bottom: 1px solid var(--border);
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    min-height: 46px;
   }
-  .brand { font-weight: 650; letter-spacing: -0.01em; white-space: nowrap; }
+  .brand { font-weight: 650; letter-spacing: -0.01em; white-space: nowrap; flex: none; }
   .brand span { color: var(--accent); }
   select {
     background: var(--panel-2);
     border: 1px solid var(--border);
     border-radius: 6px;
-    padding: 5px 8px;
+    padding: 4px 8px;
+    height: 30px;
     max-width: 100%;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
   }
-  .spacer { flex: 1; }
-  .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+  #set { flex: 0 1 124px; min-width: 96px; max-width: 136px; }
+  #problem { flex: 0 1 320px; min-width: 160px; max-width: 340px; }
+  .spacer { flex: 1 1 4px; min-width: 4px; }
+  .seg { display: inline-flex; flex: none; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
   .seg button {
     background: var(--panel-2);
     border: 0;
-    padding: 5px 10px;
+    padding: 4px 8px;
     cursor: pointer;
     color: var(--muted);
+    white-space: nowrap;
   }
   .seg button + button { border-left: 1px solid var(--border); }
   .seg button[aria-pressed="true"] { background: var(--panel); color: var(--text); font-weight: 600; }
-  label.toggle { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); cursor: pointer; white-space: nowrap; }
+  label.toggle { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); cursor: pointer; white-space: nowrap; flex: none; font-size: 13px; }
   .btn {
     background: var(--panel-2);
     border: 1px solid var(--border);
     border-radius: 6px;
-    padding: 5px 12px;
+    padding: 4px 10px;
     cursor: pointer;
     white-space: nowrap;
+    flex: none;
   }
   .btn:hover { border-color: var(--muted); }
   .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); font-weight: 600; }
   .btn:disabled { opacity: 0.6; cursor: progress; }
+  .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 7px;
+    min-width: 30px;
+    height: 30px;
+    color: var(--muted);
+  }
+  .icon-btn:hover { color: var(--text); }
+  .icon-btn svg { width: 15px; height: 15px; display: block; }
   kbd { font: 11px var(--mono); color: inherit; opacity: 0.75; }
 
   .timer {
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 3px 4px 3px 10px;
+    display: inline-flex; align-items: center; gap: 5px; flex: none;
+    padding: 2px 4px 2px 8px;
     border: 1px solid var(--border);
     border-radius: 6px;
     background: var(--panel-2);
   }
-  .timer .clock { font: 600 16px var(--mono); font-variant-numeric: tabular-nums; min-width: 5.2ch; text-align: right; }
+  .timer .clock { font: 600 14.5px var(--mono); font-variant-numeric: tabular-nums; min-width: 5ch; text-align: right; }
   .timer.warn .clock { color: var(--warn); }
   .timer.done .clock { color: var(--fail); }
-  .timer .btn { padding: 2px 8px; }
+  .timer .btn { padding: 2px 7px; font-size: 12.5px; }
   .timer .clock.editable { cursor: pointer; border-bottom: 1px dashed var(--border); }
-  .timer input { width: 5.2ch; font: 600 16px var(--mono); background: var(--panel); color: var(--text);
+  .timer input { width: 5ch; font: 600 14.5px var(--mono); background: var(--panel); color: var(--text);
     border: 1px solid var(--accent); border-radius: 4px; padding: 0 2px; text-align: right; }
 
   .banner {
@@ -307,6 +333,29 @@
   .summary { font: 600 13px var(--sans); }
   .summary.ok { color: var(--pass); }
   .summary.bad { color: var(--fail); }
+  .run-status {
+    display: inline-flex; align-items: center; gap: 7px;
+    font: 600 12.5px var(--sans); color: var(--accent);
+  }
+  .running-card {
+    display: flex; align-items: center; gap: 12px;
+    margin: 12px 0; padding: 14px 16px;
+    background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px;
+    font-family: var(--sans);
+  }
+  .running-title { font-weight: 600; color: var(--text); font-size: 13.5px; }
+  .running-sub { color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .spinner {
+    width: 14px; height: 14px; flex: none;
+    border: 2px solid var(--border); border-top-color: var(--accent);
+    border-radius: 50%; animation: spin 0.75s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .loading-state { color: var(--muted); font: 13.5px var(--sans); padding: 18px 0; }
+
+  @media (max-width: 1080px) {
+    header { flex-wrap: wrap; }
+  }
 
   @media (max-width: 860px) {
     main { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-rows: auto; overflow: auto; }
@@ -321,7 +370,7 @@
 <body>
 <header>
   <div class="brand">Interview <span>practice</span></div>
-  <select id="set" aria-label="Company"></select>
+  <select id="set" aria-label="Problem set"></select>
   <select id="problem" aria-label="Problem"></select>
   <div class="spacer"></div>
   <div class="seg" role="group" aria-label="Which part to run">
@@ -337,17 +386,18 @@
     <button class="btn" id="timer-toggle">Start</button>
     <button class="btn" id="timer-reset" title="Reset timer">Reset</button>
   </div>
+  <button class="btn icon-btn" id="theme-toggle" aria-label="Toggle color theme" title="Toggle light/dark theme"></button>
 </header>
 <div class="banner" id="banner"><span id="banner-text"></span><button id="banner-close" aria-label="Dismiss">Dismiss</button></div>
 
 <main>
   <section class="pane" id="problem-pane">
     <div class="pane-head">Problem</div>
-    <div id="readme"></div>
+    <div id="readme"><div class="loading-state">Loading problem…</div></div>
   </section>
   <section id="work">
     <div class="pane" id="editor-pane">
-      <div class="pane-head">solution.py <span class="right save-state" id="save-state"></span><button class="btn" id="download" title="Download solution.py">Download</button></div>
+      <div class="pane-head">solution.py <span class="right save-state" id="save-state"></span><button class="btn" id="reset-code" title="Reset solution.py to starter stub">Reset</button><button class="btn" id="download" title="Download solution.py">Download</button></div>
       <div id="editor-wrap"></div>
       <div class="find" id="find" role="search" hidden>
         <input type="text" id="find-input" placeholder="Find" aria-label="Find in solution.py" spellcheck="false">
@@ -367,7 +417,7 @@
         </div>
         <span class="right" id="summary"></span>
       </div>
-      <div id="results"></div>
+      <div id="results"><div class="loading-state">Loading testcases…</div></div>
     </div>
   </section>
 </main>
@@ -511,9 +561,41 @@
   // Keep highlights in sync while you edit with the find window open.
   let findRefresh = null;
 
-  let config = { hosted: false, defaultSet: "lyft" };
-  let currentSet = null;  // set id, e.g. "lyft"
+  // ------------------------------------------------------------ theme toggle
+  const SUN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
+  const MOON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  const colorSchemeMedia = window.matchMedia("(prefers-color-scheme: dark)");
+
+  function currentTheme() {
+    const explicit = document.documentElement.dataset.theme;
+    if (explicit === "dark" || explicit === "light") return explicit;
+    return colorSchemeMedia.matches ? "dark" : "light";
+  }
+
+  function syncThemeButton() {
+    const isDark = currentTheme() === "dark";
+    const btn = $("theme-toggle");
+    btn.innerHTML = isDark ? SUN_SVG : MOON_SVG;
+    btn.title = isDark ? "Switch to light theme" : "Switch to dark theme";
+    btn.setAttribute("aria-label", btn.title);
+    btn.setAttribute("aria-pressed", String(isDark));
+  }
+
+  $("theme-toggle").addEventListener("click", () => {
+    const next = currentTheme() === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    store.set("theme", next);
+    syncThemeButton();
+  });
+  colorSchemeMedia.addEventListener("change", () => {
+    if (!document.documentElement.dataset.theme) syncThemeButton();
+  });
+  syncThemeButton();
+
+  let config = { hosted: false, defaultSet: "systems" };
+  let currentSet = null;  // set id, e.g. "systems"
   let current = null;     // problem id
+  let currentStub = "";   // starter stub for current problem
   let savedText = "";     // last text known to be on disk
   let saveTimer = null;
 
@@ -570,10 +652,9 @@
   });
 
   // ------------------------------------------------------------ problems
-  async function loadProblem(id) {
-    if (current) await save();
-    const data = await (await fetch(`/api/sets/${currentSet}/problems/${id}`)).json();
+  function applyProblem(data) {
     current = data.id;
+    currentStub = data.stub || "";
     store.set(`problem:${currentSet}`, current);
     $("problem").value = current;
     $("readme").innerHTML = marked.parse(data.readme);
@@ -594,6 +675,12 @@
     document.title = `${data.title.replace(/\s*\[.*\]$/, "")} · Interview Practice`;
   }
 
+  async function loadProblem(id) {
+    if (current) await save();
+    const data = await (await fetch(`/api/sets/${currentSet}/problems/${id}`)).json();
+    applyProblem(data);
+  }
+
   async function loadSet(id) {
     if (current) await save();
     currentSet = id;
@@ -607,15 +694,36 @@
   }
 
   async function init() {
-    config = await (await fetch("/api/config")).json();
-    const sets = await (await fetch("/api/sets")).json();
-    $("set").innerHTML = sets.map((s) => `<option value="${s.id}">${esc(s.id[0].toUpperCase() + s.id.slice(1))}</option>`).join("");
-    const saved = store.get("set", config.defaultSet);
-    await loadSet(sets.some((s) => s.id === saved) ? saved : sets[0].id);
+    const savedSet = store.get("set", "");
+    const savedProb = savedSet ? store.get(`problem:${savedSet}`, "") : "";
+    const qs = new URLSearchParams();
+    if (savedSet) qs.set("set", savedSet);
+    if (savedProb) qs.set("problem", savedProb);
+    const bootUrl = qs.toString() ? `/api/bootstrap?${qs}` : "/api/bootstrap";
+    const boot = await (await fetch(bootUrl)).json();
+    config = { hosted: boot.hosted, defaultSet: boot.defaultSet };
+    $("set").innerHTML = boot.sets.map((s) => `<option value="${s.id}">${esc(s.id[0].toUpperCase() + s.id.slice(1))}</option>`).join("");
+    currentSet = boot.set;
+    if (currentSet) {
+      store.set("set", currentSet);
+      $("set").value = currentSet;
+    }
+    $("problem").innerHTML = boot.problems.map((p) => `<option value="${p.id}">${esc(p.title)}</option>`).join("");
+    if (boot.problem) applyProblem(boot.problem);
     $("set").addEventListener("change", (e) => loadSet(e.target.value));
     $("problem").addEventListener("change", (e) => loadProblem(e.target.value));
     editor.focus();
   }
+
+  $("reset-code").addEventListener("click", async () => {
+    if (!current || !currentStub) return;
+    if (editor.getValue() === currentStub) return;
+    if (!confirm("Reset solution.py to the starter stub? Your current code will be replaced.")) return;
+    editor.setValue(currentStub);
+    await save();
+    setSaveState("Reset to starter");
+    editor.focus();
+  });
 
   $("download").addEventListener("click", () => {
     const blob = new Blob([editor.getValue()], { type: "text/x-python" });
@@ -651,10 +759,19 @@
   const field = (label, body) => `<div class="field"><div class="field-label">${label}</div>${body}</div>`;
   const pre = (text) => `<pre class="block">${esc(text) || '<span class="none">(empty)</span>'}</pre>`;
 
+  function renderRunningCard() {
+    const title = config.hosted ? "Running in isolated sandbox…" : "Running tests…";
+    const sub = config.hosted
+      ? "Executing inside a throwaway Vercel Sandbox microVM (network disabled)"
+      : "Executing solution against the selected test suite";
+    $("results").innerHTML = `<div class="running-card"><span class="spinner" aria-hidden="true"></span><div><div class="running-title">${title}</div><div class="running-sub">${sub}</div></div></div>`;
+  }
+
   function showView(name) {
     view = name;
     document.querySelectorAll(".pane-tab").forEach((t) => t.setAttribute("aria-selected", String(t.dataset.view === name)));
     if (name === "testcases") renderTestcases();
+    else if (running) renderRunningCard();
     else if (lastData) renderResults(lastData, true);
     else $("results").innerHTML = '<div class="empty">Run your solution to see test results. ⌘S saves, ⌘↵ runs.</div>';
   }
@@ -827,6 +944,9 @@
     running = true;
     $("run").disabled = true;
     $("run").firstChild.textContent = "Running… ";
+    const statusLabel = config.hosted ? "Running in isolated sandbox…" : "Running tests…";
+    $("summary").innerHTML = `<span class="run-status"><span class="spinner" aria-hidden="true"></span>${statusLabel}</span>`;
+    showView("result");
     try {
       await save();
       const body = { set: currentSet, problem: current, part: part ? Number(part) : null, hidden: $("hidden").checked };
@@ -847,10 +967,13 @@
       }
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+      running = false;
       lastData = data;
       renderResults(data);
       showView("result");
     } catch (err) {
+      running = false;
+      $("summary").innerHTML = '<span class="summary bad">Error</span>';
       view = "result";
       document.querySelectorAll(".pane-tab").forEach((t) => t.setAttribute("aria-selected", String(t.dataset.view === "result")));
       $("results").innerHTML = `<div class="empty">Run failed: ${esc(String(err))}. ${config.hosted ? "" : "Is server.py still running?"}</div>`;

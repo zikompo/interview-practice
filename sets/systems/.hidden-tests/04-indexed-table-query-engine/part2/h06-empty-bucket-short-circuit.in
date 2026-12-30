@@ -1,0 +1,5 @@
+SCHEMA id:str s:str t:str
+INSERT r1 active a
+INSERT r2 active b
+COUNT_ALL s=active t=missing
+FIND_ALL s=active t=missing ORDER id ASC LIMIT 5

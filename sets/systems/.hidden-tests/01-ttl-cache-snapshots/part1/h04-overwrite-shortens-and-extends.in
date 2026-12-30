@@ -1,0 +1,11 @@
+SET 0 a v1 100
+SET 2 a v2 3
+TTL 2 a
+GET 4 a
+GET 5 a
+COUNT 5
+SET 5 a v3 50
+TTL 10 a
+SET 10 a v4 200
+TTL 10 a
+COUNT 10

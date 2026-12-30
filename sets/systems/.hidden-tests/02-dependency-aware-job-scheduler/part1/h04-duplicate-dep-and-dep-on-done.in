@@ -1,0 +1,12 @@
+JOB a 1
+JOB b 10
+DEP b a
+DEP b a
+STATUS b
+NEXT
+STATUS b
+JOB c 20
+DEP c a
+STATUS c
+NEXT
+NEXT

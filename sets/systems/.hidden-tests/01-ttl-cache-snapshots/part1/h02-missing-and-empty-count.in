@@ -1,0 +1,5 @@
+GET 0 x
+TTL 0 x
+DELETE 0 x
+COUNT 0
+COUNT 100

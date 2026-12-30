@@ -1,0 +1,4 @@
+GET_SNAP nope a
+COUNT_SNAP nope
+SET 0 a 1 5
+GET_SNAP nope a

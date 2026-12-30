@@ -1,5 +1,0 @@
-PUT a x
-PUT a y
-GET a 100
-GET a 2
-GET a 1

@@ -1,13 +1,13 @@
 """Test runner for the interview practice problem sets.
 
-    python3 run.py 1                     # Lyft (default set), visible tests, both parts
+    python3 run.py 1                     # Systems (default set), visible tests, both parts
     python3 run.py 1 --part 2            # visible tests, Part 2 only
     python3 run.py 1 --hidden            # visible + hidden tests (hidden show name and status only)
-    python3 run.py 3 --set stripe        # another company's set under sets/
+    python3 run.py 2 --set algorithms    # another problem set under sets/
 
 Each solution is run with PRACTICE_PART=1 or 2 in its environment, matching the
-part the test belongs to. You can ignore it, or branch on it when a later part
-changes the output format (Lyft problem 6).
+part the test belongs to. Solutions can ignore it, or branch on it when a later part
+changes the output format.
 """
 import argparse
 import difflib
@@ -21,7 +21,19 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 SETS_DIR = ROOT / "sets"
 PRELUDE = ROOT / "prelude.py"  # runs solutions with common imports in scope
-DEFAULT_SET = os.environ.get("PRACTICE_SET", "lyft")
+DEFAULT_SET = os.environ.get("PRACTICE_SET", "systems")
+
+STUB = '''import sys
+
+
+def main():
+    lines = sys.stdin.read().splitlines()
+    # TODO
+
+
+if __name__ == "__main__":
+    main()
+'''
 
 SLOW_SECONDS = 2.0
 TIMEOUT_SECONDS = float(os.environ.get("PRACTICE_TIMEOUT", "10"))
@@ -97,7 +109,7 @@ def list_problems(set_name):
 
 
 def resolve_problem(set_name, ident):
-    """Map '1', '01' or '01-transactional-kv' to the problem directory name."""
+    """Map '1', '01' or '01-ttl-cache-snapshots' to the problem directory name."""
     ident = str(ident).strip()
     for name in list_problems(set_name):
         if name == ident or (ident.isdigit() and int(name[:2]) == int(ident)):

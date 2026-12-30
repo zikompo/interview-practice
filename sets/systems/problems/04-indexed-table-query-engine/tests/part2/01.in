@@ -1,0 +1,12 @@
+SCHEMA id:str dept:str status:str score:int
+INSERT e1 eng active 90
+INSERT e2 eng active 95
+INSERT e3 eng inactive 99
+INSERT e4 ops active 95
+INSERT e5 eng active 95
+COUNT_ALL dept=eng status=active
+FIND_ALL status=active dept=eng ORDER score DESC LIMIT 2
+UPDATE e2 status inactive
+COUNT_ALL dept=eng status=active
+FIND_ALL dept=eng status=active score=95 ORDER id ASC LIMIT 5
+FIND_ALL dept=eng dept=ops ORDER id ASC LIMIT 5

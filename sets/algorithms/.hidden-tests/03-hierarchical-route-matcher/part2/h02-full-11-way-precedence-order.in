@@ -1,0 +1,13 @@
+ADD /** p11
+ADD /*/** p10
+ADD /*/*/** p9
+ADD /*/* p8
+ADD /*/b/** p7
+ADD /*/b p6
+ADD /a/** p5
+ADD /a/*/** p4
+ADD /a/* p3
+ADD /a/b/** p2
+ADD /a/b p1
+MATCH /a/b
+MATCH_ALL /a/b

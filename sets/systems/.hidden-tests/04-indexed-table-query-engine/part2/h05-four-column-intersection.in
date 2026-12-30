@@ -1,0 +1,7 @@
+SCHEMA id:str c1:str c2:str c3:int c4:str
+INSERT r1 a b 1 z
+INSERT r2 a b 1 y
+INSERT r3 a b 2 z
+INSERT r4 a c 1 z
+COUNT_ALL c1=a c2=b c3=1 c4=z
+FIND_ALL c1=a c2=b c3=1 ORDER c4 DESC LIMIT 5

@@ -1,0 +1,7 @@
+4
+EMIT 1 a 100
+EMIT 2 b 50
+EMIT 3 a 10
+TOP 3 2
+TOP 5 2
+TOP 6 2

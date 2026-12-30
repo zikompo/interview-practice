@@ -1,0 +1,7 @@
+SCHEMA id:str dept:str rank:int
+INSERT k1 eng 1
+UPDATE k1 dept eng
+UPDATE k1 rank 1
+FIND id k1 ORDER rank ASC LIMIT 1
+DELETE k1
+FIND id k1 ORDER rank ASC LIMIT 1

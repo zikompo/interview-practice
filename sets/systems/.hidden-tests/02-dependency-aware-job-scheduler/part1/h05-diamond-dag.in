@@ -1,0 +1,15 @@
+JOB root 1
+JOB left 5
+JOB right 5
+JOB sink 100
+DEP left root
+DEP right root
+DEP sink left
+DEP sink right
+NEXT
+STATUS sink
+NEXT
+STATUS sink
+NEXT
+STATUS sink
+NEXT

@@ -1,0 +1,9 @@
+ADD /users/*/profile user_profile
+ADD /users/admin/* admin_any
+ADD /users/admin/settings admin_settings
+ADD /*/admin/profile star_admin
+MATCH /users/admin/settings
+MATCH /users/admin/profile
+MATCH /users/alice/profile
+MATCH /orgs/admin/profile
+MATCH /users/admin

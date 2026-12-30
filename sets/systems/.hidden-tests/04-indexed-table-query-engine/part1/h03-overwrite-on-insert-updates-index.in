@@ -1,0 +1,5 @@
+SCHEMA id:str dept:str score:int
+INSERT u1 eng 10
+INSERT u1 ops 20
+FIND dept eng ORDER score DESC LIMIT 5
+FIND dept ops ORDER score DESC LIMIT 5

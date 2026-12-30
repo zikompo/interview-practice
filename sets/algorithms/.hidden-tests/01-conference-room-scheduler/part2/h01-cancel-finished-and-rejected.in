@@ -1,0 +1,6 @@
+1
+BOOK 0 a 5
+BOOK 1 b 5
+CANCEL 1 b
+CANCEL 5 a
+CANCEL 5 nope

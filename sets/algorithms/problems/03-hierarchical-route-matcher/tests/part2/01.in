@@ -1,0 +1,12 @@
+ADD /** fallback
+ADD /api/** api_catchall
+ADD /api api_root
+ADD /api/*/items any_items
+ADD /api/v1/** v1_catchall
+MATCH /api
+MATCH_ALL /api
+MATCH_ALL /api/v1/items
+REMOVE /api/v1/**
+MATCH_ALL /api/v1/items
+REMOVE /api
+MATCH /api

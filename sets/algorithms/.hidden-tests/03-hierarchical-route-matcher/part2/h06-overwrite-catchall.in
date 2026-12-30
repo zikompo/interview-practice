@@ -1,0 +1,6 @@
+ADD /api/** old
+MATCH /api/x
+ADD /api/** new
+MATCH /api/x
+ADD /api exact
+MATCH_ALL /api

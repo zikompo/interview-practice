@@ -1,0 +1,9 @@
+JOB a 1
+JOB b 2
+JOB c 3
+DEP c b
+CANCEL a
+DEP b a
+STATUS b
+STATUS c
+NEXT

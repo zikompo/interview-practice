@@ -1,14 +1,14 @@
 # Interview practice
 
-Practice environment for company coding rounds (stdin to stdout, Python). Each company is a
-problem set under `sets/<name>/`; Lyft (`sets/lyft/`, the default) is the original. Its
-full problem set and format notes are in `sets/lyft/SPEC.md`.
+Practice environment for two-part coding interview rounds (stdin to stdout, Python).
+Problem sets live under `sets/<name>/` (`sets/systems/` is the default, alongside
+`sets/algorithms/`). Each set's full problem specs and format notes are in `sets/<name>/SPEC.md`.
 
 ## Standing rules
 - Never write or edit my `solution.py` files unless I explicitly ask.
 - No hints unless I say "hint", and then give the smallest useful nudge.
-- When I say "review N" (Lyft) or "review <set> N", grade my solution with the rubric
-  from that set's SPEC.md (Lyft: Correctness 45%, Clean Code 35%, Performance 20%):
+- When I say "review N" (default set) or "review <set> N", grade my solution with the rubric
+  from that set's SPEC.md (Correctness 45%, Clean Code 35%, Performance 20%):
   - Correctness: run visible and hidden tests (`python3 run.py N --set <set> --hidden`).
   - Clean Code: structure, naming, functions/classes, comments.
   - Performance: complexity vs. the problem's stated constraints.
@@ -25,9 +25,9 @@ The spec comes from `PROBLEM_SET_PROMPT.md`. Steps:
    ambiguous, ask me before changing anything.
 2. `python3 tools/new_set.py <name> <spec path>` creates the READMEs, stubs and visible tests.
 3. Write a reference solution per problem as `sets/<name>/.reference/<problem-dir>.py`
-   (e.g. `01-transactional-kv.py`; the web UI uses it to fill blank expected outputs on
+   (e.g. `01-ttl-cache-snapshots.py`; the web UI uses it to fill blank expected outputs on
    custom testcases when running locally), and a
-   `build_hidden.py` modeled on `sets/lyft/.reference/build_hidden.py`. It should:
+   `build_hidden.py` modeled on `sets/systems/.reference/build_hidden.py`. It should:
    - check each reference against the visible tests;
    - fuzz each reference against a brute-force model;
    - check that Part 1 tests give the same output under Part 2 semantics;
@@ -68,20 +68,19 @@ sets/<name>/.hidden-tests/      hidden tests (committed; honor system, I don't o
 ```
 python3 timer.py                       # 90-minute countdown (--minutes 60 for another length;
                                        # in the web UI, click the clock before starting)
-python3 run.py 1                       # Lyft problem 1, visible tests, both parts
+python3 run.py 1                       # Systems problem 1, visible tests, both parts
 python3 run.py 1 --part 2              # one part
 python3 run.py 1 --hidden              # plus hidden tests
-python3 run.py 2 --set stripe          # another set
+python3 run.py 2 --set algorithms      # another set
 python3 server.py                      # web UI at http://127.0.0.1:8000 (saves to solution.py)
-python3 sets/lyft/.reference/build_hidden.py   # regenerate Lyft hidden tests
+python3 sets/systems/.reference/build_hidden.py   # regenerate Systems hidden tests
 git push                               # deploy: pushes to main auto-deploy to production
 ```
 Solutions run through `prelude.py` (locally and in the sandbox), so common imports
 (collections, heapq, bisect, itertools, math, re, Decimal, dataclass, functools, ...) are
 already in scope, like LeetCode. The stub only imports sys.
 The runner sets `PRACTICE_PART=1` or `2` in the solution's environment. Solutions can
-ignore it. Lyft problem 6's Part 2 changes the output format for the same input, so a
-problem 6 solution can branch on it to keep both parts passing.
+ignore it, or branch on it if a problem's Part 2 changes output format.
 
 ## Deployment
 - Vercel project `zikompos-projects/interview-practice`. The hosted site is

@@ -1,0 +1,9 @@
+5
+EMIT 1 cpu 40
+EMIT 3 cpu 10
+EMIT 4 cpu 30
+STATS 4 cpu
+STATS 6 cpu
+EMIT 6 cpu 20
+STATS 6 cpu
+STATS 11 cpu

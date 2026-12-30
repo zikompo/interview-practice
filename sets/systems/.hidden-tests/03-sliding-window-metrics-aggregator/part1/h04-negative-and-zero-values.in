@@ -1,0 +1,8 @@
+4
+EMIT 1 x -10
+EMIT 2 x 0
+EMIT 3 x -5
+STATS 3 x
+STATS 5 x
+STATS 6 x
+STATS 7 x

@@ -1,0 +1,8 @@
+3
+EMIT 1 a 5
+EMIT 2 a 5
+EMIT 3 a 5
+STATS 3 a
+STATS 4 a
+STATS 5 a
+STATS 6 a

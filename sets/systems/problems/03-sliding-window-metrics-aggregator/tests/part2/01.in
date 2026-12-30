@@ -1,0 +1,10 @@
+5
+EMIT 1 mem 50
+EMIT 2 cpu 30
+EMIT 2 disk 30
+EMIT 3 net -5
+TOP 3 3
+TOP 6 3
+EMIT 7 net 5
+TOP 7 2
+TOP 15 2

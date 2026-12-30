@@ -1,0 +1,3 @@
+ADD /*/b/c/d late_literals
+ADD /a/*/*/* early_literal
+MATCH /a/b/c/d

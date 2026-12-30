@@ -1,0 +1,2001 @@
+SCHEMA id:str dept:str role:str score:int
+INSERT r4 sec sre 8
+INSERT r3 ops sre 7
+FIND score 9 ORDER score DESC LIMIT 5
+FIND_ALL score=4 role=pm ORDER id DESC LIMIT 1
+UPDATE r8 role pm
+INSERT r5 ops swe -1
+FIND_ALL score=1 dept=sec ORDER id ASC LIMIT 3
+UPDATE r1 score 10
+INSERT r14 eng swe 1
+FIND_ALL dept=ops score=0 score=3 ORDER id ASC LIMIT 5
+INSERT r6 sec pm -4
+FIND_ALL role=sre ORDER id ASC LIMIT 2
+UPDATE r2 dept eng
+INSERT r13 eng pm 1
+FIND dept ops ORDER role DESC LIMIT 2
+COUNT_ALL dept=eng score=6
+UPDATE r6 dept eng
+UPDATE r8 score 7
+INSERT r14 eng pm -2
+FIND_ALL role=sre score=-5 score=2 ORDER role ASC LIMIT 1
+FIND score -2 ORDER dept ASC LIMIT 4
+INSERT r1 eng pm 8
+UPDATE r0 dept eng
+FIND_ALL score=-3 role=pm ORDER dept ASC LIMIT 1
+FIND dept ops ORDER role ASC LIMIT 5
+INSERT r6 sec sre 5
+INSERT r6 eng sre -5
+INSERT r0 eng pm 7
+DELETE r5
+INSERT r11 ops swe -1
+UPDATE r8 role swe
+INSERT r6 eng sre 3
+COUNT_ALL role=swe
+FIND role pm ORDER score ASC LIMIT 4
+DELETE r5
+UPDATE r14 score -2
+UPDATE r7 role pm
+DELETE r0
+INSERT r0 eng swe 1
+INSERT r7 eng pm 9
+INSERT r8 sec sre 2
+FIND score 8 ORDER score DESC LIMIT 1
+INSERT r0 eng swe -2
+UPDATE r6 score 10
+COUNT_ALL score=-1 dept=sec dept=sec
+INSERT r12 eng sre 0
+UPDATE r1 dept ops
+UPDATE r8 dept sec
+INSERT r3 sec pm -5
+COUNT_ALL role=sre role=swe score=10
+INSERT r6 ops sre -5
+INSERT r9 eng swe 4
+COUNT_ALL role=swe dept=sec
+FIND dept eng ORDER role DESC LIMIT 5
+FIND dept eng ORDER id ASC LIMIT 4
+DELETE r7
+INSERT r11 eng pm -3
+FIND_ALL role=pm score=-5 score=4 ORDER dept ASC LIMIT 2
+DELETE r5
+COUNT_ALL dept=ops role=pm dept=ops
+FIND_ALL score=4 dept=ops role=swe ORDER score DESC LIMIT 5
+INSERT r10 eng pm 0
+INSERT r2 sec swe 9
+INSERT r12 sec swe 10
+INSERT r7 eng swe 3
+UPDATE r4 score 6
+UPDATE r0 dept sec
+COUNT_ALL role=sre role=swe
+FIND dept eng ORDER id DESC LIMIT 5
+FIND_ALL score=8 dept=ops ORDER score DESC LIMIT 4
+FIND_ALL role=swe ORDER dept ASC LIMIT 3
+FIND role sre ORDER score DESC LIMIT 4
+INSERT r7 eng sre 2
+COUNT_ALL dept=sec score=10 role=swe
+UPDATE r13 score -4
+FIND score 0 ORDER dept DESC LIMIT 3
+COUNT_ALL dept=sec dept=sec
+INSERT r8 eng pm 6
+FIND_ALL score=6 dept=eng score=-4 ORDER role DESC LIMIT 3
+INSERT r8 sec pm 1
+INSERT r11 ops sre 3
+INSERT r1 sec pm -2
+UPDATE r14 role swe
+COUNT_ALL dept=eng role=sre score=9
+FIND_ALL role=pm ORDER dept DESC LIMIT 2
+UPDATE r1 role sre
+DELETE r12
+INSERT r4 sec pm 3
+COUNT_ALL score=2 dept=ops
+UPDATE r3 score -3
+DELETE r2
+INSERT r6 eng pm 7
+INSERT r5 sec sre 8
+FIND score -2 ORDER dept ASC LIMIT 4
+INSERT r3 ops swe 8
+UPDATE r8 role swe
+INSERT r9 ops swe 4
+UPDATE r7 role pm
+INSERT r7 sec sre -2
+DELETE r14
+FIND score 1 ORDER score DESC LIMIT 3
+INSERT r11 eng swe 2
+INSERT r7 eng pm -1
+INSERT r10 ops pm 5
+COUNT_ALL role=pm
+DELETE r14
+FIND role swe ORDER dept ASC LIMIT 3
+UPDATE r6 score -3
+DELETE r7
+FIND_ALL score=-4 dept=eng role=pm ORDER score ASC LIMIT 3
+FIND dept sec ORDER dept DESC LIMIT 4
+DELETE r6
+DELETE r14
+UPDATE r11 dept sec
+COUNT_ALL dept=sec score=-4
+INSERT r0 sec swe 6
+DELETE r3
+FIND_ALL dept=ops dept=eng dept=sec ORDER score ASC LIMIT 4
+INSERT r10 sec pm 9
+FIND score -1 ORDER score ASC LIMIT 5
+INSERT r8 ops sre 10
+FIND dept sec ORDER dept ASC LIMIT 1
+FIND dept ops ORDER id DESC LIMIT 2
+UPDATE r1 role swe
+COUNT_ALL role=sre
+FIND_ALL role=sre ORDER score ASC LIMIT 2
+FIND_ALL score=3 score=1 ORDER score ASC LIMIT 2
+FIND score -2 ORDER score DESC LIMIT 5
+INSERT r7 ops pm 4
+INSERT r13 ops swe 10
+INSERT r13 ops swe 7
+INSERT r12 sec sre 4
+INSERT r7 eng swe -2
+UPDATE r4 role pm
+FIND_ALL role=sre score=-4 score=-4 ORDER score DESC LIMIT 2
+FIND_ALL dept=eng role=pm ORDER dept DESC LIMIT 3
+DELETE r0
+FIND dept sec ORDER score ASC LIMIT 4
+UPDATE r10 score -3
+INSERT r6 eng pm 7
+INSERT r4 ops sre 4
+FIND_ALL dept=sec score=-4 ORDER score DESC LIMIT 4
+DELETE r10
+FIND score -5 ORDER dept ASC LIMIT 5
+INSERT r0 eng swe 5
+DELETE r0
+INSERT r11 eng swe -5
+INSERT r1 eng pm 3
+FIND role sre ORDER role DESC LIMIT 4
+INSERT r3 ops pm 2
+UPDATE r6 dept sec
+FIND dept eng ORDER score DESC LIMIT 3
+COUNT_ALL score=2 role=sre score=7
+INSERT r4 ops pm -5
+UPDATE r13 role swe
+INSERT r0 eng pm 3
+DELETE r9
+INSERT r3 eng sre 8
+INSERT r2 sec sre 7
+DELETE r10
+FIND_ALL score=10 role=pm score=8 ORDER id DESC LIMIT 5
+INSERT r13 ops pm 4
+UPDATE r0 dept sec
+UPDATE r13 role sre
+UPDATE r0 score 7
+INSERT r11 ops sre 9
+FIND_ALL role=swe score=-3 ORDER dept DESC LIMIT 1
+DELETE r11
+DELETE r5
+COUNT_ALL dept=sec score=2 score=7
+INSERT r6 sec pm -3
+FIND score 1 ORDER id DESC LIMIT 2
+INSERT r10 sec swe 6
+FIND dept eng ORDER role ASC LIMIT 4
+INSERT r12 eng sre -2
+FIND score -2 ORDER role DESC LIMIT 1
+COUNT_ALL score=8
+COUNT_ALL role=swe dept=ops
+COUNT_ALL role=sre
+INSERT r4 eng swe 4
+UPDATE r4 score 9
+FIND_ALL role=swe dept=sec dept=ops ORDER score ASC LIMIT 3
+DELETE r8
+INSERT r3 ops pm -5
+FIND dept eng ORDER id ASC LIMIT 2
+FIND_ALL role=pm ORDER score ASC LIMIT 1
+COUNT_ALL dept=sec score=10
+UPDATE r10 role sre
+UPDATE r11 score -5
+UPDATE r2 score -5
+INSERT r2 ops pm -3
+INSERT r4 eng swe -2
+FIND_ALL role=pm dept=sec dept=sec ORDER id DESC LIMIT 2
+INSERT r9 ops pm -4
+DELETE r13
+INSERT r1 eng sre 5
+UPDATE r2 score 4
+FIND dept sec ORDER id ASC LIMIT 2
+INSERT r6 ops sre 1
+INSERT r2 sec swe -1
+FIND score 7 ORDER role DESC LIMIT 1
+INSERT r9 ops sre 9
+INSERT r10 sec sre -4
+UPDATE r8 score 5
+COUNT_ALL score=1
+UPDATE r10 score -3
+UPDATE r3 dept sec
+INSERT r8 eng swe -3
+INSERT r3 eng sre 9
+INSERT r0 sec swe 8
+COUNT_ALL dept=ops dept=ops
+INSERT r2 eng sre 0
+FIND_ALL role=pm ORDER role ASC LIMIT 1
+INSERT r1 ops pm 4
+FIND score 4 ORDER score ASC LIMIT 5
+FIND score 10 ORDER id DESC LIMIT 4
+DELETE r14
+INSERT r10 ops pm 3
+INSERT r12 sec swe -3
+FIND score 6 ORDER score ASC LIMIT 1
+UPDATE r10 dept eng
+INSERT r11 sec swe 4
+FIND score 5 ORDER role ASC LIMIT 5
+COUNT_ALL role=swe role=pm
+FIND dept sec ORDER dept ASC LIMIT 5
+FIND dept sec ORDER score DESC LIMIT 4
+DELETE r4
+FIND dept ops ORDER role ASC LIMIT 3
+UPDATE r11 role pm
+DELETE r10
+INSERT r10 eng sre 5
+INSERT r3 ops swe 5
+FIND dept sec ORDER id DESC LIMIT 2
+UPDATE r12 score 10
+UPDATE r7 dept sec
+FIND role pm ORDER role DESC LIMIT 5
+INSERT r5 ops sre 8
+INSERT r1 sec sre 4
+FIND_ALL dept=ops dept=ops ORDER role ASC LIMIT 5
+FIND_ALL score=6 score=2 dept=eng ORDER role ASC LIMIT 4
+FIND role pm ORDER id DESC LIMIT 4
+UPDATE r7 dept ops
+UPDATE r7 score -2
+DELETE r2
+INSERT r14 sec sre 0
+DELETE r1
+INSERT r5 ops swe -1
+FIND role swe ORDER id ASC LIMIT 4
+FIND_ALL score=-5 ORDER id DESC LIMIT 2
+INSERT r4 eng pm 9
+DELETE r12
+INSERT r4 sec sre 8
+DELETE r8
+INSERT r11 eng pm -2
+UPDATE r11 role pm
+INSERT r12 sec pm 10
+UPDATE r4 role swe
+UPDATE r12 dept ops
+INSERT r11 ops sre 8
+FIND_ALL dept=sec ORDER dept DESC LIMIT 1
+INSERT r6 eng swe 4
+COUNT_ALL role=pm role=swe role=swe
+FIND_ALL score=3 role=sre dept=ops ORDER dept ASC LIMIT 1
+INSERT r6 sec pm 0
+INSERT r6 ops pm 3
+INSERT r4 ops swe 7
+FIND dept sec ORDER dept DESC LIMIT 5
+COUNT_ALL role=swe dept=sec score=-3
+INSERT r11 eng pm 0
+INSERT r5 eng pm -5
+FIND_ALL score=7 role=pm ORDER id DESC LIMIT 1
+INSERT r0 eng swe -2
+INSERT r0 sec sre 9
+FIND_ALL dept=ops ORDER dept ASC LIMIT 5
+INSERT r2 sec sre 7
+COUNT_ALL role=pm score=-2
+DELETE r2
+FIND role sre ORDER score DESC LIMIT 5
+INSERT r11 ops pm -1
+INSERT r11 sec swe 7
+INSERT r6 eng swe -3
+COUNT_ALL score=4
+FIND score -2 ORDER role DESC LIMIT 2
+UPDATE r13 role sre
+INSERT r13 eng pm 7
+INSERT r6 eng sre 10
+UPDATE r6 score -2
+INSERT r4 ops swe -4
+INSERT r6 ops pm 2
+FIND_ALL role=swe role=sre ORDER score ASC LIMIT 3
+INSERT r9 ops pm 0
+FIND role swe ORDER score DESC LIMIT 3
+FIND role swe ORDER score ASC LIMIT 1
+INSERT r1 ops pm 2
+FIND dept sec ORDER score ASC LIMIT 1
+INSERT r14 sec sre 9
+INSERT r9 sec swe -5
+UPDATE r13 dept eng
+FIND role sre ORDER dept ASC LIMIT 4
+FIND_ALL dept=sec dept=eng ORDER id DESC LIMIT 2
+UPDATE r4 role pm
+DELETE r4
+FIND_ALL role=pm dept=eng ORDER score ASC LIMIT 3
+INSERT r11 sec swe 2
+UPDATE r6 role sre
+INSERT r8 sec sre 5
+INSERT r1 sec swe 1
+FIND_ALL dept=eng ORDER id DESC LIMIT 4
+FIND_ALL dept=eng role=swe dept=eng ORDER id DESC LIMIT 1
+FIND_ALL score=-1 ORDER role DESC LIMIT 5
+FIND role swe ORDER score ASC LIMIT 2
+COUNT_ALL role=pm
+FIND_ALL score=-5 dept=ops score=4 ORDER dept DESC LIMIT 2
+FIND_ALL role=pm role=sre ORDER role DESC LIMIT 3
+DELETE r8
+UPDATE r1 role pm
+INSERT r0 eng sre 2
+INSERT r6 ops sre 7
+DELETE r5
+DELETE r5
+FIND dept ops ORDER dept DESC LIMIT 2
+FIND role swe ORDER score DESC LIMIT 4
+DELETE r14
+INSERT r7 sec swe 8
+INSERT r2 eng swe 9
+DELETE r10
+INSERT r4 sec sre 8
+UPDATE r4 role pm
+UPDATE r7 role swe
+COUNT_ALL role=swe
+FIND dept sec ORDER score DESC LIMIT 4
+INSERT r9 eng swe -4
+COUNT_ALL dept=sec role=swe
+INSERT r5 ops pm 1
+INSERT r12 eng sre -2
+DELETE r4
+DELETE r5
+FIND_ALL role=pm role=sre ORDER id DESC LIMIT 5
+FIND dept ops ORDER dept DESC LIMIT 4
+FIND role pm ORDER id DESC LIMIT 3
+INSERT r14 eng sre 1
+COUNT_ALL score=-4 dept=eng
+FIND role sre ORDER score ASC LIMIT 2
+COUNT_ALL dept=sec role=sre score=5
+INSERT r10 eng pm 9
+INSERT r6 ops pm -4
+FIND_ALL role=pm dept=ops score=7 ORDER id ASC LIMIT 5
+UPDATE r2 dept ops
+FIND dept ops ORDER score DESC LIMIT 3
+INSERT r9 eng sre 6
+INSERT r4 ops pm -5
+INSERT r0 ops swe 7
+INSERT r1 sec sre 5
+UPDATE r1 dept sec
+FIND_ALL score=3 ORDER score DESC LIMIT 4
+COUNT_ALL dept=eng role=swe
+FIND role swe ORDER score DESC LIMIT 2
+UPDATE r9 role sre
+INSERT r6 ops swe 10
+INSERT r0 sec sre 5
+FIND dept sec ORDER role ASC LIMIT 1
+DELETE r1
+COUNT_ALL dept=sec role=sre
+DELETE r6
+UPDATE r1 score 4
+FIND dept sec ORDER id DESC LIMIT 1
+COUNT_ALL score=-3 score=-4 dept=sec
+UPDATE r1 role sre
+UPDATE r9 dept sec
+INSERT r9 sec pm 6
+UPDATE r3 role sre
+UPDATE r2 dept ops
+FIND role swe ORDER id ASC LIMIT 4
+FIND_ALL dept=sec role=swe ORDER dept DESC LIMIT 1
+FIND score 2 ORDER role DESC LIMIT 2
+INSERT r0 sec swe -2
+INSERT r2 eng sre -1
+FIND score 6 ORDER role DESC LIMIT 5
+DELETE r3
+INSERT r9 ops pm -2
+FIND role pm ORDER score DESC LIMIT 3
+FIND score -1 ORDER dept DESC LIMIT 5
+INSERT r6 sec pm 1
+UPDATE r1 role sre
+INSERT r9 ops sre 6
+UPDATE r12 dept eng
+FIND_ALL score=4 dept=ops dept=ops ORDER score ASC LIMIT 5
+DELETE r3
+DELETE r11
+INSERT r0 eng pm -4
+COUNT_ALL dept=eng role=pm score=-1
+UPDATE r8 dept ops
+DELETE r0
+INSERT r13 ops pm -5
+INSERT r11 sec sre -5
+FIND score 7 ORDER dept ASC LIMIT 4
+UPDATE r7 score 1
+DELETE r13
+UPDATE r11 score 7
+UPDATE r13 role swe
+FIND score 1 ORDER id ASC LIMIT 4
+DELETE r12
+FIND role sre ORDER dept ASC LIMIT 2
+DELETE r4
+FIND role swe ORDER role ASC LIMIT 3
+FIND_ALL score=4 dept=eng ORDER id DESC LIMIT 3
+COUNT_ALL role=sre
+FIND_ALL role=pm ORDER role ASC LIMIT 5
+INSERT r5 sec sre 5
+INSERT r14 sec sre 3
+FIND score -2 ORDER score ASC LIMIT 5
+INSERT r0 eng pm 2
+FIND role swe ORDER role DESC LIMIT 5
+INSERT r10 sec swe 0
+INSERT r12 ops swe 3
+INSERT r6 sec pm 8
+COUNT_ALL role=pm
+INSERT r2 eng swe -5
+FIND_ALL dept=sec role=sre ORDER role DESC LIMIT 2
+INSERT r5 eng pm 2
+INSERT r10 eng sre 1
+FIND score 9 ORDER dept DESC LIMIT 1
+INSERT r13 ops swe -1
+FIND dept ops ORDER id ASC LIMIT 2
+DELETE r11
+INSERT r0 sec swe 6
+FIND score 8 ORDER role ASC LIMIT 2
+COUNT_ALL role=sre
+UPDATE r11 role sre
+FIND dept ops ORDER id DESC LIMIT 2
+INSERT r8 ops swe 9
+INSERT r13 ops sre 8
+FIND_ALL dept=eng role=pm score=-4 ORDER role ASC LIMIT 2
+INSERT r0 sec pm -4
+DELETE r2
+FIND_ALL role=swe dept=sec score=4 ORDER score DESC LIMIT 3
+INSERT r6 sec sre 10
+FIND role sre ORDER id ASC LIMIT 3
+FIND score 1 ORDER score ASC LIMIT 4
+FIND dept sec ORDER id DESC LIMIT 2
+FIND_ALL dept=ops role=pm ORDER id ASC LIMIT 5
+COUNT_ALL role=sre
+UPDATE r3 dept sec
+COUNT_ALL dept=eng
+INSERT r5 sec swe -4
+COUNT_ALL role=sre
+INSERT r12 sec swe 1
+FIND score 6 ORDER id ASC LIMIT 5
+INSERT r3 sec pm 5
+FIND_ALL score=-2 role=pm role=swe ORDER role ASC LIMIT 2
+FIND score 1 ORDER score ASC LIMIT 3
+INSERT r5 ops sre 6
+FIND dept ops ORDER role ASC LIMIT 5
+FIND dept sec ORDER id ASC LIMIT 4
+INSERT r14 eng sre 8
+FIND dept eng ORDER role ASC LIMIT 5
+INSERT r3 ops sre 0
+INSERT r2 ops sre 8
+INSERT r1 eng sre 2
+DELETE r12
+INSERT r6 eng swe 3
+DELETE r11
+INSERT r3 eng sre 9
+FIND_ALL score=1 role=pm ORDER role DESC LIMIT 5
+COUNT_ALL role=pm
+INSERT r9 ops swe 0
+FIND_ALL dept=ops role=pm ORDER score DESC LIMIT 3
+FIND role sre ORDER dept DESC LIMIT 1
+INSERT r11 ops swe 3
+UPDATE r12 score 5
+FIND role swe ORDER role ASC LIMIT 3
+COUNT_ALL score=9 dept=sec
+FIND_ALL dept=eng score=10 ORDER score DESC LIMIT 2
+UPDATE r4 dept eng
+DELETE r0
+FIND score -5 ORDER score ASC LIMIT 3
+INSERT r12 sec sre 6
+INSERT r13 eng swe -5
+INSERT r10 eng sre 10
+FIND score 6 ORDER score ASC LIMIT 5
+INSERT r14 sec sre -4
+INSERT r11 ops sre 0
+INSERT r9 eng sre -4
+UPDATE r13 role sre
+INSERT r9 sec sre -1
+COUNT_ALL score=6 score=-3 score=0
+INSERT r7 ops pm 8
+FIND role swe ORDER role ASC LIMIT 1
+INSERT r7 sec sre -1
+FIND_ALL role=sre dept=eng ORDER dept ASC LIMIT 5
+DELETE r2
+FIND_ALL dept=sec role=sre ORDER role DESC LIMIT 3
+FIND role pm ORDER role DESC LIMIT 4
+COUNT_ALL dept=ops score=4 dept=ops
+INSERT r8 ops swe 2
+COUNT_ALL role=swe
+DELETE r2
+INSERT r0 sec swe 6
+FIND_ALL role=sre score=8 dept=ops ORDER id ASC LIMIT 3
+FIND score -1 ORDER score DESC LIMIT 2
+COUNT_ALL role=pm
+FIND role pm ORDER score ASC LIMIT 5
+UPDATE r13 score -1
+FIND_ALL dept=eng ORDER id ASC LIMIT 2
+FIND score 5 ORDER id ASC LIMIT 4
+FIND score 3 ORDER role ASC LIMIT 3
+FIND score -5 ORDER dept ASC LIMIT 5
+INSERT r5 sec pm 3
+INSERT r10 sec swe 3
+FIND_ALL dept=sec score=3 score=9 ORDER score ASC LIMIT 3
+COUNT_ALL role=swe score=1 role=pm
+DELETE r7
+UPDATE r7 role pm
+FIND dept sec ORDER id DESC LIMIT 1
+FIND_ALL role=swe role=swe role=swe ORDER dept ASC LIMIT 1
+COUNT_ALL role=pm score=6
+INSERT r8 sec swe 9
+FIND role pm ORDER score ASC LIMIT 2
+INSERT r14 sec swe 8
+INSERT r12 eng pm 1
+INSERT r9 ops swe 5
+COUNT_ALL dept=eng dept=sec score=-4
+FIND_ALL score=6 ORDER dept DESC LIMIT 2
+UPDATE r3 role sre
+COUNT_ALL role=sre
+INSERT r11 sec swe -4
+UPDATE r4 role sre
+FIND dept sec ORDER dept ASC LIMIT 2
+DELETE r8
+FIND score 0 ORDER role DESC LIMIT 4
+FIND score -2 ORDER role ASC LIMIT 3
+FIND_ALL role=pm ORDER dept DESC LIMIT 2
+UPDATE r2 dept ops
+FIND_ALL score=2 dept=sec ORDER dept DESC LIMIT 4
+INSERT r0 sec pm 10
+INSERT r8 sec sre 6
+INSERT r10 eng sre 8
+DELETE r6
+FIND role sre ORDER id DESC LIMIT 4
+COUNT_ALL role=swe role=sre
+COUNT_ALL score=10
+INSERT r13 ops sre 7
+COUNT_ALL dept=sec score=7 score=-1
+INSERT r4 sec swe -1
+FIND score -4 ORDER dept DESC LIMIT 2
+UPDATE r3 role sre
+DELETE r5
+INSERT r6 eng sre -1
+INSERT r0 ops sre 5
+DELETE r6
+FIND dept eng ORDER dept DESC LIMIT 3
+COUNT_ALL dept=eng score=4
+FIND role sre ORDER dept DESC LIMIT 2
+UPDATE r6 role pm
+FIND role pm ORDER id ASC LIMIT 2
+INSERT r0 sec pm -2
+FIND_ALL role=pm role=swe ORDER score ASC LIMIT 5
+COUNT_ALL role=swe role=swe score=-2
+COUNT_ALL role=sre
+DELETE r13
+COUNT_ALL role=pm role=sre role=sre
+FIND_ALL score=0 role=sre ORDER id ASC LIMIT 2
+INSERT r11 ops pm -4
+INSERT r4 ops pm 2
+INSERT r3 sec sre 7
+INSERT r10 sec sre -3
+FIND score -1 ORDER id DESC LIMIT 4
+INSERT r3 eng pm 6
+INSERT r9 eng swe 7
+INSERT r0 eng swe 7
+UPDATE r7 dept eng
+DELETE r2
+FIND score 7 ORDER role ASC LIMIT 4
+DELETE r12
+INSERT r11 eng swe 9
+INSERT r4 eng swe 3
+FIND_ALL role=swe dept=eng score=-5 ORDER score DESC LIMIT 4
+FIND_ALL dept=eng score=-3 ORDER score ASC LIMIT 3
+COUNT_ALL score=0
+FIND score -1 ORDER id ASC LIMIT 4
+FIND dept sec ORDER score ASC LIMIT 5
+INSERT r4 ops pm 2
+FIND_ALL score=1 role=sre dept=ops ORDER dept DESC LIMIT 5
+INSERT r11 eng pm -3
+INSERT r6 sec pm 1
+FIND dept eng ORDER id DESC LIMIT 5
+INSERT r10 eng swe 4
+UPDATE r14 role swe
+INSERT r10 ops pm -5
+FIND_ALL dept=eng ORDER id DESC LIMIT 1
+DELETE r4
+UPDATE r5 dept eng
+FIND_ALL dept=sec score=7 ORDER dept ASC LIMIT 2
+INSERT r12 eng sre -4
+INSERT r10 sec sre 6
+FIND role sre ORDER id DESC LIMIT 1
+FIND score 8 ORDER role DESC LIMIT 5
+INSERT r12 eng pm 1
+DELETE r1
+DELETE r3
+DELETE r8
+UPDATE r10 dept ops
+FIND score 6 ORDER role ASC LIMIT 4
+DELETE r1
+INSERT r12 ops pm 0
+INSERT r14 sec pm 9
+UPDATE r0 dept sec
+DELETE r3
+DELETE r13
+FIND_ALL dept=sec dept=sec ORDER id ASC LIMIT 5
+UPDATE r0 role pm
+FIND_ALL role=pm ORDER role ASC LIMIT 5
+INSERT r1 ops swe -4
+INSERT r0 sec swe -3
+INSERT r5 ops pm 3
+FIND score -2 ORDER role ASC LIMIT 5
+INSERT r9 eng swe 6
+COUNT_ALL dept=ops role=pm
+FIND dept ops ORDER dept DESC LIMIT 1
+INSERT r9 eng pm -4
+INSERT r1 sec pm -4
+UPDATE r14 score -2
+FIND_ALL dept=eng ORDER role DESC LIMIT 4
+FIND_ALL dept=ops dept=eng ORDER dept ASC LIMIT 4
+COUNT_ALL score=6 dept=ops
+FIND score 10 ORDER id ASC LIMIT 4
+FIND score -4 ORDER dept ASC LIMIT 2
+INSERT r0 ops swe -4
+FIND score 8 ORDER role DESC LIMIT 3
+UPDATE r9 role sre
+FIND dept ops ORDER id ASC LIMIT 5
+COUNT_ALL role=sre
+FIND_ALL score=0 ORDER role ASC LIMIT 1
+INSERT r3 ops pm 1
+COUNT_ALL dept=sec
+INSERT r13 ops pm 6
+DELETE r10
+FIND_ALL role=sre ORDER dept DESC LIMIT 5
+UPDATE r14 score -3
+UPDATE r4 dept eng
+FIND role sre ORDER role ASC LIMIT 2
+UPDATE r5 role sre
+FIND score -4 ORDER role DESC LIMIT 5
+INSERT r10 ops swe -1
+INSERT r4 ops swe 6
+DELETE r11
+INSERT r0 ops pm -4
+INSERT r2 ops sre 7
+INSERT r3 eng swe -1
+INSERT r6 eng pm 7
+FIND_ALL role=swe ORDER dept ASC LIMIT 3
+FIND dept ops ORDER role DESC LIMIT 2
+UPDATE r1 role sre
+FIND_ALL dept=sec ORDER id DESC LIMIT 5
+INSERT r12 ops pm 2
+FIND role sre ORDER role DESC LIMIT 3
+INSERT r1 eng swe 7
+INSERT r0 eng pm 7
+INSERT r9 sec pm 0
+FIND role sre ORDER role DESC LIMIT 1
+INSERT r3 ops pm 3
+DELETE r6
+FIND_ALL score=4 score=9 ORDER role ASC LIMIT 1
+UPDATE r9 role sre
+DELETE r4
+UPDATE r2 role pm
+FIND score -1 ORDER score DESC LIMIT 1
+DELETE r2
+INSERT r5 eng swe 10
+FIND_ALL score=5 role=swe dept=sec ORDER dept DESC LIMIT 2
+INSERT r1 sec swe -2
+INSERT r3 eng sre 6
+INSERT r13 sec swe -3
+FIND score 2 ORDER role DESC LIMIT 1
+INSERT r9 eng sre 7
+DELETE r14
+UPDATE r10 role pm
+INSERT r5 eng swe -1
+COUNT_ALL dept=sec role=sre
+FIND dept eng ORDER dept ASC LIMIT 1
+INSERT r13 sec pm 7
+INSERT r11 eng pm 0
+FIND_ALL role=swe score=-4 ORDER score DESC LIMIT 5
+COUNT_ALL role=sre
+INSERT r10 ops sre 0
+DELETE r12
+INSERT r4 eng sre 2
+INSERT r6 eng swe 8
+INSERT r2 sec swe 3
+COUNT_ALL score=8
+COUNT_ALL role=swe role=sre dept=ops
+INSERT r6 ops swe 4
+UPDATE r4 role swe
+INSERT r8 sec pm -4
+INSERT r14 eng swe 0
+DELETE r2
+FIND_ALL role=pm dept=eng ORDER id ASC LIMIT 3
+UPDATE r7 score 4
+UPDATE r6 score 10
+UPDATE r5 dept ops
+FIND score 5 ORDER id ASC LIMIT 4
+INSERT r11 eng pm 5
+UPDATE r3 dept sec
+FIND role sre ORDER role DESC LIMIT 2
+INSERT r11 eng swe 9
+UPDATE r2 role swe
+UPDATE r14 dept ops
+INSERT r14 ops sre -1
+INSERT r9 eng pm 6
+UPDATE r7 role swe
+FIND dept sec ORDER dept ASC LIMIT 5
+INSERT r2 ops pm -3
+FIND_ALL score=-1 ORDER role ASC LIMIT 3
+FIND score 8 ORDER score ASC LIMIT 3
+COUNT_ALL role=swe role=pm
+DELETE r3
+FIND score -5 ORDER score ASC LIMIT 2
+DELETE r4
+INSERT r4 eng swe 5
+INSERT r7 ops sre 8
+FIND_ALL dept=sec dept=sec score=-2 ORDER role DESC LIMIT 5
+UPDATE r13 score 0
+COUNT_ALL score=2 role=swe
+FIND_ALL dept=sec dept=eng ORDER dept DESC LIMIT 3
+UPDATE r1 score 9
+FIND score -2 ORDER role DESC LIMIT 1
+FIND_ALL role=swe ORDER score ASC LIMIT 2
+FIND_ALL dept=ops ORDER dept DESC LIMIT 2
+FIND_ALL score=5 ORDER role DESC LIMIT 3
+COUNT_ALL score=5
+FIND score 2 ORDER role ASC LIMIT 2
+FIND role pm ORDER id ASC LIMIT 2
+UPDATE r3 score -2
+FIND_ALL role=swe ORDER role ASC LIMIT 5
+INSERT r13 eng pm 6
+UPDATE r1 dept ops
+COUNT_ALL role=swe dept=eng
+UPDATE r0 role sre
+COUNT_ALL role=swe score=0 role=pm
+INSERT r8 ops swe 10
+INSERT r0 sec sre 7
+DELETE r8
+INSERT r14 ops sre 9
+FIND_ALL role=swe role=sre score=-5 ORDER role DESC LIMIT 2
+INSERT r8 ops sre -1
+INSERT r9 ops sre -3
+DELETE r1
+COUNT_ALL score=2
+FIND_ALL dept=eng ORDER score DESC LIMIT 5
+INSERT r6 ops swe 0
+INSERT r5 ops swe 10
+INSERT r9 eng swe -1
+INSERT r8 sec swe 10
+FIND role swe ORDER score ASC LIMIT 4
+INSERT r4 eng sre 6
+FIND role pm ORDER score ASC LIMIT 3
+FIND score 9 ORDER score DESC LIMIT 5
+FIND_ALL score=-2 score=-2 ORDER id ASC LIMIT 4
+DELETE r9
+COUNT_ALL score=6
+UPDATE r2 score -1
+INSERT r12 ops sre -1
+INSERT r2 eng sre 2
+INSERT r4 eng pm 3
+FIND role pm ORDER score DESC LIMIT 1
+INSERT r4 sec pm -5
+FIND dept eng ORDER dept ASC LIMIT 2
+INSERT r10 ops swe -1
+INSERT r7 ops sre 5
+INSERT r13 sec pm 3
+DELETE r1
+DELETE r14
+UPDATE r5 score -4
+INSERT r1 eng sre 7
+FIND role swe ORDER score ASC LIMIT 4
+INSERT r1 sec sre -5
+INSERT r4 ops pm -1
+INSERT r13 ops sre 1
+FIND role sre ORDER id DESC LIMIT 5
+INSERT r2 ops pm 8
+FIND role sre ORDER role DESC LIMIT 2
+DELETE r13
+DELETE r4
+FIND dept eng ORDER role ASC LIMIT 5
+FIND role swe ORDER score DESC LIMIT 3
+DELETE r14
+INSERT r10 eng sre -5
+INSERT r10 sec swe 4
+DELETE r4
+INSERT r5 sec pm 3
+FIND score -2 ORDER score ASC LIMIT 1
+FIND dept ops ORDER score DESC LIMIT 5
+INSERT r13 eng pm 8
+COUNT_ALL score=-3
+INSERT r8 ops swe -5
+UPDATE r5 score 9
+FIND_ALL dept=eng dept=eng ORDER role ASC LIMIT 2
+FIND_ALL role=swe role=swe score=6 ORDER role DESC LIMIT 1
+COUNT_ALL role=swe role=swe role=pm
+INSERT r2 eng swe 3
+DELETE r7
+INSERT r9 eng swe -2
+FIND role sre ORDER score DESC LIMIT 3
+INSERT r2 sec swe 7
+FIND_ALL score=9 ORDER role ASC LIMIT 5
+DELETE r8
+INSERT r2 eng sre 8
+INSERT r12 ops swe 2
+COUNT_ALL role=sre score=2 score=6
+FIND_ALL score=-3 role=sre role=swe ORDER id DESC LIMIT 4
+FIND score -2 ORDER dept DESC LIMIT 2
+FIND role swe ORDER role DESC LIMIT 3
+INSERT r8 sec sre -2
+UPDATE r14 role pm
+COUNT_ALL role=swe role=swe
+FIND dept ops ORDER role ASC LIMIT 4
+FIND_ALL dept=ops score=3 ORDER dept ASC LIMIT 2
+FIND role sre ORDER role DESC LIMIT 5
+FIND score 2 ORDER dept ASC LIMIT 1
+FIND_ALL dept=eng dept=sec score=9 ORDER id ASC LIMIT 3
+FIND_ALL dept=eng role=sre ORDER id DESC LIMIT 3
+INSERT r10 eng pm 5
+COUNT_ALL role=pm score=-2 role=sre
+INSERT r5 ops swe -1
+INSERT r9 ops sre 10
+INSERT r1 ops pm 8
+UPDATE r10 score 2
+DELETE r0
+INSERT r2 sec pm -5
+INSERT r1 sec sre 3
+UPDATE r10 score 8
+FIND_ALL dept=eng dept=sec ORDER role DESC LIMIT 5
+DELETE r9
+COUNT_ALL dept=ops dept=sec dept=ops
+UPDATE r10 score -2
+INSERT r8 sec swe 1
+DELETE r6
+INSERT r1 eng sre 6
+COUNT_ALL role=sre score=6 role=pm
+UPDATE r0 score -4
+INSERT r5 sec pm 10
+INSERT r4 eng swe 10
+UPDATE r5 dept eng
+COUNT_ALL dept=ops role=pm score=6
+FIND dept eng ORDER score DESC LIMIT 5
+INSERT r13 eng swe -4
+UPDATE r4 role sre
+DELETE r1
+INSERT r5 eng sre 5
+FIND_ALL dept=eng dept=eng score=9 ORDER score ASC LIMIT 2
+UPDATE r12 score -2
+INSERT r12 sec sre 3
+INSERT r0 sec swe -2
+UPDATE r5 score -3
+INSERT r1 sec pm 5
+UPDATE r0 dept eng
+INSERT r4 eng swe -5
+FIND_ALL dept=ops ORDER id DESC LIMIT 4
+UPDATE r7 dept ops
+UPDATE r11 role pm
+FIND role swe ORDER score DESC LIMIT 3
+COUNT_ALL dept=eng
+COUNT_ALL score=3 score=6 score=-3
+UPDATE r2 role sre
+INSERT r8 ops sre 4
+DELETE r13
+INSERT r8 ops sre 8
+FIND dept sec ORDER score ASC LIMIT 3
+DELETE r6
+INSERT r5 ops swe 4
+COUNT_ALL dept=sec score=-1 score=-1
+UPDATE r13 dept ops
+FIND score -4 ORDER dept ASC LIMIT 4
+FIND dept eng ORDER score DESC LIMIT 5
+FIND_ALL dept=ops score=0 ORDER dept DESC LIMIT 3
+UPDATE r8 role pm
+INSERT r3 sec pm 7
+INSERT r0 sec pm 7
+UPDATE r8 dept eng
+FIND score 10 ORDER dept ASC LIMIT 3
+INSERT r9 eng swe 3
+INSERT r13 eng sre 3
+FIND role pm ORDER score ASC LIMIT 4
+UPDATE r3 dept eng
+FIND dept ops ORDER role ASC LIMIT 3
+FIND_ALL dept=eng score=-5 ORDER id ASC LIMIT 5
+INSERT r5 ops sre 10
+FIND_ALL dept=sec ORDER role ASC LIMIT 4
+INSERT r6 ops pm 7
+FIND_ALL role=swe role=swe score=3 ORDER id DESC LIMIT 2
+FIND role swe ORDER score ASC LIMIT 3
+UPDATE r10 role swe
+INSERT r9 ops pm -3
+UPDATE r14 role pm
+FIND score -5 ORDER id DESC LIMIT 5
+INSERT r6 sec sre -1
+DELETE r6
+DELETE r0
+FIND dept eng ORDER dept ASC LIMIT 2
+INSERT r12 ops swe 10
+INSERT r5 ops pm -2
+INSERT r13 eng pm 10
+FIND score 10 ORDER role DESC LIMIT 4
+UPDATE r2 role swe
+DELETE r4
+DELETE r13
+FIND score 7 ORDER id ASC LIMIT 3
+INSERT r12 eng pm -1
+UPDATE r8 dept ops
+INSERT r12 ops sre -2
+FIND_ALL score=3 dept=eng dept=eng ORDER id ASC LIMIT 5
+UPDATE r13 dept sec
+FIND_ALL role=pm role=sre ORDER role DESC LIMIT 1
+INSERT r6 ops swe -5
+INSERT r5 ops sre -3
+COUNT_ALL score=-2 score=0
+COUNT_ALL dept=eng dept=eng score=1
+UPDATE r9 score 2
+INSERT r0 eng pm 9
+DELETE r8
+UPDATE r4 role sre
+INSERT r11 eng swe 2
+INSERT r10 sec sre 5
+FIND_ALL dept=ops dept=sec dept=ops ORDER dept DESC LIMIT 4
+FIND role sre ORDER score DESC LIMIT 1
+INSERT r6 ops swe 4
+INSERT r10 ops swe 0
+UPDATE r7 role pm
+INSERT r4 ops swe 8
+COUNT_ALL score=10 score=8 score=2
+UPDATE r3 role sre
+INSERT r0 sec pm 8
+INSERT r14 sec sre 0
+INSERT r0 sec swe -1
+FIND_ALL dept=sec role=pm ORDER dept ASC LIMIT 1
+DELETE r9
+INSERT r5 eng pm 1
+INSERT r7 ops swe 0
+INSERT r0 eng sre 1
+FIND role sre ORDER dept DESC LIMIT 2
+UPDATE r13 dept ops
+INSERT r2 ops swe 8
+INSERT r5 sec sre 10
+FIND role pm ORDER score DESC LIMIT 5
+COUNT_ALL dept=ops score=-5
+FIND_ALL role=pm ORDER role ASC LIMIT 4
+UPDATE r11 dept eng
+FIND score 8 ORDER dept ASC LIMIT 5
+FIND dept eng ORDER dept ASC LIMIT 4
+UPDATE r4 dept eng
+INSERT r2 sec swe -1
+INSERT r1 eng sre 3
+FIND_ALL role=pm ORDER score DESC LIMIT 4
+DELETE r5
+UPDATE r6 score 2
+UPDATE r4 role swe
+INSERT r3 eng swe 2
+INSERT r13 ops sre 0
+UPDATE r1 role swe
+COUNT_ALL dept=ops role=swe
+INSERT r0 ops sre -2
+UPDATE r13 role swe
+UPDATE r7 role swe
+FIND role swe ORDER role ASC LIMIT 2
+FIND_ALL dept=sec role=pm ORDER score DESC LIMIT 2
+UPDATE r3 score 10
+DELETE r7
+UPDATE r9 dept eng
+DELETE r6
+INSERT r14 eng swe 4
+FIND role pm ORDER id ASC LIMIT 4
+FIND_ALL role=swe score=4 dept=eng ORDER score DESC LIMIT 4
+INSERT r6 sec swe -1
+FIND role sre ORDER role DESC LIMIT 3
+DELETE r6
+INSERT r6 eng pm 8
+COUNT_ALL score=1 score=1 score=0
+FIND_ALL score=4 score=6 dept=eng ORDER dept DESC LIMIT 1
+FIND role pm ORDER dept DESC LIMIT 3
+COUNT_ALL role=swe
+FIND_ALL score=-5 ORDER score DESC LIMIT 1
+INSERT r14 eng swe 4
+FIND_ALL role=pm score=-1 score=7 ORDER dept DESC LIMIT 3
+INSERT r9 sec sre 2
+INSERT r7 sec swe -1
+DELETE r12
+UPDATE r2 role swe
+INSERT r12 sec sre 2
+INSERT r5 sec pm 1
+FIND score 0 ORDER id ASC LIMIT 2
+INSERT r9 sec pm 4
+UPDATE r13 score 10
+INSERT r11 eng pm 5
+INSERT r0 ops sre -2
+INSERT r4 eng pm -3
+DELETE r6
+UPDATE r13 score 7
+COUNT_ALL role=swe score=-1 role=pm
+FIND_ALL score=7 ORDER id DESC LIMIT 1
+INSERT r13 sec sre -3
+FIND_ALL dept=ops ORDER score DESC LIMIT 4
+DELETE r1
+INSERT r8 ops swe 3
+INSERT r5 ops pm 5
+FIND score 8 ORDER id DESC LIMIT 2
+DELETE r0
+FIND score 6 ORDER dept DESC LIMIT 1
+UPDATE r0 role pm
+FIND dept eng ORDER id ASC LIMIT 5
+DELETE r4
+COUNT_ALL dept=eng
+FIND dept ops ORDER id DESC LIMIT 1
+INSERT r10 eng swe 9
+INSERT r0 eng pm 6
+INSERT r4 eng pm 8
+INSERT r4 eng swe 4
+DELETE r4
+INSERT r3 eng pm 0
+UPDATE r12 score 7
+UPDATE r13 dept eng
+COUNT_ALL dept=eng role=sre
+FIND_ALL dept=sec ORDER role ASC LIMIT 1
+FIND_ALL role=sre role=pm ORDER dept ASC LIMIT 5
+FIND score 5 ORDER id ASC LIMIT 4
+UPDATE r3 score 8
+INSERT r12 ops sre 0
+DELETE r11
+COUNT_ALL dept=sec
+INSERT r8 eng swe -4
+FIND dept ops ORDER score DESC LIMIT 3
+INSERT r9 ops sre 0
+INSERT r6 eng pm 1
+COUNT_ALL score=4
+COUNT_ALL dept=ops score=-4 role=swe
+INSERT r8 ops pm 2
+INSERT r5 sec swe 7
+FIND_ALL score=1 score=-1 ORDER id ASC LIMIT 2
+INSERT r13 eng sre 1
+INSERT r9 sec pm 7
+FIND score 5 ORDER score DESC LIMIT 3
+UPDATE r1 role pm
+INSERT r2 sec pm 4
+FIND role sre ORDER id DESC LIMIT 5
+INSERT r14 ops pm -5
+DELETE r14
+FIND_ALL role=pm ORDER id DESC LIMIT 3
+UPDATE r10 role pm
+FIND dept ops ORDER role DESC LIMIT 5
+UPDATE r6 score -2
+FIND score 8 ORDER dept DESC LIMIT 5
+INSERT r8 sec pm 6
+INSERT r6 ops sre -2
+UPDATE r10 dept eng
+INSERT r3 sec pm 8
+UPDATE r12 score 7
+INSERT r3 sec pm 6
+INSERT r11 ops swe 10
+INSERT r10 ops pm 3
+FIND role sre ORDER id ASC LIMIT 5
+FIND score -4 ORDER dept DESC LIMIT 3
+FIND_ALL role=sre role=pm dept=sec ORDER id DESC LIMIT 3
+COUNT_ALL dept=ops role=pm role=swe
+FIND dept sec ORDER dept ASC LIMIT 3
+FIND_ALL score=9 dept=eng ORDER score DESC LIMIT 1
+FIND role pm ORDER role ASC LIMIT 3
+DELETE r13
+FIND_ALL score=1 score=10 ORDER id ASC LIMIT 2
+UPDATE r12 dept eng
+FIND_ALL score=10 score=-5 ORDER dept ASC LIMIT 4
+UPDATE r6 dept eng
+FIND role pm ORDER dept ASC LIMIT 2
+FIND_ALL score=-4 score=5 role=swe ORDER score DESC LIMIT 5
+INSERT r6 eng swe -1
+INSERT r9 ops pm 7
+INSERT r4 eng pm 0
+FIND role pm ORDER role DESC LIMIT 2
+INSERT r4 sec swe 0
+FIND score 2 ORDER score DESC LIMIT 4
+COUNT_ALL role=sre role=sre
+INSERT r5 eng sre 0
+DELETE r1
+DELETE r8
+UPDATE r10 dept sec
+UPDATE r6 dept eng
+UPDATE r0 dept eng
+FIND_ALL role=sre role=swe dept=ops ORDER score DESC LIMIT 2
+UPDATE r10 score 0
+INSERT r1 eng swe 10
+INSERT r13 sec sre -5
+FIND role sre ORDER id DESC LIMIT 1
+UPDATE r8 role pm
+UPDATE r8 role pm
+INSERT r12 eng pm 9
+COUNT_ALL dept=eng role=swe
+INSERT r4 eng sre 7
+COUNT_ALL score=6
+INSERT r0 sec swe 9
+DELETE r2
+INSERT r4 ops swe 9
+INSERT r13 ops pm -3
+UPDATE r0 score -1
+INSERT r11 sec swe -2
+INSERT r0 ops sre 4
+COUNT_ALL role=sre score=8
+INSERT r14 sec sre 4
+INSERT r11 ops swe 3
+INSERT r12 ops sre 10
+FIND role sre ORDER dept DESC LIMIT 2
+FIND_ALL role=sre score=5 ORDER id DESC LIMIT 5
+INSERT r11 ops pm 10
+COUNT_ALL role=pm score=-3
+INSERT r7 sec sre 0
+COUNT_ALL role=swe score=6 score=-3
+COUNT_ALL score=10
+INSERT r4 eng swe 9
+UPDATE r8 role swe
+FIND score -2 ORDER score ASC LIMIT 2
+FIND score -2 ORDER dept ASC LIMIT 5
+DELETE r8
+FIND_ALL role=pm score=-3 ORDER id ASC LIMIT 1
+FIND score 5 ORDER score ASC LIMIT 5
+INSERT r13 ops swe 10
+INSERT r2 ops swe 1
+INSERT r9 eng sre 7
+INSERT r14 eng swe -4
+UPDATE r11 role pm
+FIND score 1 ORDER score DESC LIMIT 3
+INSERT r13 eng pm 7
+INSERT r14 sec pm 10
+FIND role pm ORDER id DESC LIMIT 1
+FIND dept eng ORDER dept ASC LIMIT 2
+FIND_ALL score=-4 score=-3 ORDER id DESC LIMIT 1
+UPDATE r7 score 6
+INSERT r7 ops swe 4
+FIND role pm ORDER role DESC LIMIT 1
+INSERT r7 ops sre 8
+UPDATE r11 dept eng
+FIND dept eng ORDER id ASC LIMIT 4
+INSERT r8 eng sre 3
+DELETE r5
+INSERT r4 ops swe 6
+FIND_ALL dept=eng role=swe ORDER dept DESC LIMIT 2
+DELETE r7
+FIND dept sec ORDER id DESC LIMIT 2
+INSERT r1 ops swe 2
+INSERT r1 sec swe 6
+FIND_ALL role=pm dept=sec ORDER dept DESC LIMIT 3
+FIND_ALL score=9 dept=eng ORDER score ASC LIMIT 4
+FIND dept sec ORDER dept DESC LIMIT 2
+FIND dept ops ORDER role DESC LIMIT 2
+FIND_ALL score=-5 score=1 ORDER id DESC LIMIT 1
+UPDATE r3 dept ops
+DELETE r13
+UPDATE r7 score 2
+COUNT_ALL dept=sec
+INSERT r13 ops swe 6
+UPDATE r13 score -4
+COUNT_ALL score=-5
+INSERT r4 sec sre -1
+INSERT r0 ops swe 3
+FIND_ALL role=swe ORDER id ASC LIMIT 4
+FIND score 7 ORDER score DESC LIMIT 4
+INSERT r14 sec sre -3
+DELETE r9
+INSERT r13 eng pm 0
+INSERT r1 eng pm 2
+INSERT r1 sec swe -3
+INSERT r1 sec sre 7
+FIND_ALL dept=sec ORDER dept ASC LIMIT 3
+INSERT r10 sec sre 9
+INSERT r0 sec sre 0
+FIND role pm ORDER id ASC LIMIT 4
+FIND dept eng ORDER score ASC LIMIT 5
+INSERT r12 eng pm -2
+UPDATE r4 score 2
+DELETE r5
+DELETE r6
+INSERT r7 eng sre 7
+INSERT r14 ops pm -2
+COUNT_ALL role=sre score=8 dept=eng
+COUNT_ALL score=-5 role=swe role=sre
+COUNT_ALL role=pm score=6
+UPDATE r1 dept sec
+INSERT r9 ops pm 4
+INSERT r10 ops sre 9
+FIND role swe ORDER score ASC LIMIT 4
+UPDATE r0 dept ops
+FIND dept ops ORDER score DESC LIMIT 4
+UPDATE r9 role pm
+FIND_ALL dept=ops role=swe ORDER score DESC LIMIT 2
+FIND_ALL score=0 ORDER score ASC LIMIT 5
+UPDATE r5 score 5
+FIND_ALL dept=eng ORDER score DESC LIMIT 2
+FIND score -1 ORDER score DESC LIMIT 4
+FIND_ALL dept=eng ORDER score DESC LIMIT 5
+FIND_ALL role=swe role=swe ORDER id DESC LIMIT 5
+FIND score 0 ORDER dept DESC LIMIT 4
+DELETE r2
+FIND score 9 ORDER dept ASC LIMIT 4
+FIND score 5 ORDER dept ASC LIMIT 2
+INSERT r0 eng sre -2
+FIND_ALL dept=eng ORDER score ASC LIMIT 4
+FIND_ALL score=6 dept=sec role=swe ORDER dept DESC LIMIT 2
+INSERT r13 ops sre 4
+UPDATE r13 dept eng
+DELETE r0
+FIND role swe ORDER score ASC LIMIT 5
+FIND role swe ORDER score DESC LIMIT 5
+FIND_ALL score=4 ORDER score ASC LIMIT 3
+DELETE r0
+UPDATE r6 dept eng
+INSERT r4 eng sre 6
+FIND_ALL dept=ops dept=sec dept=ops ORDER role ASC LIMIT 4
+FIND score 5 ORDER score DESC LIMIT 4
+UPDATE r12 role pm
+UPDATE r12 dept eng
+INSERT r6 sec swe -1
+FIND dept eng ORDER score ASC LIMIT 1
+COUNT_ALL score=0
+INSERT r9 sec pm -5
+FIND dept sec ORDER dept DESC LIMIT 2
+INSERT r12 ops sre 4
+INSERT r14 sec sre -5
+INSERT r5 sec sre -5
+INSERT r2 sec pm -3
+FIND score 9 ORDER id DESC LIMIT 4
+COUNT_ALL role=swe dept=eng role=pm
+FIND_ALL role=sre ORDER dept ASC LIMIT 4
+UPDATE r2 dept ops
+DELETE r7
+INSERT r5 ops swe -5
+FIND role sre ORDER dept ASC LIMIT 1
+FIND dept sec ORDER role ASC LIMIT 2
+DELETE r2
+COUNT_ALL dept=ops role=swe
+FIND dept sec ORDER score DESC LIMIT 3
+INSERT r5 sec pm 7
+INSERT r7 sec sre 9
+INSERT r13 sec pm 2
+COUNT_ALL role=swe
+INSERT r1 sec sre 9
+INSERT r12 sec swe 10
+UPDATE r1 score 10
+INSERT r4 ops pm -4
+COUNT_ALL dept=eng score=-2 score=3
+FIND score -2 ORDER role DESC LIMIT 3
+FIND dept ops ORDER id ASC LIMIT 2
+COUNT_ALL score=10 role=swe score=-5
+FIND dept sec ORDER score DESC LIMIT 2
+FIND role pm ORDER score DESC LIMIT 5
+FIND_ALL score=2 role=swe ORDER dept DESC LIMIT 3
+FIND score 8 ORDER score DESC LIMIT 3
+INSERT r7 ops pm -3
+UPDATE r1 score 9
+INSERT r9 sec pm 7
+FIND_ALL dept=sec score=-1 ORDER score ASC LIMIT 1
+INSERT r5 ops pm 3
+DELETE r1
+INSERT r3 sec pm 10
+INSERT r7 sec sre -1
+FIND role pm ORDER dept ASC LIMIT 5
+FIND_ALL role=pm role=pm score=-5 ORDER score ASC LIMIT 5
+COUNT_ALL dept=ops dept=sec dept=eng
+FIND_ALL score=4 role=pm dept=eng ORDER dept DESC LIMIT 2
+INSERT r13 ops pm 0
+INSERT r9 eng swe 0
+FIND_ALL score=2 ORDER id DESC LIMIT 5
+INSERT r2 ops pm 1
+INSERT r14 eng sre 7
+DELETE r0
+DELETE r6
+UPDATE r8 dept eng
+INSERT r6 ops swe -5
+COUNT_ALL role=pm dept=sec
+FIND_ALL role=sre ORDER id DESC LIMIT 4
+INSERT r8 ops sre -3
+INSERT r10 sec swe 9
+INSERT r7 sec swe 0
+INSERT r9 sec swe 2
+FIND dept ops ORDER score DESC LIMIT 3
+INSERT r13 eng sre 3
+FIND_ALL score=-4 ORDER score DESC LIMIT 5
+DELETE r0
+FIND score 3 ORDER id ASC LIMIT 2
+UPDATE r13 role swe
+INSERT r1 ops pm 3
+DELETE r0
+DELETE r1
+INSERT r4 eng pm -5
+INSERT r7 eng swe 9
+INSERT r13 sec pm 2
+INSERT r11 ops swe 1
+FIND dept sec ORDER role ASC LIMIT 2
+INSERT r1 eng sre 9
+COUNT_ALL score=0 score=-3
+INSERT r9 sec pm 8
+INSERT r3 ops sre 2
+FIND dept ops ORDER dept ASC LIMIT 5
+INSERT r8 ops sre 6
+INSERT r11 ops swe 9
+INSERT r5 eng swe 1
+FIND_ALL dept=sec ORDER role DESC LIMIT 3
+DELETE r7
+FIND role pm ORDER id DESC LIMIT 4
+FIND_ALL dept=eng dept=ops score=6 ORDER id ASC LIMIT 3
+FIND role pm ORDER role DESC LIMIT 3
+FIND score 5 ORDER dept DESC LIMIT 1
+INSERT r9 ops sre 8
+COUNT_ALL role=sre role=pm dept=sec
+FIND score -3 ORDER score ASC LIMIT 2
+UPDATE r0 score -5
+FIND role pm ORDER role ASC LIMIT 4
+DELETE r7
+UPDATE r4 dept ops
+FIND_ALL role=sre dept=ops role=sre ORDER score DESC LIMIT 3
+INSERT r1 ops pm -5
+UPDATE r12 score -4
+INSERT r13 ops sre 4
+FIND_ALL dept=ops ORDER score DESC LIMIT 4
+INSERT r4 ops sre -5
+DELETE r2
+UPDATE r0 role pm
+UPDATE r8 score 8
+FIND_ALL dept=eng role=swe ORDER dept DESC LIMIT 5
+DELETE r8
+INSERT r0 ops pm -4
+INSERT r0 eng sre 2
+DELETE r4
+INSERT r2 ops pm 0
+DELETE r5
+UPDATE r8 score 8
+FIND role pm ORDER dept ASC LIMIT 5
+INSERT r5 sec pm 7
+FIND dept ops ORDER score DESC LIMIT 4
+DELETE r9
+COUNT_ALL role=pm role=sre
+INSERT r10 sec swe 4
+COUNT_ALL role=swe
+FIND score -5 ORDER score ASC LIMIT 2
+INSERT r12 ops sre 8
+FIND score -1 ORDER role ASC LIMIT 2
+FIND role sre ORDER dept ASC LIMIT 2
+DELETE r1
+FIND_ALL role=sre ORDER dept DESC LIMIT 3
+FIND score 4 ORDER role ASC LIMIT 3
+DELETE r14
+FIND_ALL role=pm role=swe ORDER role DESC LIMIT 1
+COUNT_ALL role=swe
+INSERT r7 eng sre 2
+DELETE r13
+FIND_ALL dept=sec score=-5 ORDER id DESC LIMIT 3
+FIND role pm ORDER dept ASC LIMIT 1
+FIND dept ops ORDER dept ASC LIMIT 4
+INSERT r6 sec sre -2
+FIND_ALL score=6 ORDER id DESC LIMIT 3
+FIND_ALL score=10 dept=sec ORDER score DESC LIMIT 2
+UPDATE r8 score 10
+FIND role sre ORDER dept DESC LIMIT 5
+INSERT r12 sec sre 5
+COUNT_ALL role=sre dept=ops
+INSERT r4 sec swe -4
+UPDATE r14 dept ops
+INSERT r13 ops sre -4
+INSERT r2 eng sre 9
+DELETE r1
+INSERT r5 ops swe 10
+COUNT_ALL dept=ops role=swe
+UPDATE r6 score -1
+FIND role swe ORDER dept DESC LIMIT 4
+INSERT r9 ops swe 6
+FIND dept sec ORDER dept DESC LIMIT 1
+FIND dept sec ORDER score ASC LIMIT 2
+INSERT r5 ops sre 4
+INSERT r8 eng pm 7
+FIND_ALL role=swe ORDER dept DESC LIMIT 4
+FIND_ALL dept=eng score=4 role=sre ORDER dept DESC LIMIT 4
+UPDATE r10 dept ops
+INSERT r1 ops sre -4
+FIND role swe ORDER id ASC LIMIT 5
+INSERT r11 sec sre -1
+FIND score 9 ORDER score DESC LIMIT 1
+DELETE r12
+UPDATE r12 dept sec
+FIND dept eng ORDER dept ASC LIMIT 2
+UPDATE r0 role swe
+FIND score 2 ORDER id ASC LIMIT 1
+FIND dept eng ORDER score ASC LIMIT 2
+COUNT_ALL role=swe
+INSERT r5 eng sre 2
+INSERT r5 eng pm 4
+INSERT r4 sec swe 0
+INSERT r2 eng pm 8
+FIND_ALL dept=ops score=10 dept=ops ORDER score ASC LIMIT 2
+INSERT r5 ops pm 9
+FIND_ALL dept=eng dept=ops ORDER dept DESC LIMIT 2
+INSERT r11 sec pm 4
+DELETE r4
+COUNT_ALL score=0 dept=ops
+FIND role sre ORDER score DESC LIMIT 4
+FIND role swe ORDER dept DESC LIMIT 3
+INSERT r11 ops swe -2
+UPDATE r10 role sre
+UPDATE r14 role pm
+INSERT r6 eng swe 0
+INSERT r7 eng sre 8
+INSERT r5 eng sre 0
+UPDATE r6 role pm
+FIND_ALL role=pm ORDER id DESC LIMIT 1
+INSERT r6 sec sre 6
+INSERT r8 ops pm -2
+INSERT r4 ops sre -2
+DELETE r13
+FIND score -1 ORDER id DESC LIMIT 2
+COUNT_ALL role=pm
+FIND role swe ORDER score DESC LIMIT 5
+DELETE r12
+DELETE r11
+INSERT r2 eng pm 5
+INSERT r2 sec pm -1
+UPDATE r7 score -2
+UPDATE r5 dept ops
+INSERT r8 ops swe 7
+INSERT r13 ops pm -3
+INSERT r14 eng swe -3
+FIND_ALL role=sre role=pm ORDER score DESC LIMIT 2
+UPDATE r1 role swe
+FIND_ALL role=swe score=9 dept=sec ORDER dept ASC LIMIT 1
+INSERT r6 eng swe -4
+INSERT r3 ops pm 3
+FIND score 3 ORDER id ASC LIMIT 3
+INSERT r8 eng pm -1
+COUNT_ALL role=swe
+INSERT r8 eng swe -4
+INSERT r12 ops sre 9
+FIND_ALL score=8 ORDER score DESC LIMIT 5
+COUNT_ALL dept=eng
+DELETE r0
+INSERT r1 sec sre 8
+DELETE r10
+INSERT r0 eng sre 8
+FIND_ALL score=6 score=-1 role=sre ORDER id DESC LIMIT 4
+INSERT r11 sec sre -5
+INSERT r6 eng pm -1
+FIND_ALL role=swe ORDER role ASC LIMIT 4
+UPDATE r4 score 1
+FIND_ALL dept=ops ORDER role ASC LIMIT 5
+FIND_ALL dept=ops role=pm ORDER dept ASC LIMIT 2
+FIND role pm ORDER score ASC LIMIT 4
+FIND score 4 ORDER score DESC LIMIT 2
+INSERT r5 sec pm 0
+UPDATE r7 dept eng
+UPDATE r9 role swe
+FIND_ALL role=pm ORDER id DESC LIMIT 2
+FIND role swe ORDER score DESC LIMIT 2
+FIND dept eng ORDER score DESC LIMIT 1
+FIND role pm ORDER id DESC LIMIT 5
+FIND_ALL role=swe score=3 ORDER role DESC LIMIT 3
+FIND role swe ORDER id ASC LIMIT 1
+INSERT r8 eng swe -1
+COUNT_ALL role=pm
+DELETE r12
+FIND score -1 ORDER score ASC LIMIT 3
+FIND score -2 ORDER role DESC LIMIT 4
+INSERT r12 eng swe 2
+UPDATE r10 dept ops
+DELETE r3
+UPDATE r4 role pm
+INSERT r8 ops swe -5
+INSERT r5 sec sre 7
+FIND_ALL score=-3 ORDER dept DESC LIMIT 2
+UPDATE r2 dept sec
+DELETE r9
+FIND_ALL role=pm dept=sec role=sre ORDER id ASC LIMIT 3
+INSERT r3 sec sre -4
+INSERT r0 sec sre 0
+INSERT r0 eng pm 2
+FIND_ALL role=pm role=sre ORDER score ASC LIMIT 4
+FIND dept sec ORDER id DESC LIMIT 5
+COUNT_ALL role=swe
+DELETE r5
+UPDATE r6 score 1
+UPDATE r13 score 5
+DELETE r14
+UPDATE r1 role sre
+INSERT r8 sec sre 0
+INSERT r9 eng sre 2
+INSERT r2 ops swe 7
+DELETE r8
+FIND_ALL dept=ops score=4 ORDER dept DESC LIMIT 5
+INSERT r14 sec sre 2
+UPDATE r0 role swe
+COUNT_ALL role=pm dept=eng score=9
+INSERT r14 eng sre -5
+FIND_ALL score=-3 role=sre ORDER id DESC LIMIT 5
+FIND_ALL score=5 ORDER score DESC LIMIT 2
+DELETE r0
+DELETE r1
+FIND_ALL dept=ops ORDER dept ASC LIMIT 1
+DELETE r5
+FIND_ALL dept=sec ORDER role DESC LIMIT 4
+FIND role pm ORDER score ASC LIMIT 4
+INSERT r12 sec sre 8
+UPDATE r10 role pm
+DELETE r5
+DELETE r14
+DELETE r3
+UPDATE r3 role swe
+UPDATE r10 score -2
+COUNT_ALL score=2 dept=eng
+FIND dept ops ORDER score ASC LIMIT 4
+INSERT r1 ops swe -2
+UPDATE r8 score 6
+DELETE r4
+FIND role swe ORDER id ASC LIMIT 1
+INSERT r6 sec pm 6
+INSERT r10 ops swe -2
+UPDATE r12 dept sec
+FIND dept eng ORDER dept DESC LIMIT 5
+UPDATE r3 score 9
+COUNT_ALL role=sre
+INSERT r6 eng swe 9
+INSERT r8 sec sre 1
+INSERT r2 sec pm 6
+INSERT r9 sec sre 2
+INSERT r9 ops swe 10
+UPDATE r10 role sre
+INSERT r8 sec pm 2
+INSERT r12 sec pm 1
+COUNT_ALL dept=sec role=swe
+FIND dept ops ORDER role DESC LIMIT 4
+INSERT r3 sec sre 5
+COUNT_ALL role=pm
+INSERT r6 ops sre 8
+INSERT r11 sec swe 5
+UPDATE r1 score -1
+DELETE r1
+INSERT r10 sec swe -4
+UPDATE r1 dept eng
+UPDATE r12 dept sec
+FIND_ALL score=5 dept=ops role=sre ORDER role ASC LIMIT 3
+UPDATE r2 dept ops
+DELETE r9
+DELETE r9
+INSERT r5 eng sre -5
+UPDATE r7 dept ops
+INSERT r14 ops pm 8
+FIND_ALL score=-1 score=-3 dept=sec ORDER score DESC LIMIT 2
+COUNT_ALL score=-3 role=sre role=sre
+UPDATE r2 dept ops
+INSERT r11 sec sre 6
+FIND score -5 ORDER score DESC LIMIT 2
+INSERT r8 ops sre -5
+INSERT r12 ops sre 0
+INSERT r10 sec swe -1
+INSERT r10 eng swe 1
+FIND role swe ORDER id DESC LIMIT 5
+DELETE r14
+FIND role sre ORDER id DESC LIMIT 4
+INSERT r0 ops swe 6
+DELETE r6
+INSERT r9 eng sre 10
+INSERT r1 sec pm 9
+COUNT_ALL role=pm dept=sec score=10
+INSERT r6 ops sre 0
+UPDATE r3 dept eng
+INSERT r11 ops sre 7
+DELETE r12
+FIND dept eng ORDER score ASC LIMIT 5
+COUNT_ALL score=4 dept=ops
+UPDATE r1 dept eng
+FIND_ALL dept=eng ORDER role DESC LIMIT 4
+INSERT r12 sec sre 6
+UPDATE r11 dept ops
+INSERT r12 ops swe -1
+DELETE r8
+INSERT r6 ops swe -5
+DELETE r14
+UPDATE r9 score -2
+FIND dept eng ORDER role DESC LIMIT 1
+FIND role pm ORDER role ASC LIMIT 5
+COUNT_ALL score=7 role=swe dept=sec
+UPDATE r6 score 0
+COUNT_ALL score=1 dept=ops score=5
+FIND dept sec ORDER role DESC LIMIT 4
+INSERT r8 sec swe -5
+FIND_ALL role=sre role=sre ORDER score ASC LIMIT 1
+INSERT r12 sec swe 4
+FIND_ALL dept=ops role=swe role=sre ORDER id ASC LIMIT 4
+UPDATE r13 role sre
+DELETE r8
+INSERT r10 sec sre 5
+INSERT r1 eng swe -1
+FIND_ALL role=sre ORDER id DESC LIMIT 2
+FIND role swe ORDER score ASC LIMIT 1
+DELETE r1
+UPDATE r9 role pm
+INSERT r8 ops swe 1
+INSERT r7 ops sre 2
+FIND role swe ORDER score ASC LIMIT 3
+INSERT r14 ops sre -4
+UPDATE r5 score 0
+DELETE r14
+INSERT r9 eng swe 8
+FIND_ALL dept=ops ORDER dept DESC LIMIT 4
+UPDATE r9 role sre
+UPDATE r9 dept eng
+COUNT_ALL score=4 dept=ops role=sre
+COUNT_ALL role=swe
+FIND score 2 ORDER score ASC LIMIT 4
+INSERT r2 sec sre -3
+FIND_ALL score=-2 ORDER score ASC LIMIT 5
+FIND role pm ORDER id ASC LIMIT 1
+DELETE r2
+UPDATE r0 role sre
+DELETE r4
+INSERT r9 eng swe 3
+INSERT r2 sec swe -2
+INSERT r11 ops sre -4
+FIND_ALL role=sre role=pm ORDER id DESC LIMIT 3
+FIND_ALL score=3 role=sre role=pm ORDER score ASC LIMIT 1
+DELETE r1
+FIND_ALL role=swe dept=eng dept=eng ORDER id DESC LIMIT 1
+INSERT r14 eng pm -3
+UPDATE r1 score 2
+DELETE r2
+FIND_ALL score=1 score=9 role=sre ORDER score ASC LIMIT 2
+INSERT r5 eng pm 7
+DELETE r9
+INSERT r6 ops sre -4
+INSERT r14 eng sre -4
+UPDATE r0 dept ops
+FIND score 0 ORDER score DESC LIMIT 3
+INSERT r8 eng pm 6
+INSERT r8 ops sre 5
+FIND score -2 ORDER dept DESC LIMIT 3
+DELETE r7
+INSERT r9 ops swe -5
+INSERT r6 ops pm -5
+INSERT r1 eng pm 6
+FIND role pm ORDER score ASC LIMIT 5
+COUNT_ALL dept=sec role=sre dept=sec
+FIND_ALL role=pm score=-2 dept=eng ORDER role ASC LIMIT 1
+FIND_ALL score=-4 dept=sec score=-2 ORDER score ASC LIMIT 2
+INSERT r11 eng sre 9
+FIND_ALL score=-2 ORDER id ASC LIMIT 2
+FIND score -4 ORDER dept DESC LIMIT 1
+UPDATE r1 role sre
+INSERT r14 ops pm 4
+INSERT r4 eng sre -2
+INSERT r4 eng swe -4
+COUNT_ALL role=pm score=2 role=pm
+FIND_ALL role=sre ORDER score DESC LIMIT 4
+DELETE r2
+INSERT r7 sec swe 10
+UPDATE r4 role swe
+COUNT_ALL score=-4 role=pm score=-4
+UPDATE r0 role pm
+DELETE r9
+INSERT r0 sec swe 6
+DELETE r12
+COUNT_ALL score=7
+INSERT r0 sec swe -4
+DELETE r6
+UPDATE r7 score 7
+FIND score -5 ORDER dept DESC LIMIT 3
+COUNT_ALL score=1 dept=eng dept=eng
+INSERT r9 eng pm -5
+INSERT r14 ops pm 2
+INSERT r1 eng pm 5
+UPDATE r7 score 10
+DELETE r2
+INSERT r14 eng swe -1
+FIND_ALL role=pm ORDER score ASC LIMIT 4
+INSERT r6 ops pm -5
+INSERT r1 eng pm -1
+INSERT r14 eng swe 4
+COUNT_ALL score=8 dept=ops score=-5
+INSERT r1 ops sre 10
+INSERT r8 sec pm -5
+FIND_ALL score=5 score=0 dept=ops ORDER id DESC LIMIT 5
+UPDATE r2 score -3
+UPDATE r6 dept eng
+FIND_ALL role=sre score=10 ORDER dept DESC LIMIT 5
+UPDATE r5 role pm
+FIND_ALL dept=eng ORDER score DESC LIMIT 4
+FIND role pm ORDER dept DESC LIMIT 5
+INSERT r14 eng swe -4
+INSERT r7 eng swe 9
+INSERT r12 eng swe -1
+INSERT r11 ops sre -4
+FIND_ALL score=5 dept=eng score=-5 ORDER dept DESC LIMIT 3
+COUNT_ALL role=sre role=pm role=swe
+INSERT r6 eng pm -2
+FIND role sre ORDER role ASC LIMIT 2
+INSERT r9 ops sre 0
+FIND role pm ORDER id DESC LIMIT 4
+COUNT_ALL score=-5 dept=sec
+INSERT r2 eng swe 8
+DELETE r3
+FIND dept sec ORDER dept DESC LIMIT 2
+FIND role pm ORDER dept DESC LIMIT 2
+FIND role swe ORDER score DESC LIMIT 2
+DELETE r12
+FIND_ALL role=sre dept=sec ORDER dept ASC LIMIT 3
+FIND_ALL dept=sec role=pm role=sre ORDER role ASC LIMIT 5
+UPDATE r9 dept sec
+INSERT r5 eng sre 8
+DELETE r3
+FIND_ALL dept=sec ORDER score DESC LIMIT 5
+FIND_ALL score=1 ORDER score ASC LIMIT 1
+DELETE r11
+UPDATE r1 score -3
+FIND dept eng ORDER score DESC LIMIT 3
+FIND_ALL score=-5 ORDER score ASC LIMIT 5
+INSERT r4 ops pm 6
+UPDATE r14 score 2
+INSERT r2 sec sre 8
+INSERT r9 ops sre 5
+COUNT_ALL role=sre
+FIND_ALL dept=sec ORDER id ASC LIMIT 1
+INSERT r6 sec sre -2
+INSERT r5 ops swe -2
+COUNT_ALL score=9 role=swe score=5
+FIND score 7 ORDER id ASC LIMIT 5
+FIND role sre ORDER dept ASC LIMIT 3
+COUNT_ALL role=pm dept=eng dept=ops
+INSERT r11 eng pm 3
+UPDATE r13 dept eng
+COUNT_ALL dept=eng
+INSERT r6 sec pm 5
+FIND score 10 ORDER dept DESC LIMIT 1
+UPDATE r12 score 0
+DELETE r13
+INSERT r0 sec pm 9
+COUNT_ALL dept=eng
+COUNT_ALL score=6 role=sre dept=sec
+FIND score 3 ORDER dept ASC LIMIT 1
+UPDATE r3 score 10
+INSERT r13 ops pm -5
+DELETE r13
+UPDATE r2 dept sec
+INSERT r0 eng sre -3
+COUNT_ALL dept=ops role=swe
+FIND dept eng ORDER role ASC LIMIT 2
+INSERT r4 eng swe 6
+FIND_ALL score=4 ORDER score DESC LIMIT 3
+DELETE r7
+COUNT_ALL role=sre dept=ops
+FIND_ALL role=swe ORDER dept DESC LIMIT 3
+INSERT r10 eng pm 2
+COUNT_ALL dept=eng
+INSERT r11 ops pm 5
+INSERT r3 eng pm 0
+UPDATE r3 score 7
+INSERT r14 ops pm -1
+DELETE r0
+DELETE r12
+INSERT r5 ops swe 10
+DELETE r11
+FIND dept ops ORDER role ASC LIMIT 4
+INSERT r6 sec pm 5
+COUNT_ALL score=-4
+INSERT r10 sec swe 7
+UPDATE r5 score 3
+FIND dept ops ORDER role DESC LIMIT 5
+FIND dept sec ORDER dept ASC LIMIT 3
+FIND_ALL dept=sec role=sre role=sre ORDER score DESC LIMIT 4
+INSERT r7 ops sre 0
+DELETE r3
+FIND score 0 ORDER id DESC LIMIT 5
+FIND_ALL score=9 role=pm ORDER id DESC LIMIT 1
+FIND score 10 ORDER id DESC LIMIT 3
+INSERT r8 eng sre -3
+INSERT r9 eng swe -3
+FIND score -4 ORDER score ASC LIMIT 1
+UPDATE r5 dept ops
+INSERT r7 eng swe 4
+INSERT r5 eng swe 5
+INSERT r8 ops swe 1
+FIND dept sec ORDER role DESC LIMIT 5
+UPDATE r13 role swe
+DELETE r11
+INSERT r9 eng pm 7
+FIND dept ops ORDER score DESC LIMIT 3
+INSERT r5 ops sre 5
+DELETE r1
+DELETE r14
+INSERT r13 sec sre 10
+INSERT r10 eng sre 5
+COUNT_ALL dept=sec score=9
+FIND_ALL score=7 ORDER dept ASC LIMIT 4
+FIND score 1 ORDER id ASC LIMIT 3
+FIND dept sec ORDER dept DESC LIMIT 3
+COUNT_ALL score=8 dept=sec
+FIND score 10 ORDER score DESC LIMIT 1
+INSERT r3 ops swe 1
+DELETE r10
+COUNT_ALL dept=eng score=-2
+FIND_ALL dept=ops role=swe ORDER id ASC LIMIT 3
+INSERT r2 ops sre 10
+FIND score 1 ORDER role ASC LIMIT 2
+FIND_ALL dept=sec score=8 ORDER score DESC LIMIT 2
+INSERT r11 eng pm -4
+INSERT r8 sec swe 0
+FIND_ALL role=pm role=pm dept=sec ORDER id ASC LIMIT 3
+INSERT r4 sec sre -1
+FIND_ALL role=pm dept=eng ORDER role DESC LIMIT 2
+FIND_ALL score=1 ORDER score DESC LIMIT 3
+FIND_ALL score=0 ORDER role DESC LIMIT 1
+FIND role swe ORDER dept ASC LIMIT 5
+FIND_ALL dept=sec ORDER score DESC LIMIT 3
+INSERT r1 eng pm 4
+UPDATE r5 role swe
+INSERT r5 sec pm 10
+UPDATE r13 role sre
+UPDATE r14 score 1
+FIND dept sec ORDER score ASC LIMIT 3
+FIND_ALL dept=sec dept=sec role=sre ORDER role ASC LIMIT 5
+COUNT_ALL score=10 dept=sec
+DELETE r14
+UPDATE r13 dept eng
+FIND_ALL score=-4 role=sre role=pm ORDER score DESC LIMIT 3
+FIND score -5 ORDER id DESC LIMIT 4
+INSERT r6 sec swe 0
+UPDATE r5 dept ops
+COUNT_ALL role=swe dept=ops score=10
+FIND dept ops ORDER score DESC LIMIT 5
+INSERT r6 ops pm 1
+UPDATE r7 score 8
+INSERT r12 ops pm -5
+FIND role sre ORDER score ASC LIMIT 2
+FIND role swe ORDER role ASC LIMIT 5
+FIND_ALL dept=eng score=1 dept=eng ORDER role ASC LIMIT 2
+UPDATE r4 score 9
+INSERT r1 eng swe -1
+INSERT r1 sec pm 5
+COUNT_ALL role=pm role=pm role=pm
+FIND dept ops ORDER score ASC LIMIT 3
+UPDATE r10 role swe
+INSERT r14 eng swe -2
+INSERT r7 sec swe -1
+INSERT r11 ops sre -5
+INSERT r5 sec swe 9
+UPDATE r14 dept ops
+INSERT r13 ops swe 9
+INSERT r3 eng swe 9
+INSERT r4 eng sre -1
+FIND score 5 ORDER id ASC LIMIT 2
+INSERT r2 eng sre 5
+FIND score 8 ORDER score ASC LIMIT 2
+DELETE r14
+INSERT r7 sec sre 8
+FIND_ALL score=7 ORDER score DESC LIMIT 3
+COUNT_ALL role=sre dept=eng
+DELETE r13
+INSERT r4 sec sre 0
+COUNT_ALL role=swe
+FIND_ALL role=sre score=9 ORDER role ASC LIMIT 4
+INSERT r9 ops sre 6
+INSERT r9 ops pm 7
+INSERT r8 ops pm -4
+INSERT r5 sec pm 0
+INSERT r10 sec pm -4
+COUNT_ALL role=pm
+INSERT r10 sec sre 5
+INSERT r6 eng swe 7
+INSERT r6 sec sre 0
+FIND_ALL dept=sec score=-4 ORDER score DESC LIMIT 4
+UPDATE r13 dept eng
+FIND dept ops ORDER score DESC LIMIT 4
+INSERT r12 eng swe 9
+INSERT r13 sec pm 4
+FIND dept eng ORDER role DESC LIMIT 5
+INSERT r4 ops swe -3
+DELETE r9
+INSERT r14 eng swe -5
+FIND score 5 ORDER dept DESC LIMIT 4
+FIND score 4 ORDER dept ASC LIMIT 1
+FIND dept sec ORDER dept ASC LIMIT 5
+INSERT r8 eng pm 4
+COUNT_ALL role=swe role=swe
+DELETE r5
+UPDATE r7 dept sec
+INSERT r7 eng pm -1
+COUNT_ALL role=pm score=2 score=-3
+INSERT r6 sec pm 0
+COUNT_ALL score=9 role=pm
+UPDATE r8 score -4
+FIND score 9 ORDER id DESC LIMIT 3
+FIND_ALL role=swe ORDER id ASC LIMIT 1
+COUNT_ALL score=7 score=4
+INSERT r6 sec sre 3
+UPDATE r10 score 4
+INSERT r0 sec sre 0
+FIND_ALL role=swe ORDER dept ASC LIMIT 4
+FIND dept ops ORDER role DESC LIMIT 2
+FIND_ALL role=swe dept=ops dept=sec ORDER score ASC LIMIT 2
+INSERT r12 sec sre 3
+UPDATE r13 role pm
+UPDATE r2 dept ops
+UPDATE r7 dept ops
+INSERT r3 ops pm 6
+COUNT_ALL score=0
+INSERT r9 ops swe 2
+INSERT r2 sec sre 8
+FIND score -4 ORDER role DESC LIMIT 1
+FIND_ALL dept=ops role=sre ORDER id ASC LIMIT 5
+FIND_ALL role=pm dept=sec ORDER role ASC LIMIT 2
+COUNT_ALL role=pm
+FIND role pm ORDER role DESC LIMIT 1
+FIND dept eng ORDER id DESC LIMIT 4
+COUNT_ALL dept=eng
+FIND role pm ORDER role DESC LIMIT 2
+INSERT r9 eng swe 0
+COUNT_ALL score=0 dept=eng role=swe
+UPDATE r6 role pm
+INSERT r6 sec swe -5
+FIND role pm ORDER id DESC LIMIT 4
+FIND dept eng ORDER id ASC LIMIT 3
+FIND dept ops ORDER dept DESC LIMIT 2
+DELETE r10
+UPDATE r4 score 3
+UPDATE r4 score 6
+DELETE r14
+DELETE r8
+DELETE r10
+FIND_ALL score=10 dept=ops ORDER role ASC LIMIT 4
+FIND_ALL role=pm score=1 dept=sec ORDER id DESC LIMIT 1
+INSERT r2 sec pm 4
+FIND role pm ORDER dept DESC LIMIT 2
+INSERT r0 sec sre 2
+UPDATE r5 score 8
+COUNT_ALL role=swe dept=sec score=-3
+INSERT r13 sec pm -4
+FIND_ALL dept=ops dept=ops role=pm ORDER role ASC LIMIT 1
+FIND_ALL score=5 ORDER role ASC LIMIT 3
+UPDATE r1 dept ops
+INSERT r5 sec pm 10
+INSERT r4 ops pm 6
+INSERT r1 sec pm -1
+COUNT_ALL dept=ops
+INSERT r3 ops swe 10
+UPDATE r8 score 6
+COUNT_ALL role=sre
+DELETE r3
+INSERT r2 ops sre 7
+FIND score -4 ORDER id ASC LIMIT 1
+INSERT r5 ops sre 2
+INSERT r2 sec pm 7
+DELETE r4
+INSERT r9 sec sre 1
+INSERT r12 ops pm -1
+COUNT_ALL score=0
+FIND score 0 ORDER score ASC LIMIT 4
+FIND role sre ORDER dept DESC LIMIT 5
+INSERT r5 eng swe -5
+COUNT_ALL dept=sec
+INSERT r0 sec sre 2
+FIND_ALL role=sre ORDER role ASC LIMIT 4
+FIND_ALL dept=ops role=swe score=10 ORDER dept ASC LIMIT 1
+INSERT r2 eng swe 1
+INSERT r7 sec sre 2
+COUNT_ALL score=4 role=sre
+FIND score -5 ORDER id DESC LIMIT 5
+INSERT r8 eng swe 6
+INSERT r7 sec pm 7
+FIND dept eng ORDER dept ASC LIMIT 1
+COUNT_ALL role=swe score=3
+FIND score 3 ORDER dept ASC LIMIT 5
+FIND score -3 ORDER dept ASC LIMIT 5
+UPDATE r6 score 1
+COUNT_ALL role=pm role=sre
+INSERT r11 ops pm 3
+INSERT r4 sec pm 3
+INSERT r12 eng swe 4
+FIND role sre ORDER role ASC LIMIT 5
+FIND_ALL role=sre ORDER role ASC LIMIT 3
+FIND score 4 ORDER role ASC LIMIT 4
+UPDATE r4 score -3
+DELETE r8
+FIND role swe ORDER score ASC LIMIT 2
+INSERT r5 ops swe 6
+FIND_ALL role=pm role=sre role=pm ORDER role ASC LIMIT 3
+FIND score 2 ORDER role ASC LIMIT 5
+UPDATE r9 role swe
+INSERT r12 sec swe 8
+FIND_ALL score=2 score=8 dept=ops ORDER dept DESC LIMIT 1
+INSERT r12 sec sre -5
+FIND role pm ORDER score DESC LIMIT 2
+INSERT r11 ops swe -5
+FIND_ALL dept=sec ORDER dept DESC LIMIT 2
+INSERT r0 ops sre 5
+UPDATE r2 dept sec
+FIND dept eng ORDER dept DESC LIMIT 1
+INSERT r1 eng sre 9
+INSERT r4 sec sre -5
+DELETE r7
+INSERT r12 eng sre 3
+FIND score 3 ORDER dept DESC LIMIT 1
+INSERT r14 ops swe -4

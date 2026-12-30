@@ -1,0 +1,7 @@
+SCHEMA id:str status:str team:str prio:int
+INSERT a active core 5
+INSERT b active core 8
+COUNT_ALL status=active team=core
+UPDATE b team infra
+COUNT_ALL status=active team=core
+FIND_ALL status=active team=core ORDER prio DESC LIMIT 5

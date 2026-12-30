@@ -1,0 +1,6 @@
+ADD /a/b/x dead_end
+ADD /a/*/y star_match
+ADD /*/b/y star_first
+MATCH /a/b/y
+MATCH /a/b/x
+MATCH /a/b/z

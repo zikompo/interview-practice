@@ -1,0 +1,11 @@
+JOB build 10
+JOB test 20
+JOB lint 10
+DEP test build
+STATUS test
+STATUS build
+NEXT
+STATUS test
+NEXT
+NEXT
+NEXT

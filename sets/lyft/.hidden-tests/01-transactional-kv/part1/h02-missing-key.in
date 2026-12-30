@@ -1,6 +1,0 @@
-GET x
-DELETE x
-GET x
-COUNT 5
-SET y 1
-GET x

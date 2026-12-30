@@ -1,6 +1,0 @@
-GET z
-GET z 0
-GET z 5
-PUT a 1
-GET z
-GET z 1

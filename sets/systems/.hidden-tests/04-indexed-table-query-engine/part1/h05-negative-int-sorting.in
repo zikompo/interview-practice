@@ -1,0 +1,8 @@
+SCHEMA id:str k:str val:int
+INSERT a x -10
+INSERT b x -2
+INSERT c x 0
+INSERT d x 10
+INSERT e x -2
+FIND k x ORDER val ASC LIMIT 5
+FIND k x ORDER val DESC LIMIT 5
