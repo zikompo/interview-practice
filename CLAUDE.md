@@ -87,7 +87,7 @@ ignore it, or branch on it if a problem's Part 2 changes output format.
   interview.zikorachinedu.com, also at interview-practice-hazel.vercel.app.
 - Vercel loads the WSGI `app` from the root `server.py` (`"framework": "python"`). Don't
   add an `api/` folder: new Vercel projects don't detect file-based Python functions.
-- Deploys come from GitHub: the project is connected to `zikompo/lyft_practice` (private),
+- Deploys come from GitHub: the project is connected to `zikompo/interview-practice` (public),
   and every push to `main` deploys to production. Hidden tests are committed, so git builds
   include them. `vercel deploy --prod` from this machine also works.
 - Reference solutions stay local (`.reference/` is gitignored and in `.vercelignore`). After
